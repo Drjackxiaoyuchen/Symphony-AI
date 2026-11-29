@@ -1,0 +1,204 @@
+{
+  "date": "2026-11-29",
+  "product": "Symphony AI",
+  "method": "symphony-record-copy-v1",
+  "notebookFormats": [
+    "symphony-person-medical-v1",
+    "symphony-person-medical-v2"
+  ],
+  "syntheticOnly": true,
+  "automated": {
+    "tests": {
+      "passed": 147,
+      "failed": 0,
+      "newCases": 13
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "researchDocs": "generated",
+    "referenceCase": {
+      "sources": 200,
+      "receipts": 200,
+      "allIndependentHashesMatch": true,
+      "localDescriptiveMilliseconds": 15.2
+    },
+    "receiptFaultCatalogue": {
+      "mutations": 8,
+      "rejected": 8,
+      "scope": "Hand-specified corruptions against a valid baseline; not clinical accuracy or an external benchmark."
+    }
+  },
+  "browser": {
+    "engine": "ChatGPT in-app browser",
+    "target": "Local production build, disposable loopback origin",
+    "viewports": [
+      {
+        "width": 1280,
+        "height": 900
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "checks": [
+      {
+        "name": "Fresh workspace does not seed profiles or copy records",
+        "passed": true
+      },
+      {
+        "name": "Synthetic source register has three sources with three explicit reviewed links",
+        "passed": true
+      },
+      {
+        "name": "Copy is held before the notebook identity review",
+        "passed": true
+      },
+      {
+        "name": "Copy choices exclude sources attributed to another person",
+        "passed": true
+      },
+      {
+        "name": "Source copy preview preserves zero, inequality, absence and requires acknowledgement",
+        "passed": true
+      },
+      {
+        "name": "Editing copy basis invalidates its preview",
+        "passed": true
+      },
+      {
+        "name": "Copied notebook exports exact FHIR source, v2 receipt, original attribution and independent projection hash",
+        "passed": true
+      },
+      {
+        "name": "Already-copied source is held before another receipt is created",
+        "passed": true
+      },
+      {
+        "name": "Metadata-only copy explicitly reports no extracted observations",
+        "passed": true
+      },
+      {
+        "name": "Removal retains the reviewed copy history",
+        "passed": true
+      },
+      {
+        "name": "Remove and undo preserve both exact source projections and two receipts",
+        "passed": true
+      },
+      {
+        "name": "v2 backup replacement still requires acknowledgement",
+        "passed": true
+      },
+      {
+        "name": "v2 restoration round-trips original source fields and all historical receipts",
+        "passed": true
+      },
+      {
+        "name": "Copy, remove, undo and notebook restoration leave original source and attribution exports unchanged",
+        "passed": true
+      },
+      {
+        "name": "v2 receipt backup cannot be restored under another owner",
+        "passed": true
+      },
+      {
+        "name": "Separate owner can preview only its own reviewed source",
+        "passed": true
+      },
+      {
+        "name": "Other-tab source edit invalidates the unsaved copy preview",
+        "passed": true
+      },
+      {
+        "name": "Changed source attribution is held before copying",
+        "passed": true
+      },
+      {
+        "name": "Mobile copy after re-review belongs only to its selected owner",
+        "passed": true
+      },
+      {
+        "name": "Second owner's copy does not change the first notebook",
+        "passed": true
+      },
+      {
+        "name": "Mobile source preview is contained with a named keyboard-focusable observation scroll region",
+        "passed": true,
+        "observed": {
+          "documentWidth": 385,
+          "regionWidth": 269,
+          "tabIndex": 0,
+          "tableWidth": 650,
+          "viewport": 390
+        }
+      },
+      {
+        "name": "Altered copied measurement is rejected before restoration",
+        "passed": true
+      },
+      {
+        "name": "Legacy v1 backup still previews without invented receipts",
+        "passed": true
+      },
+      {
+        "name": "Saved source exposes a historical copy receipt with the original attribution and fingerprint",
+        "passed": true
+      },
+      {
+        "name": "Profile without attributed sources is not auto-assigned legacy data",
+        "passed": true
+      },
+      {
+        "name": "Default personal report does not include copied-source values, receipts or family identities",
+        "passed": true
+      },
+      {
+        "name": "Final build labels manual copies without an empty source-file hash",
+        "passed": true
+      },
+      {
+        "name": "Final restore preview discloses v1 format and two-to-zero copy-history replacement",
+        "passed": true
+      },
+      {
+        "name": "Final production build preserves exact v2 sources and receipts through restoration",
+        "passed": true
+      },
+      {
+        "name": "Final desktop notebook and restoration controls stay within the viewport",
+        "passed": true
+      },
+      {
+        "name": "Final mobile restoration discloses history replacement without page overflow",
+        "passed": true,
+        "observed": {
+          "documentWidth": 385,
+          "viewport": 390
+        }
+      },
+      {
+        "name": "Final browser session has no application console errors",
+        "passed": true,
+        "observed": {
+          "count": 0
+        }
+      }
+    ],
+    "scope": "Representative single-browser UI flows. Source B was deliberately edited and reattributed in the cross-tab stale-view test, after the original-store preservation comparison. No simultaneous transaction or quota benchmark.",
+    "screenshots": [
+      "../screenshots/symphony-record-copy-2026-11-29.jpg",
+      "../screenshots/symphony-record-copy-mobile-2026-11-29.jpg",
+      "../screenshots/symphony-record-copy-receipt-2026-11-29.jpg",
+      "../screenshots/symphony-record-copy-restore-mobile-2026-11-29.jpg"
+    ]
+  },
+  "visualAcceptance": "Pending explicit user feedback",
+  "limits": [
+    "Requires current selected-person source attribution; no auto assignment or patient matching",
+    "Copied sources are historical snapshots; no automatic synchronization of later source or attribution edits",
+    "Unencrypted browser storage and non-atomic cross-tab guards",
+    "V1 remains readable; copy receipts require v2 and an app build that supports it",
+    "No user health/genome data, models, external corpus, paid service or third-party uploads used"
+  ]
+}

@@ -8,7 +8,15 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI glucose workspace — proposed UI with synthetic data](docs/screenshots/symphony-glucose-overview-2026-11-19.jpg)
 
-## Latest revision for UI review — 2026-11-28
+## Latest revision for UI review — 2026-11-29
+
+**Existing medical source records can now be explicitly copied into a person's notebook.** A current attribution to the selected person is required. Inspect the original source, notebook owner and copy basis, then acknowledge before saving. Sources and attributions remain unchanged in their original register; the notebook retains the exact source projection and a separate review receipt.
+
+![Reviewed source copy — proposed Symphony AI UI using invented source data](docs/screenshots/symphony-record-copy-2026-11-29.jpg)
+
+Open **Medical Records → Open person notebooks → Copy a reviewed source**. Use the existing source register to review attribution first. Copy history survives notebook removal/undo, v2 backups preserve all receipts, and v1 backups remain readable. See [method, research and limitations](docs/methods/record-copy-v1.md), [validation evidence](docs/validation/record-copy-2026-11-29.json) and [mobile preview](docs/screenshots/symphony-record-copy-mobile-2026-11-29.jpg). Copies are frozen historical snapshots, not automatic synchronization, verified patient matches or clinical validation. **UI acceptance remains with the user.**
+
+## Person-notebook revision — 2026-11-28
 
 **Medical Records now has a separate source notebook for each selected Family Hub person.** Review the owner, preview a supported FHIR Bundle, then save its source values and reference audit only in that notebook. Identity changes hold writes/ordinary exports for re-review. JSON backup restoration rejects a different owner or identity and replaces only the selected notebook. Existing source-register records are preserved.
 
@@ -156,7 +164,7 @@ The full personal report is now `symphony-report-v2` and includes these ledgers,
 
 ## Research-informed development
 
-The [Research Library](http://localhost:3000/research) maps 40 public references to all 18 original sections. [Development notes](docs/research-informed-development.md) record the adopted patterns, remaining work and evidence boundaries. References include Nightscout, iglu, Open mHealth, Open Food Facts, wger, Medplum, ClinVar, GWAS Catalog, PGS Catalog Calculator, PharmCAT, CPIC, a Hugging Face MedGemma model card and Function's public product announcement.
+The [Research Library](http://localhost:3000/research) maps 42 public references to all 18 original sections. [Development notes](docs/research-informed-development.md) record the adopted patterns, remaining work and evidence boundaries. References include Nightscout, iglu, Open mHealth, Open Food Facts, wger, Medplum, ClinVar, GWAS Catalog, PGS Catalog Calculator, PharmCAT, CPIC, a Hugging Face MedGemma model card and Function's public product announcement.
 
 Sources inform design and method choices; their code, models, databases and proprietary algorithms are not installed or reproduced. Links open source websites without attaching uploaded datasets. The initial references were reviewed on **2026-11-16**, with glucose-audit references added on **2026-11-19** and Medical Records references reviewed on **2026-11-20**, and Genome Tracker sources reviewed on **2026-11-21**. Medication source/validation references were reviewed on **2026-11-22**; Family Hub sources were reviewed on **2026-11-23** and attribution sources on **2026-11-24**, rechecked **2026-11-25**; individual review dates are retained. A separate local Codex task is scheduled daily at 09:00 Asia/Shanghai for incremental research and implementation; normal app sessions do not refresh evidence in the background.
 

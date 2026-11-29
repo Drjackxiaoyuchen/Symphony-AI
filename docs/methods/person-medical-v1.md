@@ -39,4 +39,4 @@ Screened but not adopted: [Toridion/lindisfarne-m1](https://huggingface.co/datas
 
 Desktop/mobile checks and captured synthetic previews are recorded separately in [validation evidence](../validation/person-medical-2026-11-28.json). They cover representative flows in one browser, not all devices, cross-tab concurrency, browser quotas or independent clinical data. No medical or genome records from the user were used in testing.
 
-Next: explicitly reviewed transfer/copy from the legacy register, preserving the original source, attribution compatibility and owner history; then a versioned cross-import namespace/alias policy before accepting multiple source Patient identities in one notebook.
+2026-11-29 update: [Explicitly reviewed source copies](record-copy-v1.md) are implemented. The first copy upgrades its notebook to v2 with versioned receipts; existing v1 backups remain readable. Next is a versioned cross-import namespace/alias review before accepting multiple source Patient identities in one notebook.
