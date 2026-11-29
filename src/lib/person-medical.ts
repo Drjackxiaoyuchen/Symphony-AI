@@ -13,12 +13,35 @@ import {
   canonicalProjection,
   personIdentityProjection,
   projectionDigest,
+  recordAssignmentSchema,
 } from "./record-ownership";
 import { parseLedger } from "./personal-ledgers";
 import { buildReferenceResolver } from "./fhir-references";
 import { KEYS } from "./user-data";
 
 export const PERSON_MEDICAL_METHOD = "symphony-person-medical-v1";
+export const COPY_NOTEBOOK_FORMAT = "symphony-person-medical-v2";
+export const RECORD_COPY_METHOD = "symphony-record-copy-v1";
+export const recordCopyReceiptSchema = z
+  .object({
+    id: z.string().min(1).max(100),
+    method: z.literal(RECORD_COPY_METHOD),
+    targetRecordId: z.string().min(1).max(100),
+    sourceKind: z.literal("medical-records"),
+    sourceLedgerUpdatedAt: z.string().datetime({ offset: true }),
+    sourceDigest: z.string().regex(/^[a-f0-9]{64}$/),
+    attribution: recordAssignmentSchema,
+    basis: z.string().trim().min(1).max(4000),
+    copiedAt: z.string().datetime({ offset: true }),
+  })
+  .strict()
+  .refine(
+    (r) =>
+      r.targetRecordId === r.attribution.recordId &&
+      r.sourceDigest === r.attribution.recordDigest,
+    "A copy receipt must name the original record ID and attributed source fingerprint.",
+  );
+export type RecordCopyReceipt = z.infer<typeof recordCopyReceiptSchema>;
 const identitySchema = familyProfileSchema
   .innerType()
   .pick({
@@ -33,7 +56,7 @@ const identitySchema = familyProfileSchema
   .strict();
 export const personNotebookSchema = z
   .object({
-    format: z.literal(PERSON_MEDICAL_METHOD),
+    format: z.enum([PERSON_MEDICAL_METHOD, COPY_NOTEBOOK_FORMAT]),
     owner: z
       .object({
         identity: identitySchema,
@@ -44,8 +67,17 @@ export const personNotebookSchema = z
       .strict(),
     updatedAt: z.string().datetime({ offset: true }),
     entries: z.array(medicalRecordSchema).max(5000),
+    copyReceipts: z.array(recordCopyReceiptSchema).min(1).max(5000).optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((n, c) => {
+    if ((n.format === COPY_NOTEBOOK_FORMAT) !== (n.copyReceipts !== undefined))
+      c.addIssue({
+        code: z.ZodIssueCode.custom,
+        message:
+          "Copy receipts require notebook format v2; v1 backups remain receipt-free.",
+      });
+  });
 export type PersonNotebook = z.infer<typeof personNotebookSchema>;
 export type NotebookStorage = Pick<Storage, "getItem" | "setItem">;
 export type NotebookSnapshot = { raw: string | null; identity: string };
@@ -121,6 +153,23 @@ export async function parsePersonNotebook(
         "The captured reference audit does not include this source Patient identity.",
       );
   }
+  const latest = new Map<string, RecordCopyReceipt>(),
+    receiptIds = new Set<string>();
+  for (const receipt of notebook.copyReceipts || []) {
+    if (receiptIds.has(receipt.id))
+      throw new Error("Copy receipt event IDs must be unique.");
+    receiptIds.add(receipt.id);
+    if (receipt.attribution.personId !== personId)
+      throw new Error("A copy receipt belongs to a different notebook owner.");
+    latest.set(receipt.targetRecordId, receipt);
+  }
+  for (const record of notebook.entries) {
+    const receipt = latest.get(record.id);
+    if (receipt && receipt.sourceDigest !== (await projectionDigest(record)))
+      throw new Error(
+        "A copied source no longer matches its latest copy receipt. Restore the reviewed source projection; source fingerprints are not rewritten automatically.",
+      );
+  }
   return notebook;
 }
 export async function reviewNotebookOwner(
@@ -133,7 +182,8 @@ export async function reviewNotebookOwner(
   if (existing) await parsePersonNotebook(existing, person.id);
   return parsePersonNotebook(
     {
-      format: PERSON_MEDICAL_METHOD,
+      ...(existing || {}),
+      format: existing?.format || PERSON_MEDICAL_METHOD,
       owner: {
         identity,
         digest: await projectionDigest(identity),

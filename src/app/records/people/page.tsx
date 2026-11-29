@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/ledger-tools";
 import { ReferenceAudit } from "@/components/reference-audit";
 import { ObservationTable } from "@/components/medical-observations";
+import LegacyRecordCopy, { CopyReceipt } from "@/components/legacy-record-copy";
 import { useLedger } from "@/lib/use-ledger";
 import { KEYS } from "@/lib/user-data";
 import { downloadFile } from "@/lib/download";
@@ -88,8 +89,8 @@ export default function PersonRecordsPage() {
         <p className="text-micro text-stone-500 mt-4">
           Local, unencrypted browser storage. Profiles are dataset labels, not
           accounts or access control. New notebooks are excluded from the
-          default personal report. Existing source-register records are not
-          copied or moved.
+          default personal report. Existing source-register records are copied
+          only after explicit review; originals are retained.
         </p>
       </Card>
       <Card>
@@ -535,6 +536,11 @@ function Notebook({ person }: { person: FamilyProfile }) {
         )}
         {feedback("owner")}
       </Card>
+      <LegacyRecordCopy
+        person={person}
+        snapshot={snapshot()}
+        disabled={disabled || !current || !!state.error}
+      />
       <Card>
         <SectionTitle
           icon={FileText}
@@ -655,10 +661,25 @@ function Notebook({ person }: { person: FamilyProfile }) {
                 Source Patient: {record.subject || "Not supplied"}
               </p>
               <p className="text-micro text-stone-500 mt-2 break-all">
-                {record.sourceFile} · SHA-256 {record.sourceSha256}
+                {record.sourceFile
+                  ? `${record.sourceFile} · SHA-256 ${record.sourceSha256}`
+                  : "Manual source metadata; no original file is stored."}
               </p>
-              <ObservationTable record={record} />
+              {record.observations.length ? (
+                <ObservationTable record={record} />
+              ) : (
+                <p className="text-caption text-stone-500 mt-4">
+                  Metadata-only source. No observation values were entered or
+                  extracted.
+                </p>
+              )}
               <ReferenceAudit record={record} />
+              {notebook.copyReceipts
+                ?.filter((r) => r.targetRecordId === record.id)
+                .slice(-1)
+                .map((r) => (
+                  <CopyReceipt key={r.id} receipt={r} />
+                ))}
               {record.warnings.map((w, i) => (
                 <p key={i} className="text-micro text-amber-800 mt-2">
                   {w}
@@ -708,6 +729,32 @@ function Notebook({ person }: { person: FamilyProfile }) {
             >
               Undo source removal
             </button>
+          )}
+          {!!notebook.copyReceipts?.length && (
+            <details className="border-t border-cream-300 pt-4 mt-4 text-caption">
+              <summary className="cursor-pointer text-copper-700">
+                Copy history · {notebook.copyReceipts.length} reviewed events
+              </summary>
+              <p className="text-stone-500 mt-3">
+                History is retained after source removal. Showing the latest{" "}
+                {Math.min(50, notebook.copyReceipts.length)} events; the JSON
+                backup includes all receipts. These are editable local records,
+                not an immutable audit log.
+              </p>
+              {notebook.copyReceipts
+                .slice(-50)
+                .reverse()
+                .map((r) => (
+                  <div key={r.id}>
+                    <p className="text-micro text-stone-500 mt-4">
+                      {notebook.entries.some((e) => e.id === r.targetRecordId)
+                        ? "Source currently in this notebook"
+                        : "Source removed from this notebook"}
+                    </p>
+                    <CopyReceipt receipt={r} />
+                  </div>
+                ))}
+            </details>
           )}
         </Card>
       )}
@@ -769,6 +816,13 @@ function Notebook({ person }: { person: FamilyProfile }) {
               {state.error ? "unreadable" : (notebook?.entries.length ?? 0)}{" "}
               saved sources → {restore.notebook.entries.length} backup sources.
               Identity reviewed {restore.notebook.owner.reviewedAt}.
+            </p>
+            <p className="text-caption text-stone-500 mt-3">
+              Backup format: {restore.notebook.format}. Copy history:{" "}
+              {notebook?.copyReceipts?.length ?? 0} current events →{" "}
+              {restore.notebook.copyReceipts?.length ?? 0} backup events.
+              Replacement also replaces local copy history; export a backup
+              first.
             </p>
             <label className="flex items-start gap-2 text-caption mt-3">
               <input

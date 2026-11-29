@@ -1,6 +1,6 @@
 # Symphony AI: research-informed development
 
-Library updated: **2026-11-28**. Individual source review dates are retained below.
+Library updated: **2026-11-29**. Individual source review dates are retained below.
 
 This pass reviews all 18 original sections. It adopts interface and data-quality patterns while keeping unimplemented integrations and clinical interpretation explicitly separate from imported observations. The catalog behind the app and this document is `src/data/research.ts`; regenerate this document with `npm run docs:research`.
 
@@ -33,6 +33,8 @@ This pass reviews all 18 original sections. It adopts interface and data-quality
 - 2026-11-26: Added namespace-aware offline FHIR reference resolution, strict in-Bundle Patient/Observation targets, a preserved reference audit, local pasted-Bundle previews and legacy audit-absent labeling. See [method and compatibility boundary](methods/fhir-references-v1.md).
 
 - 2026-11-28: Added separate person medical notebooks with reviewed owner snapshots, absolute Patient/audit gates, per-owner FHIR sources, exact-byte stale-view checks, raw recovery and owner-bound backup restoration. Legacy registers are preserved; no automatic migration or patient matching. See [method, sources and validation scope](methods/person-medical-v1.md).
+
+- 2026-11-29: Added explicitly reviewed copies from the source register into person notebooks, gated on current selected-person attribution. Original stores are unchanged; v2 receipts preserve review/source context and survive removal/undo. V1 backups remain readable, and restore previews disclose copy-history replacement. See [method and validation scope](methods/record-copy-v1.md).
 
 ## Evidence and implementation boundaries
 
@@ -158,11 +160,11 @@ Route: `/records`.
 
 **Output:** Searchable timeline, linked observations, source hash, metadata CSV and reviewed JSON backups
 
-**Current:** Source register with reviewed attribution, plus separate person notebooks at /records/people with owner-bound FHIR imports, identity-change holds and reviewed JSON replacement. Existing records are preserved; notebooks stay out of the default personal report. Profiles do not authenticate clinical identity.
+**Current:** Source register with reviewed attribution plus separate person notebooks, owner-bound FHIR imports and explicitly reviewed legacy-source copies. Copy receipts retain source fingerprints and original attribution snapshots; v2 backups preserve their history and v1 backups remain readable. Notebooks stay out of the default personal report; profiles do not authenticate clinical identity.
 
-**Next:** Next add explicitly reviewed legacy-source transfer/copy and cross-import namespace/alias handling. Separate notebooks accept one exact absolute Patient identity each; no automated patient matching is installed.
+**Next:** Next define cross-import namespace/alias review before multiple Patient identities in one notebook. Copies require a current selected-person attribution and remain frozen snapshots; no automatic synchronization or patient matching is installed.
 
-**References:** [FHIR R4 patient-associated resource compartments](https://hl7.org/fhir/R4/compartmentdefinition.html), [Medplum explicit repository scopes](https://github.com/medplum/medplum/blob/1f2c185cb97e93b4f1decbf19a19ea41ab39e8d0/packages/server/src/fhir/accesspolicy.ts), [FHIR R4 Bundle reference resolution](https://hl7.org/fhir/R4/bundle.html#references), [Synthea source-linked synthetic FHIR output](https://github.com/synthetichealth/synthea/tree/0857400eacbbecc5a67c7d05740efa227d22db39), [FHIR R4 Provenance: source and attribution boundaries](https://hl7.org/fhir/R4/provenance.html), [Medplum Patient $match: ambiguity and disclosure gates](https://www.medplum.com/docs/api/fhir/operations/patient-match), [Language models for patient record linkage: evaluation limits](https://arxiv.org/abs/2504.15261v1), [HL7 FHIR R4 DiagnosticReport and Observation](https://hl7.org/fhir/R4/diagnosticreport.html).
+**References:** [EHR2Trace: source-linked artifacts and temporal validation](https://arxiv.org/html/2609.38193v1), [EHR2Trace patient trace and persisted-output fault tests](https://github.com/Yangxinyee/ehr2trace/tree/ee75fb244b27906da00c0dba2748ea69dfaf2d1b), [FHIR R4 patient-associated resource compartments](https://hl7.org/fhir/R4/compartmentdefinition.html), [Medplum explicit repository scopes](https://github.com/medplum/medplum/blob/1f2c185cb97e93b4f1decbf19a19ea41ab39e8d0/packages/server/src/fhir/accesspolicy.ts), [FHIR R4 Bundle reference resolution](https://hl7.org/fhir/R4/bundle.html#references), [Synthea source-linked synthetic FHIR output](https://github.com/synthetichealth/synthea/tree/0857400eacbbecc5a67c7d05740efa227d22db39), [FHIR R4 Provenance: source and attribution boundaries](https://hl7.org/fhir/R4/provenance.html), [Medplum Patient $match: ambiguity and disclosure gates](https://www.medplum.com/docs/api/fhir/operations/patient-match), [Language models for patient record linkage: evaluation limits](https://arxiv.org/abs/2504.15261v1), [HL7 FHIR R4 DiagnosticReport and Observation](https://hl7.org/fhir/R4/diagnosticreport.html).
 
 ### Genome Tracker
 
@@ -342,6 +344,22 @@ Route: `/import`.
 
 ## Source register
 
+### EHR2Trace: source-linked artifacts and temporal validation
+
+[Paper](https://arxiv.org/html/2609.38193v1) · reviewed 2026-11-29.
+
+Pattern: Preserve source links and distinguish clinical event time from processing time; validate saved outputs against source evidence and targeted corruptions.
+
+Boundary: Preprint v1, 2026-09-18, CC BY 4.0; methods, saved-output validation, fault evaluation and limitations inspected. No hospital data, converters or predictive experiment reproduced. Our deterministic copy/receipt tests are not its reported fault catalogue or clinical performance.
+
+### EHR2Trace patient trace and persisted-output fault tests
+
+[Repository](https://github.com/Yangxinyee/ehr2trace/tree/ee75fb244b27906da00c0dba2748ea69dfaf2d1b) · reviewed 2026-11-29.
+
+Pattern: Expose per-source lineage and test persisted artifacts rather than trust schema validity or aggregate counts alone.
+
+Boundary: Pinned trace.py, integration/test_fault_detection.py and Apache-2.0 LICENSE inspected. The repository snapshot is not asserted to be the paper's exact experiment commit. No code/data copied, package installed or benchmark run; Symphony uses its own local copy receipts and reference cases.
+
 ### FHIR R4 patient-associated resource compartments
 
 [Documentation](https://hl7.org/fhir/R4/compartmentdefinition.html) · reviewed 2026-11-28.
@@ -376,11 +394,11 @@ Boundary: Pinned README, Apache-2.0 LICENSE and FhirR4.java reference constructi
 
 ### FHIR R4 Provenance: source and attribution boundaries
 
-[Documentation](https://hl7.org/fhir/R4/provenance.html) · reviewed 2026-11-25.
+[Documentation](https://hl7.org/fhir/R4/provenance.html) · reviewed 2026-11-29.
 
 Pattern: Keep the original subject/source separate from the activity and basis that attribute a record to a local person.
 
-Boundary: R4 4.0.1 documentation (CC0), accessed 2026-11-24 and rechecked 2026-11-25. Our versioned local attribution is not a conformant FHIR Provenance resource, authenticated identity, consent or an immutable audit log. No specification text or code copied.
+Boundary: R4 4.0.1 documentation (CC0), accessed 2026-11-24 and rechecked 2026-11-25/29; import/transform and entity roles revisited for copy receipts. Our versioned local attribution is not a conformant FHIR Provenance resource, authenticated identity, consent or an immutable audit log. No specification text or code copied.
 
 ### Medplum Patient $match: ambiguity and disclosure gates
 
@@ -665,7 +683,7 @@ Boundary: Our fixed-window observed summaries and quality gates are an explorato
 ## Next development sequence
 
 1. Collect user feedback on the proposed UI baseline and refine the same theme; visual acceptance remains pending.
-2. Separate person source notebooks and owner-bound backup review are implemented. Next add explicitly reviewed legacy-source transfer/copy, preserving original source and attribution compatibility, then define cross-import identifier namespace/alias handling before multiple Patient identities in one notebook. Existing global registers and other personal imports are not migrated automatically.
+2. Separate notebooks and explicitly reviewed legacy-source copies are implemented. Next define a versioned cross-import namespace/alias review before multiple Patient identities in one notebook. Copies remain frozen historical snapshots; neither originals nor attributions are rewritten or synchronized automatically.
 3. Add user-confirmed CGM cadence/time zone and independent package reference comparisons, then reviewed analyte mappings and unit conversions preserving original values.
 4. Evaluate explicit person-scoped source-document review and extraction on de-identified field-level references before sharing or family analyses. Offspring Risk/Family Comparison require verified input identity, genotype/haplotype coverage and a validated endpoint before conversion.
 5. Validate a pinned ClinVar release adapter with merged accession, condition-alias and reference-allele checks; then evaluate external pipeline reports with explicit build, allele and cohort context.

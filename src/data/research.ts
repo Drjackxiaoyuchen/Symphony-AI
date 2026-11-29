@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-11-28";
+export const RESEARCH_DATE = "2026-11-29";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -10,6 +10,28 @@ export type ResearchSource = {
   reviewedAt?: string; // Original sources: 2026-11-16; newer reviews override this.
 };
 export const RESEARCH_SOURCES: ResearchSource[] = [
+  {
+    id: "ehr2trace-paper",
+    title: "EHR2Trace: source-linked artifacts and temporal validation",
+    kind: "Paper",
+    url: "https://arxiv.org/html/2609.38193v1",
+    reviewedAt: "2026-11-29",
+    learning:
+      "Preserve source links and distinguish clinical event time from processing time; validate saved outputs against source evidence and targeted corruptions.",
+    boundary:
+      "Preprint v1, 2026-09-18, CC BY 4.0; methods, saved-output validation, fault evaluation and limitations inspected. No hospital data, converters or predictive experiment reproduced. Our deterministic copy/receipt tests are not its reported fault catalogue or clinical performance.",
+  },
+  {
+    id: "ehr2trace-code",
+    title: "EHR2Trace patient trace and persisted-output fault tests",
+    kind: "Repository",
+    url: "https://github.com/Yangxinyee/ehr2trace/tree/ee75fb244b27906da00c0dba2748ea69dfaf2d1b",
+    reviewedAt: "2026-11-29",
+    learning:
+      "Expose per-source lineage and test persisted artifacts rather than trust schema validity or aggregate counts alone.",
+    boundary:
+      "Pinned trace.py, integration/test_fault_detection.py and Apache-2.0 LICENSE inspected. The repository snapshot is not asserted to be the paper's exact experiment commit. No code/data copied, package installed or benchmark run; Symphony uses its own local copy receipts and reference cases.",
+  },
   {
     id: "fhir-patient-compartments",
     title: "FHIR R4 patient-associated resource compartments",
@@ -60,11 +82,11 @@ export const RESEARCH_SOURCES: ResearchSource[] = [
     title: "FHIR R4 Provenance: source and attribution boundaries",
     kind: "Documentation",
     url: "https://hl7.org/fhir/R4/provenance.html",
-    reviewedAt: "2026-11-25",
+    reviewedAt: "2026-11-29",
     learning:
       "Keep the original subject/source separate from the activity and basis that attribute a record to a local person.",
     boundary:
-      "R4 4.0.1 documentation (CC0), accessed 2026-11-24 and rechecked 2026-11-25. Our versioned local attribution is not a conformant FHIR Provenance resource, authenticated identity, consent or an immutable audit log. No specification text or code copied.",
+      "R4 4.0.1 documentation (CC0), accessed 2026-11-24 and rechecked 2026-11-25/29; import/transform and entity roles revisited for copy receipts. Our versioned local attribution is not a conformant FHIR Provenance resource, authenticated identity, consent or an immutable audit log. No specification text or code copied.",
   },
   {
     id: "medplum-match",
@@ -587,9 +609,11 @@ export const SECTION_GUIDES: SectionGuide[] = [
     output:
       "Searchable timeline, linked observations, source hash, metadata CSV and reviewed JSON backups",
     current:
-      "Source register with reviewed attribution, plus separate person notebooks at /records/people with owner-bound FHIR imports, identity-change holds and reviewed JSON replacement. Existing records are preserved; notebooks stay out of the default personal report. Profiles do not authenticate clinical identity.",
-    next: "Next add explicitly reviewed legacy-source transfer/copy and cross-import namespace/alias handling. Separate notebooks accept one exact absolute Patient identity each; no automated patient matching is installed.",
+      "Source register with reviewed attribution plus separate person notebooks, owner-bound FHIR imports and explicitly reviewed legacy-source copies. Copy receipts retain source fingerprints and original attribution snapshots; v2 backups preserve their history and v1 backups remain readable. Notebooks stay out of the default personal report; profiles do not authenticate clinical identity.",
+    next: "Next define cross-import namespace/alias review before multiple Patient identities in one notebook. Copies require a current selected-person attribution and remain frozen snapshots; no automatic synchronization or patient matching is installed.",
     sources: [
+      "ehr2trace-paper",
+      "ehr2trace-code",
       "fhir-patient-compartments",
       "medplum-scoped-repository",
       "fhir-reference-resolution",
