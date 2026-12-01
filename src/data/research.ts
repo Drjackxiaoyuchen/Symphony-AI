@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-11-29";
+export const RESEARCH_DATE = "2026-12-01";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -10,6 +10,28 @@ export type ResearchSource = {
   reviewedAt?: string; // Original sources: 2026-11-16; newer reviews override this.
 };
 export const RESEARCH_SOURCES: ResearchSource[] = [
+  {
+    id: "fhir-cross-import-identity",
+    title: "FHIR R4 logical IDs, complete references and Patient links",
+    kind: "Documentation",
+    url: "https://hl7.org/fhir/R4/resource.html#id",
+    reviewedAt: "2026-12-01",
+    learning:
+      "Keep the complete source URI and service base: a logical ID is scoped to its resource type/server and does not identify a person across imports.",
+    boundary:
+      "R4 4.0.1 resource identity, references and Patient.link definitions inspected; CC0 specification, terminology terms separate. Our offline comparison does not normalize URIs, traverse Patient.link, fetch identities or authenticate patients.",
+  },
+  {
+    id: "hapi-idtype",
+    title: "HAPI FHIR IdType: full identity versus base-ignoring equality",
+    kind: "Repository",
+    url: "https://github.com/hapifhir/org.hl7.fhir.core/blob/b1f0beaafb35bb2fc8d65e85d1a95553fed40823/org.hl7.fhir.r4/src/main/java/org/hl7/fhir/r4/model/IdType.java",
+    reviewedAt: "2026-12-01",
+    learning:
+      "Separate full URI equality from comparisons that intentionally ignore the base; show base and logical ID independently during review.",
+    boundary:
+      "Pinned equals, equalsIgnoreBase, getBaseUrl/getIdPart and Apache-2.0 LICENSE.txt inspected. No HAPI code copied, library installed or cross-package execution performed. We reuse Symphony's existing strict offline URI gate and treat differing bases as unresolved.",
+  },
   {
     id: "ehr2trace-paper",
     title: "EHR2Trace: source-linked artifacts and temporal validation",
@@ -104,11 +126,11 @@ export const RESEARCH_SOURCES: ResearchSource[] = [
     title: "Language models for patient record linkage: evaluation limits",
     kind: "Paper",
     url: "https://arxiv.org/abs/2504.15261v1",
-    reviewedAt: "2026-11-25",
+    reviewedAt: "2026-12-01",
     learning:
       "Evaluate identity errors and candidate-retrieval loss separately on domain-specific labeled records before adopting automation.",
     boundary:
-      "Preprint v1, 2025-04-21, paper CC BY-NC-ND 4.0; methods, evaluation and discussion reviewed. Cancer-registry labels used probabilistic linkage plus manual review; blocking and matching were separate experiments. Data are private PHI. No model/data copied, inference run or published accuracy reproduced locally.",
+      "Preprint v1, 2025-04-21, paper CC BY-NC-ND 4.0; methods, evaluation and discussion rechecked from the versioned PDF (HTML unavailable). Cancer-registry labels used probabilistic linkage plus manual review; blocking and matching were separate experiments. Data are private PHI. No model/data copied, inference run or published accuracy reproduced locally.",
   },
 
   {
@@ -609,9 +631,11 @@ export const SECTION_GUIDES: SectionGuide[] = [
     output:
       "Searchable timeline, linked observations, source hash, metadata CSV and reviewed JSON backups",
     current:
-      "Source register with reviewed attribution plus separate person notebooks, owner-bound FHIR imports and explicitly reviewed legacy-source copies. Copy receipts retain source fingerprints and original attribution snapshots; v2 backups preserve their history and v1 backups remain readable. Notebooks stay out of the default personal report; profiles do not authenticate clinical identity.",
-    next: "Next define cross-import namespace/alias review before multiple Patient identities in one notebook. Copies require a current selected-person attribution and remain frozen snapshots; no automatic synchronization or patient matching is installed.",
+      "Reviewed source register and separate notebooks with copy receipts, plus an inspectable cross-import Patient namespace audit and reproducible identity-only JSON. Held source previews show differing service bases/IDs without accepting an alias. Existing source values, receipt formats and default-report exclusion are preserved.",
+    next: "Next define source-specific evidence, revocation and independent validation for accepted aliases. Namespace review currently explains compatibility and holds; multiple Patient identities remain blocked. Copies require current attribution and remain frozen snapshots.",
     sources: [
+      "fhir-cross-import-identity",
+      "hapi-idtype",
       "ehr2trace-paper",
       "ehr2trace-code",
       "fhir-patient-compartments",

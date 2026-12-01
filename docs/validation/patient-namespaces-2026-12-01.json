@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-01",
+  "product": "Symphony AI",
+  "method": "symphony-patient-namespace-v1",
+  "exportFormat": "symphony-patient-namespace-audit-v1",
+  "syntheticOnly": true,
+  "automated": {
+    "tests": {
+      "passed": 160,
+      "failed": 0,
+      "newCases": 13
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "researchDocs": "generated",
+    "referenceCase": {
+      "savedSourceProjections": 5000,
+      "uniqueDeclaredPatientUris": 1,
+      "exactSourceCounts": true,
+      "localDescriptiveMilliseconds": 202.9,
+      "scope": "Deterministic accounting over bounded synthetic source projections, not unique clinical events, patient-matching accuracy or a performance guarantee."
+    }
+  },
+  "browser": {
+    "engine": "ChatGPT in-app browser",
+    "target": "Local production build on disposable loopback origin",
+    "viewports": [
+      {
+        "width": 1280,
+        "height": 900
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "checks": [
+      {
+        "name": "Empty workspace does not seed profiles or identities",
+        "passed": true
+      },
+      {
+        "name": "First identity is disclosed and still requires explicit source acknowledgement",
+        "passed": true
+      },
+      {
+        "name": "Reused short ID under a different declared base is held while source values remain inspectable",
+        "passed": true
+      },
+      {
+        "name": "Identity-only export has the expected method, exact URIs, counts and independent input fingerprint",
+        "passed": true
+      },
+      {
+        "name": "Different logical IDs within one service base is explained and held",
+        "passed": true
+      },
+      {
+        "name": "Different service bases and logical IDs is explained and held",
+        "passed": true
+      },
+      {
+        "name": "Reused logical ID across service bases is explained and held",
+        "passed": true
+      },
+      {
+        "name": "Opaque identity comparison does not invent a server base",
+        "passed": true
+      },
+      {
+        "name": "Duplicate source remains held despite exact URI compatibility",
+        "passed": true
+      },
+      {
+        "name": "Same exact URI with a distinct report remains reviewable and requires acknowledgement",
+        "passed": true
+      },
+      {
+        "name": "Editing input clears compatibility preview and its export",
+        "passed": true
+      },
+      {
+        "name": "Held reviews and audit downloads do not alter saved notebook data",
+        "passed": true
+      },
+      {
+        "name": "Compatible save preserves the first source and exact new values, units, absence, offset and input hash",
+        "passed": true
+      },
+      {
+        "name": "Changing notebook owner clears the previous identity audit and export",
+        "passed": true
+      },
+      {
+        "name": "Legacy copy with current attribution still exposes and obeys the namespace hold",
+        "passed": true
+      },
+      {
+        "name": "Held legacy copy creates neither a new source nor a receipt",
+        "passed": true
+      },
+      {
+        "name": "Editing copy review clears the old namespace hold",
+        "passed": true
+      },
+      {
+        "name": "Final mobile identity comparison stacks and stays within the viewport",
+        "passed": true,
+        "observed": {
+          "cardScroll": 267,
+          "cardWidth": 267,
+          "columns": "235px",
+          "documentWidth": 385,
+          "viewport": 390
+        }
+      },
+      {
+        "name": "Mobile observations retain their named keyboard-focusable internal scroll region",
+        "passed": true,
+        "observed": {
+          "scroll": 650,
+          "tabIndex": 0,
+          "width": 269
+        }
+      },
+      {
+        "name": "Final mobile namespace hold keeps acknowledgement and save disabled",
+        "passed": true
+      },
+      {
+        "name": "Final mobile export preserves exact comparison inputs and independent SHA-256",
+        "passed": true
+      },
+      {
+        "name": "Identity export excludes observation values, source notes and family data",
+        "passed": true
+      },
+      {
+        "name": "Mobile source editing clears the held preview and its audit download",
+        "passed": true
+      },
+      {
+        "name": "Final held-source reviews and audit exports leave saved notebook bytes unchanged",
+        "passed": true
+      },
+      {
+        "name": "Final desktop comparison uses paired columns without page overflow",
+        "passed": true,
+        "observed": {
+          "columns": "413.5px 413.5px",
+          "documentWidth": 1275,
+          "scroll": 875,
+          "viewport": 1280,
+          "width": 875
+        }
+      },
+      {
+        "name": "Browser review has no application console errors",
+        "passed": true,
+        "observed": {
+          "count": 0
+        }
+      }
+    ],
+    "scope": "Representative single-browser synthetic flows, including compatible direct imports, held namespace variants, duplicate reports, attribution-aware legacy-copy holds, identity-only exports and unchanged saved notebooks. Final production build rechecked after copy and text refinements.",
+    "screenshots": [
+      "../screenshots/symphony-patient-namespaces-2026-12-01.jpg",
+      "../screenshots/symphony-patient-namespaces-mobile-2026-12-01.jpg"
+    ]
+  },
+  "visualAcceptance": "Pending explicit user feedback",
+  "limits": [
+    "Literal declared-URI comparison only; no patient verification, accepted aliases, probabilistic linkage, normalization or Patient.link traversal",
+    "Input SHA-256 is a reproducibility fingerprint, not a signature or anonymization",
+    "Source identifiers and filenames may contain private information; audits stay local unless explicitly shared",
+    "Unencrypted local storage and non-atomic cross-tab guards",
+    "One browser checked; cross-browser interoperability and clinical identity error rates are unestablished",
+    "No private health/genome data, external corpus, model inference, paid service or third-party uploads used"
+  ]
+}

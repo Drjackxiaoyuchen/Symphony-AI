@@ -13,6 +13,12 @@ import {
 } from "@/components/ui/ledger-tools";
 import { ReferenceAudit } from "@/components/reference-audit";
 import { ObservationTable } from "@/components/medical-observations";
+import { PatientNamespaceReview } from "@/components/patient-namespace-review";
+import {
+  auditPatientNamespaces,
+  patientNamespaceReport,
+  type PatientNamespaceAudit,
+} from "@/lib/patient-namespaces";
 import LegacyRecordCopy, { CopyReceipt } from "@/components/legacy-record-copy";
 import { useLedger } from "@/lib/use-ledger";
 import { KEYS } from "@/lib/user-data";
@@ -181,6 +187,8 @@ function Notebook({ person }: { person: FamilyProfile }) {
     [preview, setPreview] = useState<{
       record: MedicalRecord;
       snapshot: NotebookSnapshot;
+      compatibility: PatientNamespaceAudit;
+      hold: string;
     } | null>(null),
     [sourceAck, setSourceAck] = useState(false),
     [backupText, setBackupText] = useState(""),
@@ -314,13 +322,19 @@ function Notebook({ person }: { person: FamilyProfile }) {
       record.warnings.push(
         "Source hash covers UTF-8 pasted text; it may differ from original file bytes. Keep the original source.",
       );
-      await parsePersonNotebook(
-        appendNotebookSource(notebook, record),
-        person.id,
-      );
+      const compatibility = auditPatientNamespaces(notebook.entries, record);
+      let hold = "";
+      try {
+        await parsePersonNotebook(
+          appendNotebookSource(notebook, record),
+          person.id,
+        );
+      } catch (e) {
+        hold = messageOf(e);
+      }
       assertNotebookSnapshot(localStorage, person.id, expected);
       if (mounted.current && token === request.current)
-        setPreview({ record, snapshot: expected });
+        setPreview({ record, snapshot: expected, compatibility, hold });
     }, "source");
   }
   const feedback = (area: string) =>
@@ -549,10 +563,9 @@ function Notebook({ person }: { person: FamilyProfile }) {
         />
         <p className="text-caption text-stone-500 mb-4">
           Paste a local HL7® FHIR® R4 JSON Bundle. Check its Patient reference
-          against the selected person yourself. One exact source Patient
-          reference is allowed within each notebook; different source systems
-          are held for future namespace review. The source hash covers the
-          pasted UTF-8 text.
+          against the selected person yourself. Each notebook accepts one exact
+          Patient URI. The review below explains namespace holds; it does not
+          approve an alias. The source hash covers the pasted UTF-8 text.
         </p>
         <Field label="FHIR Bundle JSON">
           <textarea
@@ -588,6 +601,37 @@ function Notebook({ person }: { person: FamilyProfile }) {
             <p className="text-micro text-stone-500 mt-2 break-all">
               Pasted text SHA-256: {preview.record.sourceSha256}
             </p>
+            <PatientNamespaceReview
+              audit={preview.compatibility}
+              disabled={disabled}
+              onExport={() =>
+                run(async () => {
+                  const token = request.current,
+                    report = await patientNamespaceReport(
+                      preview.compatibility,
+                    );
+                  if (!mounted.current || token !== request.current) return;
+                  assertNotebookSnapshot(
+                    localStorage,
+                    person.id,
+                    preview.snapshot,
+                  );
+                  downloadFile(
+                    "symphony-source-identity-audit.json",
+                    JSON.stringify(report, null, 2),
+                    "application/json",
+                  );
+                  setNotice(
+                    "Identity audit downloaded for this preview only. It contains source identifiers; keep it private.",
+                  );
+                }, "source")
+              }
+            />
+            {preview.hold && (
+              <p role="alert" className="text-caption text-amber-800 mt-4">
+                {preview.hold} Review is available; this source cannot be saved.
+              </p>
+            )}
             <ObservationTable record={preview.record} />
             <ReferenceAudit record={preview.record} />
             <label className="flex items-start gap-2 text-caption mt-4">
@@ -595,6 +639,7 @@ function Notebook({ person }: { person: FamilyProfile }) {
                 type="checkbox"
                 className="mt-1"
                 checked={sourceAck}
+                disabled={disabled || !!preview.hold}
                 onChange={(e) => setSourceAck(e.target.checked)}
               />
               I checked this source Patient against {person.name}, reviewed the
@@ -603,10 +648,10 @@ function Notebook({ person }: { person: FamilyProfile }) {
             <div className="flex flex-wrap gap-2 mt-4">
               <button
                 className={primaryClass}
-                disabled={disabled || !sourceAck}
+                disabled={disabled || !sourceAck || !!preview.hold}
                 onClick={() =>
                   run(async () => {
-                    if (!notebook) return;
+                    if (!notebook || preview.hold) return;
                     await save(
                       appendNotebookSource(notebook, preview.record),
                       preview.snapshot,
