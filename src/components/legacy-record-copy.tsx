@@ -13,6 +13,11 @@ import {
 } from "./ui/ledger-tools";
 import { ObservationTable } from "./medical-observations";
 import { ReferenceAudit } from "./reference-audit";
+import { PatientNamespaceReview } from "./patient-namespace-review";
+import {
+  PatientNamespaceHold,
+  type PatientNamespaceAudit,
+} from "@/lib/patient-namespaces";
 import { useLedger } from "@/lib/use-ledger";
 import { KEYS } from "@/lib/user-data";
 import { medicalRecordSchema, validateRecordSet } from "@/lib/medical-records";
@@ -108,6 +113,8 @@ export default function LegacyRecordCopy({
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [notice, setNotice] = useState("");
+  const [namespaceHold, setNamespaceHold] =
+    useState<PatientNamespaceAudit | null>(null);
   const generation = useRef(0),
     active = useRef(true);
   const ownIds = new Set(
@@ -131,6 +138,7 @@ export default function LegacyRecordCopy({
     setDraft(null);
     setAck(false);
     setBusy(false);
+    setNamespaceHold(null);
   }, [snapshot.raw, snapshot.identity, records.stored, owners.stored]);
   function invalidate() {
     generation.current++;
@@ -138,6 +146,7 @@ export default function LegacyRecordCopy({
     setAck(false);
     setError("");
     setNotice("");
+    setNamespaceHold(null);
   }
   async function preview() {
     invalidate();
@@ -153,8 +162,10 @@ export default function LegacyRecordCopy({
       );
       if (active.current && token === generation.current) setDraft(next);
     } catch (e) {
-      if (active.current && token === generation.current)
-        setError(messageOf(e));
+      if (active.current && token === generation.current) {
+        if (e instanceof PatientNamespaceHold) setNamespaceHold(e.audit);
+        else setError(messageOf(e));
+      }
     } finally {
       if (active.current && token === generation.current) setBusy(false);
     }
@@ -337,6 +348,7 @@ export default function LegacyRecordCopy({
           </div>
         </div>
       )}
+      {namespaceHold && <PatientNamespaceReview audit={namespaceHold} />}
       {error && (
         <p role="alert" className="text-caption text-red-700 mt-4">
           {error}

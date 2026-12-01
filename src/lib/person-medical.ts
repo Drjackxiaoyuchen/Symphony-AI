@@ -18,6 +18,7 @@ import {
 import { parseLedger } from "./personal-ledgers";
 import { buildReferenceResolver } from "./fhir-references";
 import { KEYS } from "./user-data";
+import { assertPatientNamespaceCompatibility } from "./patient-namespaces";
 
 export const PERSON_MEDICAL_METHOD = "symphony-person-medical-v1";
 export const COPY_NOTEBOOK_FORMAT = "symphony-person-medical-v2";
@@ -209,6 +210,7 @@ export function appendNotebookSource(
   source: MedicalRecord,
   at = new Date().toISOString(),
 ) {
+  assertPatientNamespaceCompatibility(notebook.entries, source);
   if (notebook.entries.some((r) => r.id === source.id))
     throw new Error("This source ID is already saved.");
   const next = personNotebookSchema.parse({
