@@ -1,0 +1,38 @@
+# CGM cadence review and support sensitivity
+
+Review/export: `symphony-cgm-cadence-review-v1`. Shared support policy: `symphony-cgm-support-v2`. Added 2026-12-02 on `codex/cgm-cadence-review`. Draft pending completion of interrupted browser checks; not yet merged or visually accepted.
+
+## Target, assumptions and validity gates
+
+For one normalized CGM record, this analysis describes glucose exposure conditional on a declared sampling-support interval c. Readings retain the existing validation, chronological sorting and last-valid-value deduplication. Values are in mmol/L and instants are preserved. The chosen c must be a whole number from 1 to 30 minutes. This is a bounded product input, not a recommended sensor frequency or a validated physiological interval. Users must consult their source documentation and acknowledge before applying it.
+
+Support for each reading at t_i is [t_i, min(t_i+c, t_(i+1))); the final reading contributes [t_n, t_n+c). W = t_n+c−t_1. Longer gaps stay missing. Duration-weighted mean, population SD/CV, observed TIR, coverage and existing GMI availability gates all use this same support. Calendar audit aggregation also uses c and retains the device's IANA time zone. No interpolation, imputation, resampling, timestamp reinterpretation or device-wear verification is added.
+
+Without a declaration, the previous automatic policy remains: upper median of positive gaps ≤20 minutes, or 5-minute fallback if none exists. Outputs distinguish `declared`, `inferred` and `fallback`, and carry the support method. A declaration can reduce inferred coverage when sample losses have inflated the observed gap. It does not establish the true device interval or correct missing-not-at-random selection.
+
+For observed in-range duration I, observed duration O and window W, observed TIR = 100 I/O. Full-window sensitivity bounds are [100 I/W, 100 (I+W−O)/W]. These are deterministic identification bounds conditional on support, not confidence intervals, sensor-error intervals or clinical predictions. They make no claim about glucose before or after W.
+
+## Scenarios, application scope and reproducibility
+
+The comparison shows the automatic baseline, explicit 1/5/15-minute scenarios and the applied custom interval if different. Scenarios are alternative assumptions, not estimates or recommendations. Each scenario uses its own final interval and therefore a different W. Comparing their bounds does not hold the full-window estimand fixed. Larger c can change the mean and observed TIR through different duration weights and final support; there is no assumed monotonicity for TIR or its bounds.
+
+The applied declaration belongs to the current source object in the glucose view. Draft edits clear acknowledgement without applying them. Reload/navigation/dataset replacement clears the declaration. Raw stored readings are unchanged. Dashboard, default personal JSON reports, sample-based hourly percentiles and meal analysis retain their existing methods. The default report link explicitly discloses automatic cadence; it is not an export of this view's declaration.
+
+`Export applied analysis` downloads source filename/upload time/unit, normalized valid readings, selected declaration or null, support method, device time zone, summary, full hourly audit and scenario results. These inputs permit recalculation of the declared result. The hourly CSV appends support method, cadence minutes and cadence source without shifting existing columns. This is a local output, not an import/restore format, signature, original-file hash or anonymization. It includes private glucose values and source identifiers; keep it private. Existing offset-free timestamp interpretation cannot be recovered from normalized instants. Reproduction of calendar partitions requires the recorded zone and compatible time-zone rules.
+
+## Primary sources inspected and actual use
+
+1. [iglu CGMS2DayByDay documentation](https://irinagain.github.io/iglu/reference/CGMS2DayByDay.html) and [pinned R/utils.R](https://github.com/irinagain/iglu/blob/68fcc626c85101e181b74d975fef8616048d40ae/R/utils.R), DESCRIPTION version **4.5.4**, accessed 2026-12-02. Inspected explicit `dt0`, median-frequency inference, grid-width adjustment and maximum-gap interpolation. DESCRIPTION declares **GPL >=2**. Informed explicit cadence provenance and disclosure that interpolation policies differ. No source copied, package installed or iglu result reproduced. Local R is present, but iglu is not installed; independent CGM-package execution remains pending.
+2. [Yu, Umpierrez and Peng, arXiv:2410.03091v1](https://arxiv.org/html/2410.03091v1), 2024-10-04 preprint, **CC BY 4.0**, rechecked 2026-12-02. Reviewed the full-window TIR functional, intermittent/monotone missingness assumptions M1/M2, conditional availability condition C2, IPW construction and simulation sensitivity evaluation. Motivated distinguishing observed-duration summaries from full-window targets. Its population estimator, model fitting, standard errors and reported performance are not reproduced. This implementation remains an individual-record deterministic sensitivity analysis.
+
+Screened but not adopted: the [anonymous-4FAD/Gluformer Hugging Face model card](https://huggingface.co/anonymous-4FAD/Gluformer/blob/main/README.md), rechecked 2026-12-02. It describes one-hour forecasting and five-minute example timestamps, but its loading identifier differs from its repository identifier and the inspected card has no license declaration. No remote code, weights, inference or evaluation result was used. A bioRxiv-restricted CGM missingness/cadence search did not produce a directly verified implementation candidate; no bioRxiv result is adopted. No paid or gated service was introduced.
+
+## Validation and incomplete checks
+
+Eight new reference/integration tests cover systematic sample loss, invalid declarations, unchanged defaults and input, independent second-grid integration for irregular sub-minute sampling, midnight splitting, scenario-specific denominators, JSON recalculation/CSV provenance/default-report separation, and a 4,320-reading 30-day accounting reference. Together with the existing suite: **168 tests passed**, typecheck and production build passed. The reference case's 124.5 ms is one local descriptive timing, not a performance guarantee or clinical benchmark.
+
+The synthetic three-reading fixture (6,12,6 mmol/L at 0,10,20 minutes) yields automatic c=10, W=30, O=30 and 100% coverage. Declared c=5 gives W=25, O=15, I=10, 60% coverage, observed TIR 66.67% and full-window bounds 40–80%. The second-grid oracle independently checks mean, CV, TIR and duration accounting, not device accuracy.
+
+See [validation evidence](../validation/cgm-cadence-2026-12-02.json). Eleven initial browser checks passed, including desktop acknowledgement, invalid inputs, applied summary/JSON/hourly CSV, draft separation, mobile table containment and reload reset. Later control interactions failed to update; browser automation then timed out and reset, including a fresh-session recovery attempt. No application console errors were captured, but the cause remains unresolved. Do not count those actions as passing or merge until repeated successfully. The mobile screenshot precedes an existing-pattern stacked-header refinement; recapture is pending.
+
+Next: resume this branch, complete custom/mobile controls, reset, dataset replacement and default-report navigation checks, and recapture the mobile header before merging. Then add explicit analysis time zone and reviewed timestamp interpretation, followed by independent CGM-package numerical comparisons. No clinical accuracy, multi-browser coverage or user visual acceptance has been established.

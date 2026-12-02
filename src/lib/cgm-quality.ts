@@ -86,8 +86,8 @@ function finish<
  * a column with their actual duration; skipped hours have zero duration.
  * No interpolation, gap filling, sample-count coverage, or treatment inference.
  */
-export function buildCgmQuality(input: CgmReading[]) {
-  const exposure = cgmExposure(input);
+export function buildCgmQuality(input: CgmReading[], declaredCadence?: number) {
+  const exposure = cgmExposure(input, declaredCadence);
   if (!exposure) return null;
   const { readings, cadence, weights, cadenceInferred } = exposure;
   const start = Date.parse(readings[0].t);
@@ -185,6 +185,8 @@ export function buildCgmQuality(input: CgmReading[]) {
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     cadenceMinutes: cadence,
     cadenceInferred,
+    cadenceSource: exposure.cadenceSource,
+    supportMethod: exposure.supportMethod,
     start: new Date(start).toISOString(),
     endExclusive: new Date(end).toISOString(),
     windowMinutes,
@@ -217,6 +219,9 @@ export function qualityCsvRows(
       "method",
       "source_file",
       "uploaded_at",
+      "support_method",
+      "cadence_minutes",
+      "cadence_source",
     ],
     ...quality.days.flatMap((day) =>
       day.hours.map((cell) => [
@@ -233,6 +238,9 @@ export function qualityCsvRows(
         quality.method,
         source?.filename || null,
         source?.uploadedAt || null,
+        quality.supportMethod,
+        quality.cadenceMinutes,
+        quality.cadenceSource,
       ]),
     ),
   ];

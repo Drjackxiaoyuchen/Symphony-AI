@@ -1,6 +1,6 @@
 # Symphony AI: research-informed development
 
-Library updated: **2026-12-01**. Individual source review dates are retained below.
+Library updated: **2026-12-02**. Individual source review dates are retained below.
 
 This pass reviews all 18 original sections. It adopts interface and data-quality patterns while keeping unimplemented integrations and clinical interpretation explicitly separate from imported observations. The catalog behind the app and this document is `src/data/research.ts`; regenerate this document with `npm run docs:research`.
 
@@ -37,6 +37,8 @@ This pass reviews all 18 original sections. It adopts interface and data-quality
 - 2026-11-29: Added explicitly reviewed copies from the source register into person notebooks, gated on current selected-person attribution. Original stores are unchanged; v2 receipts preserve review/source context and survive removal/undo. V1 backups remain readable, and restore previews disclose copy-history replacement. See [method and validation scope](methods/record-copy-v1.md).
 
 - 2026-12-01: Completed the unfinished cross-import Patient namespace audit: inspect held and compatible source previews, distinguish reused IDs across service bases from different local IDs and opaque identities, export a method-tagged identity audit with an independently checked input fingerprint, and retain existing write/ownership gates. See [method and validation scope](methods/patient-namespaces-v1.md).
+
+- 2026-12-02 draft: Added reviewed view-local CGM cadence, explicit support provenance in summaries/hourly CSV, cadence sensitivity scenarios and normalized-input JSON exports. Existing inferred defaults stay compatible. Initial desktop flows and mobile layout were inspected; interrupted browser interaction checks and final mobile recapture must be completed before merge. See [method and validation scope](methods/cgm-cadence-v1.md).
 
 ## Evidence and implementation boundaries
 
@@ -98,11 +100,11 @@ Route: `/glucose`.
 
 **Output:** Date-selectable trace, interactive hourly coverage audit, missing-duration TIR bounds, exploratory hourly profile and CSV/JSON reports
 
-**Current:** Local duration-weighted metrics, missing-calendar-day/hour audit including DST, algebraic TIR sensitivity bounds and reproducible hourly exports. Personal meal summaries retain observation quality gates.
+**Current:** Duration-weighted metrics and calendar audit now accept a reviewed, view-local sensor cadence. A sensitivity comparison and normalized-input JSON retain exact assumptions; source readings and default personal reports remain unchanged. Personal meal summaries retain existing observation gates.
 
-**Next:** Add user-confirmed sensor cadence and report time zone, then reference-validation against an independent CGM package. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.
+**Next:** Finish interrupted browser interactions and final mobile recapture before merging the draft cadence review. Then add explicit analysis time zone and reviewed timestamp interpretation, followed by independent CGM-package numerical comparisons. Cadence review is view-local and must be renewed after reload or dataset replacement. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.
 
-**References:** [Nightscout](https://github.com/nightscout/cgm-remote-monitor), [iglu AGP documentation](https://irinagain.github.io/iglu/reference/agp.html), [International Consensus on Time in Range (2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6973648/), [Yu et al. — TIR with incompletely observed trajectories (arXiv v1)](https://arxiv.org/abs/2410.03091v1), [iglu day-by-time plots](https://irinagain.github.io/iglu/articles/lasagna_plots.html), [Predicting Postprandial Glycemic Responses With Limited Data (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11883769/).
+**References:** [iglu grid frequency and explicit interpolation policy](https://github.com/irinagain/iglu/blob/68fcc626c85101e181b74d975fef8616048d40ae/R/utils.R), [Nightscout](https://github.com/nightscout/cgm-remote-monitor), [iglu AGP documentation](https://irinagain.github.io/iglu/reference/agp.html), [International Consensus on Time in Range (2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6973648/), [Yu et al. — TIR with incompletely observed trajectories (arXiv v1)](https://arxiv.org/abs/2410.03091v1), [iglu day-by-time plots](https://irinagain.github.io/iglu/articles/lasagna_plots.html), [Predicting Postprandial Glycemic Responses With Limited Data (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11883769/).
 
 ### Supplements
 
@@ -346,6 +348,14 @@ Route: `/import`.
 
 ## Source register
 
+### iglu grid frequency and explicit interpolation policy
+
+[Repository](https://github.com/irinagain/iglu/blob/68fcc626c85101e181b74d975fef8616048d40ae/R/utils.R) · reviewed 2026-12-02.
+
+Pattern: Make cadence and missing-gap assumptions explicit, including whether frequency was declared or inferred.
+
+Boundary: Version 4.5.4, pinned CGMS2DayByDay, dt0 inference/adjustment, interpolation and DESCRIPTION GPL >=2 inspected. No source copied or package installed. Symphony retains bounded left-hold support and does not reproduce iglu's interpolated grid or clinical metrics. Independent CGM-package execution remains pending.
+
 ### FHIR R4 logical IDs, complete references and Patient links
 
 [Documentation](https://hl7.org/fhir/R4/resource.html#id) · reviewed 2026-12-01.
@@ -532,11 +542,11 @@ Boundary: The 3.9–10.0 mmol/L range is a diabetes reporting convention; indivi
 
 ### Yu et al. — TIR with incompletely observed trajectories (arXiv v1)
 
-[Paper](https://arxiv.org/abs/2410.03091v1) · reviewed 2026-11-19.
+[Paper](https://arxiv.org/abs/2410.03091v1) · reviewed 2026-12-02.
 
 Pattern: Define the full time window and show the effect of missingness before interpreting observed-only TIR.
 
-Boundary: Preprint about population-level inpatient inference. Our individual-record missing-duration bounds are a separate algebraic sensitivity analysis; its IPW estimator is not implemented.
+Boundary: Preprint v1, CC BY 4.0, methods and MAR/positivity conditions rechecked 2026-12-02. Population-level inpatient inference differs from our deterministic individual-record support scenarios and algebraic bounds. No IPW estimator, population confidence interval or reported result reproduced.
 
 ### iglu day-by-time plots
 
@@ -702,7 +712,7 @@ Boundary: Our fixed-window observed summaries and quality gates are an explorato
 
 1. Collect user feedback on the proposed UI baseline and refine the same theme; visual acceptance remains pending.
 2. Versioned cross-import namespace comparison and held-source review are implemented. Next define source-specific identity evidence, revocation and independent validation before accepting aliases or multiple Patient identities in one notebook. Exact URI comparison is not patient verification. Copies remain frozen historical snapshots.
-3. Add user-confirmed CGM cadence/time zone and independent package reference comparisons, then reviewed analyte mappings and unit conversions preserving original values.
+3. Finish interrupted browser interaction checks and mobile recapture for the draft cadence-review branch before merging; retain its tested code and numerical references. Then add explicit analysis time zone and timestamp interpretation, followed by independent CGM-package numerical comparisons. Default reports retain automatic cadence; reviewed analyte mappings and unit conversions must preserve original values.
 4. Evaluate explicit person-scoped source-document review and extraction on de-identified field-level references before sharing or family analyses. Offspring Risk/Family Comparison require verified input identity, genotype/haplotype coverage and a validated endpoint before conversion.
 5. Validate a pinned ClinVar release adapter with merged accession, condition-alias and reference-allele checks; then evaluate external pipeline reports with explicit build, allele and cohort context.
 

@@ -8,7 +8,15 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI glucose workspace — proposed UI with synthetic data](docs/screenshots/symphony-glucose-overview-2026-11-19.jpg)
 
-## Latest revision for UI review — 2026-12-01
+## Latest revision for UI review — 2026-12-02
+
+**Glucose analysis now lets you review the sampling interval.** Declare and acknowledge a whole-minute cadence, then compare its duration-weighted summary, coverage and missing-time TIR bounds with the automatic baseline and explicit scenarios. This view's trace gaps and hourly audit follow the applied declaration; changing a draft does not silently apply it.
+
+![CGM cadence review — proposed Symphony AI UI using invented readings](docs/screenshots/symphony-cgm-cadence-2026-12-02.jpg)
+
+Open **Glucose & Diet → Sampling support**. **Export applied analysis** preserves normalized readings, the declaration, method, time zone, summary, hourly audit and scenario denominators. Hourly CSV also records cadence provenance. The declaration clears on reload, navigation or dataset replacement; dashboard, default personal reports and meal analysis retain their existing methods. See [method and references](docs/methods/cgm-cadence-v1.md), [validation evidence](docs/validation/cgm-cadence-2026-12-02.json) and [preliminary mobile capture](docs/screenshots/symphony-cgm-cadence-mobile-2026-12-02.jpg). Browser automation failed during later interaction checks; a stacked mobile header refinement awaits recapture. This revision is retained in a draft PR until browser checks are completed. Time-zone selection and independent CGM-package comparisons remain next work. **UI acceptance remains with the user.**
+
+## Patient-namespace revision — 2026-12-01
 
 **Person notebooks now explain cross-import Patient identity compatibility.** A source preview compares the complete incoming URI with saved structured sources, showing the declared service base and logical ID. Reused short IDs across bases, different local IDs and distinct opaque identifiers remain held. Valid parsed reports can be inspected while held, and a local identity-only JSON audit preserves the method, exact comparison inputs and their SHA-256 fingerprint.
 

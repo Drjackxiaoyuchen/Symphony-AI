@@ -186,7 +186,7 @@ export default function GlucoseQuality({
                             setSelected({ day: row.day, hour: hour.hour });
                             onSelectDay(row.day);
                           }}
-                        className={`relative h-8 w-full min-w-[22px] rounded-md border transition-colors ${selectedCell ? "border-copper-700 ring-2 ring-copper-700 ring-offset-1" : "border-transparent"} ${missing ? "audit-missing" : ""}`}
+                          className={`relative h-8 w-full min-w-[22px] rounded-md border transition-colors ${selectedCell ? "border-copper-700 ring-2 ring-copper-700 ring-offset-1" : "border-transparent"} ${missing ? "audit-missing" : ""}`}
                           style={
                             missing
                               ? {}
@@ -354,11 +354,13 @@ export default function GlucoseQuality({
               required for these bounds.
             </p>
             <p>
-              Each valid reading supports at most one inferred sensor interval (
-              {quality.cadenceMinutes.toFixed(1)} min;{" "}
-              {quality.cadenceInferred
-                ? "upper median of positive gaps ≤20 min"
-                : "5 min fallback: sensor cadence cannot be inferred"}
+              Each valid reading supports at most one {quality.cadenceSource}{" "}
+              sensor interval ({quality.cadenceMinutes.toFixed(1)} min;{" "}
+              {quality.cadenceSource === "declared"
+                ? "user-declared for this view"
+                : quality.cadenceInferred
+                  ? "upper median of positive gaps ≤20 min"
+                  : "5 min fallback: sensor cadence cannot be inferred"}
               ). The final reading contributes one such interval. Coverage
               therefore describes this explicit support convention, rather than
               verified device wear.
