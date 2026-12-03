@@ -1,6 +1,6 @@
 # CGM cadence review and support sensitivity
 
-Review/export: `symphony-cgm-cadence-review-v1`. Shared support policy: `symphony-cgm-support-v2`. Added 2026-12-02 on `codex/cgm-cadence-review`. Draft pending completion of interrupted browser checks; not yet merged or visually accepted.
+Review/export: `symphony-cgm-cadence-review-v1`. Shared support policy: `symphony-cgm-support-v2`. Added 2026-12-02 on `codex/cgm-cadence-review`. Draft PR #12 pending completion of interrupted browser checks and the pasted-CSV UI checks added 2026-12-03; not yet merged or visually accepted.
 
 ## Target, assumptions and validity gates
 
@@ -36,3 +36,13 @@ The synthetic three-reading fixture (6,12,6 mmol/L at 0,10,20 minutes) yields au
 See [validation evidence](../validation/cgm-cadence-2026-12-02.json). Eleven initial browser checks passed, including desktop acknowledgement, invalid inputs, applied summary/JSON/hourly CSV, draft separation, mobile table containment and reload reset. Later control interactions failed to update; browser automation then timed out and reset, including a fresh-session recovery attempt. No application console errors were captured, but the cause remains unresolved. Do not count those actions as passing or merge until repeated successfully. The mobile screenshot precedes an existing-pattern stacked-header refinement; recapture is pending.
 
 Next: resume this branch, complete custom/mobile controls, reset, dataset replacement and default-report navigation checks, and recapture the mobile header before merging. Then add explicit analysis time zone and reviewed timestamp interpretation, followed by independent CGM-package numerical comparisons. No clinical accuracy, multi-browser coverage or user visual acceptance has been established.
+
+## 2026-12-03 continuation: pasted CSV and retained blocker
+
+The Import Data page adds a pasted-CGM CSV review path. It uses `parseCgmCsv` and the same preview constructor as file-based CSV imports, with the shared unit selection and existing timestamp, exclusion, duplicate and glucose-validity rules. Pasted UTF-8 text is bounded at 30 MB. Its source name is explicitly `pasted-cgm.csv`; it is not represented as an original uploaded file. A pending CGM preview is cleared when text or units change. Input controls are disabled while a file parse is in progress. Nothing is persisted until the existing Save reviewed data action.
+
+Primary-source recheck on 2026-12-03: pinned iglu 4.5.4 `CGMS2DayByDay` and DESCRIPTION GPL >=2, the documented `dt0`/gap/time-zone parameters, and Yu et al. v1 assumptions M1/M2 and C2 were inspected again. They continue to inform explicit support assumptions and separation of observed/full-window targets. HF Gluformer card was re-screened without integrating code, weights or reported metrics. A bioRxiv-restricted search returned no directly adopted CGM implementation. No numerical policy or inference model changed in this continuation; no external CGM-package comparison was run.
+
+The resumed browser environment had no in-app browser. Chrome could initially open the clean local page, but its file chooser could not set the synthetic file without broader extension file access. No extension setting was changed. Native picker/reconnection attempts then timed out and reset the browser session, including a fresh connection attempt. These are recorded as failed tool operations, not application passes; the application-versus-automation cause of the earlier checkbox issue is still unresolved. The pasted path is useful independently of the test environment, but its browser checks must be completed before merge. Current evidence: [2026-12-03 validation/resume record](../validation/cgm-cadence-2026-12-03.json). Prior screenshots remain preliminary; there is no new screenshot or visual acceptance.
+
+Resume PR #12 rather than opening a replacement feature: preview invalid and valid pasted CSV, verify text/unit edit invalidation and deliberate save, exercise custom cadence/reset/reload on mobile, replace the source through a second tab and verify declaration invalidation, verify default-report separation, then recapture desktop/mobile and rerun CI before merging. Time-zone selection and independent package comparison remain subsequent work.

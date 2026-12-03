@@ -8,7 +8,13 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI glucose workspace — proposed UI with synthetic data](docs/screenshots/symphony-glucose-overview-2026-11-19.jpg)
 
-## Latest revision for UI review — 2026-12-02
+## Latest draft revision — 2026-12-03
+
+**Small CGM exports can now be pasted for review.** Import Data has a local CSV text field using the same declared-unit, timestamp and reading parser as uploaded CSV. Inspect the normalized rows before saving. Editing pasted text or changing the glucose unit clears a pending CGM preview, and the source is explicitly labeled `pasted-cgm.csv`.
+
+This continues [draft PR #12](https://github.com/Drjackxiaoyuchen/Symphony-AI/pull/12). The automated suite, typecheck and production build pass. Browser reconnection timed out before new UI checks could be performed; pasted-input flows and the cadence/mobile checks below remain required before merge. No extension permissions were changed. See [current validation and resume steps](docs/validation/cgm-cadence-2026-12-03.json). **Main remains unchanged; visual acceptance remains pending.**
+
+## Cadence proposal for UI review — 2026-12-02
 
 **Glucose analysis now lets you review the sampling interval.** Declare and acknowledge a whole-minute cadence, then compare its duration-weighted summary, coverage and missing-time TIR bounds with the automatic baseline and explicit scenarios. This view's trace gaps and hourly audit follow the applied declaration; changing a draft does not silently apply it.
 

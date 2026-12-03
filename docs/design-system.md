@@ -53,3 +53,5 @@ Next: collect visual feedback and continue the same scheme in person-scoped sour
 2026-12-02: CGM sampling-support review extends the same copper/ivory cards, serif hierarchy, paired inputs and explicit acknowledgement. A keyboard-focusable table contains scenario overflow on mobile; applied and draft states stay distinct. Desktop/mobile screenshots are proposals; visual acceptance remains pending.
 
 Cadence-review validation note: the initial mobile capture exposed a cramped heading beside the export button. The existing `stackOnMobile` title pattern is now applied. Browser automation became unavailable before recapture; the final mobile header and interrupted interactions remain a pre-merge check.
+
+2026-12-03 draft: Import Data adds a full-width local CGM CSV text-review card using existing serif headings, copper controls and rounded fields. Source text/unit edits clear the staged review. Browser connection failures prevented inspection or new screenshots; the proposal stays in PR #12 and is not visually accepted.

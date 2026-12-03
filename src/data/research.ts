@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-12-02";
+export const RESEARCH_DATE = "2026-12-03";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -15,7 +15,7 @@ export const RESEARCH_SOURCES: ResearchSource[] = [
     title: "iglu grid frequency and explicit interpolation policy",
     kind: "Repository",
     url: "https://github.com/irinagain/iglu/blob/68fcc626c85101e181b74d975fef8616048d40ae/R/utils.R",
-    reviewedAt: "2026-12-02",
+    reviewedAt: "2026-12-03",
     learning:
       "Make cadence and missing-gap assumptions explicit, including whether frequency was declared or inferred.",
     boundary:
@@ -275,14 +275,14 @@ export const RESEARCH_SOURCES: ResearchSource[] = [
   },
   {
     id: "cgm-missingness",
-    reviewedAt: "2026-12-02",
+    reviewedAt: "2026-12-03",
     title: "Yu et al. — TIR with incompletely observed trajectories (arXiv v1)",
     kind: "Paper",
     url: "https://arxiv.org/abs/2410.03091v1",
     learning:
       "Define the full time window and show the effect of missingness before interpreting observed-only TIR.",
     boundary:
-      "Preprint v1, CC BY 4.0, methods and MAR/positivity conditions rechecked 2026-12-02. Population-level inpatient inference differs from our deterministic individual-record support scenarios and algebraic bounds. No IPW estimator, population confidence interval or reported result reproduced.",
+      "Preprint v1, CC BY 4.0, methods and MAR/positivity conditions rechecked 2026-12-03. Population-level inpatient inference differs from our deterministic individual-record support scenarios and algebraic bounds. No IPW estimator, population confidence interval or reported result reproduced.",
   },
   {
     id: "iglu-lasagna",
@@ -565,8 +565,8 @@ export const SECTION_GUIDES: SectionGuide[] = [
     output:
       "Date-selectable trace, interactive hourly coverage audit, missing-duration TIR bounds, exploratory hourly profile and CSV/JSON reports",
     current:
-      "Duration-weighted metrics and calendar audit now accept a reviewed, view-local sensor cadence. A sensitivity comparison and normalized-input JSON retain exact assumptions; source readings and default personal reports remain unchanged. Personal meal summaries retain existing observation gates.",
-    next: "Finish interrupted browser interactions and final mobile recapture before merging the draft cadence review. Then add explicit analysis time zone and reviewed timestamp interpretation, followed by independent CGM-package numerical comparisons. Cadence review is view-local and must be renewed after reload or dataset replacement. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.",
+      "Draft cadence review includes duration-weighted metrics and calendar audit with a reviewed, view-local sensor cadence. A sensitivity comparison and normalized-input JSON retain exact assumptions; source readings and default personal reports remain unchanged. Personal meal summaries retain existing observation gates.",
+    next: "Complete pasted-CSV preview/edit/unit-change checks, interrupted cadence interactions and final mobile recapture before merging PR #12. Browser access remains blocked as of 2026-12-03. Then add explicit analysis time zone and reviewed timestamp interpretation, followed by independent CGM-package numerical comparisons. Cadence review is view-local and must be renewed after reload or dataset replacement. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.",
     sources: [
       "nightscout",
       "iglu-cadence",
