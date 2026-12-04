@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-02",
+  "product": "Symphony AI",
+  "method": "symphony-cgm-cadence-review-v1",
+  "supportMethod": "symphony-cgm-support-v2",
+  "syntheticOnly": true,
+  "status": "Draft PR; browser completion and final mobile recapture required before merge",
+  "automated": {
+    "tests": {
+      "passed": 168,
+      "failed": 0,
+      "newCases": 8
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "researchDocs": "generated",
+    "referenceCase": {
+      "readings": 4320,
+      "nominalDurationDays": 30,
+      "sampleSpacingMinutes": 10,
+      "declaredCadenceMinutes": 5,
+      "expectedObservedMinutes": 21600,
+      "expectedWindowMinutes": 43195,
+      "expectedObservedTirPct": 50,
+      "localDescriptiveMilliseconds": 124.5,
+      "scope": "Systematic sample-loss accounting; local descriptive timing, not clinical accuracy."
+    },
+    "independentNumericalReference": "Second-grid integration with irregular sub-minute sampling and cadence 1,5,15,30; mean, CV, TIR, duration and calendar conservation checked",
+    "externalPackageComparison": "Not run; installed R has no iglu package; no package installed"
+  },
+  "browser": {
+    "engine": "ChatGPT in-app browser",
+    "target": "Disposable loopback origin; local production build",
+    "viewports": [
+      {
+        "width": 1280,
+        "height": 900
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "checks": [
+      {
+        "name": "Synthetic import uses the automatic ten-minute baseline initially",
+        "passed": true
+      },
+      {
+        "name": "Cadence declaration requires acknowledgement",
+        "passed": true
+      },
+      {
+        "name": "Editing a draft clears its acknowledgement",
+        "passed": true
+      },
+      {
+        "name": "Out-of-range cadence is held with a useful error",
+        "passed": true
+      },
+      {
+        "name": "Reviewed cadence updates the summary and applied state",
+        "passed": true
+      },
+      {
+        "name": "Applied JSON contains the declared support method, normalized input and exact reference totals",
+        "passed": true
+      },
+      {
+        "name": "JSON calendar detail conserves support and preserves zero/null cells",
+        "passed": true
+      },
+      {
+        "name": "Hourly CSV records applied cadence, source and support version",
+        "passed": true
+      },
+      {
+        "name": "An edited draft leaves the applied five-minute analysis active",
+        "passed": true
+      },
+      {
+        "name": "Mobile sensitivity table stays inside a named keyboard-focusable scroll region",
+        "passed": true
+      },
+      {
+        "name": "Reload clears the view-local declaration and restores inferred coverage",
+        "passed": true
+      }
+    ],
+    "mobileLayout": {
+      "viewport": 390,
+      "documentWidth": 385,
+      "tableRegionWidth": 303,
+      "tableScrollWidth": 640,
+      "tabIndex": 0
+    },
+    "interruptedChecks": [
+      "Custom cadence application and reset on mobile",
+      "Dataset replacement invalidation",
+      "Default-report preservation through browser navigation"
+    ],
+    "blocker": "After viewport changes, later checkbox/keyboard actions did not update state. No application console errors were captured. The browser then timed out and reset its kernel; a fresh-session recovery also timed out. Automation versus application cause remains unresolved. These actions are not counted as passing and must be repeated before merge.",
+    "screenshots": [
+      "../screenshots/symphony-cgm-cadence-2026-12-02.jpg",
+      "../screenshots/symphony-cgm-cadence-mobile-2026-12-02.jpg"
+    ],
+    "screenshotScope": "Desktop sensitivity table is current. Mobile capture precedes a one-prop stacked-header refinement made after inspection revealed cramped heading text; final mobile recapture remains pending."
+  },
+  "visualAcceptance": "Pending explicit user feedback",
+  "limits": [
+    "Declaration is view-local, user supplied and unverified; reload/navigation/dataset replacement clears it",
+    "Each cadence scenario changes the final support interval and full-window estimand",
+    "No interpolation, imputation, population estimator, clinical accuracy claim or confidence interval",
+    "Calendar grouping remains device-local; timestamp reinterpretation and zone selection remain next work",
+    "Exports include normalized readings and may contain private identifiers; no original-file hash or signature",
+    "Only invented readings were imported; no private health/genome data, model weights, paid services or third-party data uploads"
+  ]
+}

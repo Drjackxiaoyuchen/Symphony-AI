@@ -42,3 +42,7 @@ Example: W=120 min, O=60 min, I=30 min gives observed TIR 50% and full-window bo
 `tests/cgm-quality.test.ts` checks exact algebraic endpoints and all integer-minute completions, conservation against the summary support model, range thresholds, fully missing dates, midnight splitting, an independent minute-grid oracle for irregular/gapped sampling, New York's 23/25-hour days, Lord Howe's 23.5/24.5-hour days, detail truncation, null preservation, CSV and JSON provenance.
 
 The browser review uses a deterministic **synthetic** 14-day fixture, desktop/mobile layouts and keyboard-operable inspection. These checks validate implementation properties, not clinical performance or equivalence to iglu. Independent package comparison, user-confirmed cadence and a report-level time-zone selector remain next work. No forecasting model is installed.
+
+## 2026-12-02 extension
+
+[CGM support v2 and cadence review](cgm-cadence-v1.md) adds an optional declared cadence. Existing automatic inference and fallback stay compatible. Audit outputs now carry a support method and cadence source; declared runs use the chosen interval in the same support equation. The view-local review does not rewrite stored readings or default personal reports.

@@ -8,7 +8,29 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI glucose workspace — proposed UI with synthetic data](docs/screenshots/symphony-glucose-overview-2026-11-19.jpg)
 
-## Latest revision for UI review — 2026-12-01
+## Latest draft revision — 2026-12-04
+
+**CGM support now has an independent numerical reference.** Eight synthetic cases were executed against py-agata 0.0.8 in a separate environment: 31 matched metric checks and 16 duration checks passed. Raw default-threshold and sample/population-CV differences remain visible; this is not clinical validation. The results now serve as eight automated regression cases. See [method and reproduction](docs/methods/cgm-reference-pyagata-v1.md).
+
+![Current desktop cadence review — invented data, UI proposal](docs/screenshots/symphony-cgm-cadence-2026-12-04.jpg)
+
+Fifteen desktop browser checks now cover pasted CSV review, text/unit edits, cadence/reset/reload, cross-tab source replacement and automatic default reports. [PR #12](https://github.com/Drjackxiaoyuchen/Symphony-AI/pull/12) stays a draft: stale browser attachments prevented final mobile resizing, and Chrome download completion was not captured. See [current validation](docs/validation/cgm-cadence-2026-12-04.json). **Main is unchanged; visual acceptance remains pending.**
+
+## Pasted-input draft revision — 2026-12-03
+
+**Small CGM exports can now be pasted for review.** Import Data has a local CSV text field using the same declared-unit, timestamp and reading parser as uploaded CSV. Inspect the normalized rows before saving. Editing pasted text or changing the glucose unit clears a pending CGM preview, and the source is explicitly labeled `pasted-cgm.csv`.
+
+This continues [draft PR #12](https://github.com/Drjackxiaoyuchen/Symphony-AI/pull/12). The automated suite, typecheck and production build pass. Browser reconnection timed out before new UI checks could be performed; pasted-input flows and the cadence/mobile checks below remain required before merge. No extension permissions were changed. See [current validation and resume steps](docs/validation/cgm-cadence-2026-12-03.json). **Main remains unchanged; visual acceptance remains pending.**
+
+## Cadence proposal for UI review — 2026-12-02
+
+**Glucose analysis now lets you review the sampling interval.** Declare and acknowledge a whole-minute cadence, then compare its duration-weighted summary, coverage and missing-time TIR bounds with the automatic baseline and explicit scenarios. This view's trace gaps and hourly audit follow the applied declaration; changing a draft does not silently apply it.
+
+![CGM cadence review — proposed Symphony AI UI using invented readings](docs/screenshots/symphony-cgm-cadence-2026-12-02.jpg)
+
+Open **Glucose & Diet → Sampling support**. **Export applied analysis** preserves normalized readings, the declaration, method, time zone, summary, hourly audit and scenario denominators. Hourly CSV also records cadence provenance. The declaration clears on reload, navigation or dataset replacement; dashboard, default personal reports and meal analysis retain their existing methods. See [method and references](docs/methods/cgm-cadence-v1.md), [validation evidence](docs/validation/cgm-cadence-2026-12-02.json) and [preliminary mobile capture](docs/screenshots/symphony-cgm-cadence-mobile-2026-12-02.jpg). Browser automation failed during later interaction checks; a stacked mobile header refinement awaits recapture. This revision is retained in a draft PR until browser checks are completed. Time-zone selection and independent CGM-package comparisons remain next work. **UI acceptance remains with the user.**
+
+## Patient-namespace revision — 2026-12-01
 
 **Person notebooks now explain cross-import Patient identity compatibility.** A source preview compares the complete incoming URI with saved structured sources, showing the declared service base and logical ID. Reused short IDs across bases, different local IDs and distinct opaque identifiers remain held. Valid parsed reports can be inspected while held, and a local identity-only JSON audit preserves the method, exact comparison inputs and their SHA-256 fingerprint.
 

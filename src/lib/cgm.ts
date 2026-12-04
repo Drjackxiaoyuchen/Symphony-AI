@@ -20,6 +20,12 @@ export type ParseResult =
   | { ok: true; readings: CgmReading[]; unit: GlucoseUnit; warnings: string[] }
   | { ok: false; error: string };
 export const CGM_METHOD = "symphony-cgm-v1";
+export const CGM_SUPPORT_METHOD = "symphony-cgm-support-v2";
+export function validateCadence(minutes: number) {
+  if (!Number.isInteger(minutes) || minutes < 1 || minutes > 30)
+    throw new Error("Enter a whole-number cadence from 1 to 30 minutes.");
+  return minutes;
+}
 export const CGM_RANGE = { low: 3.9, high: 10, veryHigh: 13.9 };
 
 export function parseCgmCsv(
@@ -181,7 +187,8 @@ export function buildDailyTrace(
 }
 
 // Shared support model for summary statistics and the calendar coverage audit.
-export function cgmExposure(input: CgmReading[]) {
+export function cgmExposure(input: CgmReading[], declaredCadence?: number) {
+  if (declaredCadence !== undefined) validateCadence(declaredCadence);
   const readings = validReadings(input);
   if (!readings.length) return null;
   const intervals = readings
@@ -189,10 +196,17 @@ export function cgmExposure(input: CgmReading[]) {
     .map((r, i) => (Date.parse(r.t) - Date.parse(readings[i].t)) / 60000)
     .filter((n) => n > 0 && n <= 20)
     .sort((a, b) => a - b);
-  const cadence = intervals.length
+  const inferredCadence = intervals.length
     ? intervals[Math.floor(intervals.length / 2)]
     : 5;
-  // Left-hold each reading for at most one inferred sensor interval; gaps remain missing.
+  const cadence = declaredCadence ?? inferredCadence;
+  const cadenceSource =
+    declaredCadence !== undefined
+      ? ("declared" as const)
+      : intervals.length
+        ? ("inferred" as const)
+        : ("fallback" as const);
+  // A reading supports at most one chosen interval; longer gaps remain missing.
   const weights = readings.map((r, i) =>
     i + 1 < readings.length
       ? Math.min(
@@ -201,11 +215,18 @@ export function cgmExposure(input: CgmReading[]) {
         )
       : cadence,
   );
-  return { readings, cadence, weights, cadenceInferred: intervals.length > 0 };
+  return {
+    readings,
+    cadence,
+    weights,
+    cadenceSource,
+    cadenceInferred: cadenceSource === "inferred",
+    supportMethod: CGM_SUPPORT_METHOD,
+  };
 }
 
-export function computeStats(input: CgmReading[]) {
-  const exposure = cgmExposure(input);
+export function computeStats(input: CgmReading[], declaredCadence?: number) {
+  const exposure = cgmExposure(input, declaredCadence);
   if (!exposure) return null;
   const { readings, cadence, weights } = exposure;
   const observedMinutes = weights.reduce((a, b) => a + b, 0);
@@ -237,6 +258,8 @@ export function computeStats(input: CgmReading[]) {
     observedMinutes,
     elapsedMinutes,
     cadence,
+    cadenceSource: exposure.cadenceSource,
+    supportMethod: exposure.supportMethod,
     count: readings.length,
     days: dailyReadings(readings).size,
     start: readings[0].t,

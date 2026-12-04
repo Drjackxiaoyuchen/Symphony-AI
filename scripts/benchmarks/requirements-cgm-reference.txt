@@ -1,0 +1,5 @@
+# Optional offline validation environment, never a web-app dependency.
+py-agata==0.0.8
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3

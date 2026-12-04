@@ -47,10 +47,31 @@ const button =
 const CGM_TEMPLATE =
   "timestamp,glucose_mmol_l\n2026-11-15T08:00:00+08:00,5.2\n2026-11-15T08:05:00+08:00,5.4\n2026-11-15T08:10:00+08:00,5.3\n";
 
+function cgmPreview(
+  parsed: ReturnType<typeof parseCgmCsv>,
+  sourceFile: string,
+  uploadedAt = new Date().toISOString(),
+): Pending {
+  if (!parsed.ok) throw new Error(parsed.error);
+  return {
+    kind: "cgm",
+    data: {
+      uploadedAt,
+      sourceFile,
+      count: parsed.readings.length,
+      unit: parsed.unit,
+      readings: parsed.readings,
+      warnings: parsed.warnings,
+    },
+    warnings: parsed.warnings,
+  };
+}
+
 export default function ImportPage() {
   const cgm = useLocalData<CgmStored>(KEYS.cgm);
   const genome = useLocalData<GenomeStored>(KEYS.genome);
   const bloodwork = useLocalData<BloodworkStored>(KEYS.bloodwork);
+  const [cgmText, setCgmText] = useState("");
   const [unit, setUnit] = useState<GlucoseUnit | "">("");
   const [pending, setPending] = useState<Pending | null>(null);
   const [busy, setBusy] = useState<Kind | null>(null);
@@ -73,19 +94,7 @@ export default function ImportPage() {
         const parsed = /\.xlsx?$/i.test(file.name)
           ? await parseCgmXlsx(file, unit || undefined)
           : parseCgmCsv(await file.text(), unit || undefined);
-        if (!parsed.ok) throw new Error(parsed.error);
-        setPending({
-          kind,
-          data: {
-            uploadedAt,
-            sourceFile: file.name,
-            count: parsed.readings.length,
-            unit: parsed.unit,
-            readings: parsed.readings,
-            warnings: parsed.warnings,
-          },
-          warnings: parsed.warnings,
-        });
+        setPending(cgmPreview(parsed, file.name, uploadedAt));
       } else if (kind === "genome") {
         const parsed = parseGenomeText(await file.text());
         if (!parsed.ok) throw new Error(parsed.error);
@@ -212,9 +221,12 @@ export default function ImportPage() {
             <select
               aria-label="File glucose unit"
               value={unit}
-              onChange={(event) =>
-                setUnit(event.target.value as GlucoseUnit | "")
-              }
+              disabled={busy !== null}
+              onChange={(event) => {
+                setUnit(event.target.value as GlucoseUnit | "");
+                if (pending?.kind === "cgm") setPending(null);
+                setMessage(null);
+              }}
               className="mt-1 w-full rounded-lg border-cream-300 text-caption"
             >
               <option value="">Read from column header</option>
@@ -275,6 +287,59 @@ export default function ImportPage() {
           </button>
         </ImportCard>
       </div>
+
+      <Card>
+        <h3 className="font-serif text-title">Paste a CGM CSV export</h3>
+        <p className="text-caption text-stone-500 mt-2">
+          Use the glucose unit selection above. Preview the same validated
+          readings before saving; edits clear the pending CGM review. Pasted
+          data is labeled pasted-cgm.csv, not an original file.
+        </p>
+        <label className="block text-caption text-stone-600 mt-4">
+          CGM CSV text
+          <textarea
+            rows={5}
+            disabled={busy !== null}
+            value={cgmText}
+            className="mt-1 w-full rounded-xl border-cream-300 font-mono text-micro"
+            placeholder="timestamp,glucose_mmol_l…"
+            onChange={(e) => {
+              setCgmText(e.target.value);
+              if (pending?.kind === "cgm") setPending(null);
+              setMessage(null);
+            }}
+          />
+        </label>
+        <button
+          className={`${button} mt-3 disabled:opacity-40`}
+          disabled={busy !== null || !cgmText.trim()}
+          onClick={() => {
+            setPending(null);
+            setMessage(null);
+            try {
+              if (
+                new TextEncoder().encode(cgmText).byteLength >
+                30 * 1024 * 1024
+              )
+                throw new Error("Use CSV text under 30 MB.");
+              setPending(
+                cgmPreview(
+                  parseCgmCsv(cgmText, unit || undefined),
+                  "pasted-cgm.csv",
+                ),
+              );
+            } catch (e) {
+              setMessage({
+                error: true,
+                text:
+                  e instanceof Error ? e.message : "Unable to parse CSV text.",
+              });
+            }
+          }}
+        >
+          Preview pasted CGM
+        </button>
+      </Card>
 
       {busy && (
         <p role="status" className="text-body text-stone-500">

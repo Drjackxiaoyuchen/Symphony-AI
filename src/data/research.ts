@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-12-01";
+export const RESEARCH_DATE = "2026-12-04";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -10,6 +10,28 @@ export type ResearchSource = {
   reviewedAt?: string; // Original sources: 2026-11-16; newer reviews override this.
 };
 export const RESEARCH_SOURCES: ResearchSource[] = [
+  {
+    id: "py-agata-reference",
+    title: "py-agata 0.0.8: explicit CGM metric conventions",
+    kind: "Repository",
+    url: "https://github.com/gcappon/py_agata/tree/d3da90ae8f1fd362598c6e8d4ea7d2f580d1fffd",
+    reviewedAt: "2026-12-04",
+    learning:
+      "Compare matched estimands explicitly: inclusive thresholds, homogeneous-grid support, sample versus population SD, and undefined single-point sample CV.",
+    boundary:
+      "GPL-3.0 repository/license and installed 0.0.8 methods inspected. Verified PyPI wheel ran only in a separate synthetic validation environment. Eight cases passed 31 harmonized metrics and 16 duration checks; raw default differences remain visible. No package/source is added to the app; clinical or whole-package equivalence is not established.",
+  },
+  {
+    id: "iglu-cadence",
+    title: "iglu grid frequency and explicit interpolation policy",
+    kind: "Repository",
+    url: "https://github.com/irinagain/iglu/blob/68fcc626c85101e181b74d975fef8616048d40ae/R/utils.R",
+    reviewedAt: "2026-12-03",
+    learning:
+      "Make cadence and missing-gap assumptions explicit, including whether frequency was declared or inferred.",
+    boundary:
+      "Version 4.5.4, pinned CGMS2DayByDay, dt0 inference/adjustment, interpolation and DESCRIPTION GPL >=2 inspected. No source copied or package installed. Symphony retains bounded left-hold support and does not reproduce iglu's interpolated grid or clinical metrics. Independent CGM-package execution remains pending.",
+  },
   {
     id: "fhir-cross-import-identity",
     title: "FHIR R4 logical IDs, complete references and Patient links",
@@ -264,14 +286,14 @@ export const RESEARCH_SOURCES: ResearchSource[] = [
   },
   {
     id: "cgm-missingness",
-    reviewedAt: "2026-11-19",
+    reviewedAt: "2026-12-03",
     title: "Yu et al. — TIR with incompletely observed trajectories (arXiv v1)",
     kind: "Paper",
     url: "https://arxiv.org/abs/2410.03091v1",
     learning:
       "Define the full time window and show the effect of missingness before interpreting observed-only TIR.",
     boundary:
-      "Preprint about population-level inpatient inference. Our individual-record missing-duration bounds are a separate algebraic sensitivity analysis; its IPW estimator is not implemented.",
+      "Preprint v1, CC BY 4.0, methods and MAR/positivity conditions rechecked 2026-12-03. Population-level inpatient inference differs from our deterministic individual-record support scenarios and algebraic bounds. No IPW estimator, population confidence interval or reported result reproduced.",
   },
   {
     id: "iglu-lasagna",
@@ -554,10 +576,12 @@ export const SECTION_GUIDES: SectionGuide[] = [
     output:
       "Date-selectable trace, interactive hourly coverage audit, missing-duration TIR bounds, exploratory hourly profile and CSV/JSON reports",
     current:
-      "Local duration-weighted metrics, missing-calendar-day/hour audit including DST, algebraic TIR sensitivity bounds and reproducible hourly exports. Personal meal summaries retain observation quality gates.",
-    next: "Add user-confirmed sensor cadence and report time zone, then reference-validation against an independent CGM package. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.",
+      "Draft cadence review includes duration-weighted metrics and calendar audit with a reviewed, view-local sensor cadence. A sensitivity comparison and normalized-input JSON retain exact assumptions; source readings and default personal reports remain unchanged. Personal meal summaries retain existing observation gates.",
+    next: "Pasted-source review, cadence scope and reset now have 15 desktop checks. Complete mobile capture/controls and browser download verification before merging PR #12; stale browser attachments block resizing. Extend timestamp/time-zone review and the first external-package comparison to calendars, sub-minute data and iglu. Cadence review is view-local and must be renewed after reload or dataset replacement. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.",
     sources: [
       "nightscout",
+      "py-agata-reference",
+      "iglu-cadence",
       "iglu",
       "cgm-consensus",
       "iglu-lasagna",

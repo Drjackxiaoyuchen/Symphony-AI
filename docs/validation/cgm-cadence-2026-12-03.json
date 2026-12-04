@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-03",
+  "product": "Symphony AI",
+  "branch": "codex/cgm-cadence-review",
+  "pullRequest": "https://github.com/Drjackxiaoyuchen/Symphony-AI/pull/12",
+  "status": "Draft retained; new pasted-input UI and interrupted cadence checks remain unverified; main unchanged",
+  "changes": [
+    "Pasted CGM CSV preview reuses the upload parser and shared preview constructor",
+    "Source explicitly labeled pasted-cgm.csv with deliberate review/save",
+    "Editing pasted text or units clears a pending CGM preview",
+    "Input controls disabled during file parsing; existing upload flow retained"
+  ],
+  "automated": {
+    "tests": {
+      "passed": 168,
+      "failed": 0
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "algorithmChange": false,
+    "numericalReference": "Existing eight cadence reference/integration cases rerun; no new clinical or external-package claim"
+  },
+  "browser": {
+    "newChecksPassed": 0,
+    "inAppBrowser": "Unavailable in the current tool inventory",
+    "initialChrome": "Clean localhost import page opened; no pre-existing health data used",
+    "upload": "Synthetic file selection blocked by the extension file-access requirement; settings unchanged",
+    "recovery": "Native picker and reconnect operations timed out/reset; browser remained unavailable after the pasted-input implementation",
+    "screenshots": "No new screenshots; 2026-12-02 images remain preliminary",
+    "requiredBeforeMerge": [
+      "Pasted invalid/valid CSV, unit mismatch and review/save",
+      "Text/unit edits invalidate staged CGM source",
+      "Mobile cadence acknowledgement/custom interval/reset/reload",
+      "New source invalidates declaration and draft",
+      "Default personal report remains automatic",
+      "Final desktop/mobile screenshots including stacked header"
+    ]
+  },
+  "research": {
+    "accessDate": "2026-12-03",
+    "references": [
+      {
+        "url": "https://github.com/irinagain/iglu/blob/68fcc626c85101e181b74d975fef8616048d40ae/R/utils.R",
+        "version": "4.5.4; pinned SHA in URL",
+        "license": "GPL >=2 per DESCRIPTION",
+        "use": "Explicit frequency/gap assumptions; no code copied or package executed"
+      },
+      {
+        "url": "https://arxiv.org/html/2410.03091v1",
+        "version": "v1; preprint",
+        "license": "CC BY 4.0",
+        "use": "Rechecked estimand and missingness/availability assumptions; no IPW result reproduced"
+      }
+    ],
+    "screenedNotAdopted": [
+      "HF anonymous-4FAD/Gluformer card rechecked; no license declaration in inspected card, no code/weights used",
+      "bioRxiv-restricted search; no directly verified CGM implementation adopted"
+    ]
+  },
+  "privacy": "Synthetic inputs only. No private health/genome data uploaded, no model/paid service, no extension permission changes.",
+  "visualAcceptance": "Pending explicit user feedback"
+}

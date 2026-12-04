@@ -49,3 +49,11 @@ Next: collect visual feedback and continue the same scheme in person-scoped sour
 2026-11-29: Reviewed source copies reuse the same copper/ivory cards, fields and serif hierarchy. Original-source and selected-owner contexts share a responsive two-column review, with explicit acknowledgement, source-value inspection and progressively disclosed copy receipts. Metadata-only copies have an explicit empty-value message; restoration previews disclose history replacement. Screenshots remain proposals for user review.
 
 2026-12-01: Patient namespace review uses the same copper/ivory surfaces, serif hierarchy and responsive paired contexts. Complete URIs wrap, unsupported/held identities use a neutral amber state, and identity-only JSON is available beside the preview. Held source values stay inspectable while saving remains blocked. Screenshots are proposals; user acceptance remains pending.
+
+2026-12-02: CGM sampling-support review extends the same copper/ivory cards, serif hierarchy, paired inputs and explicit acknowledgement. A keyboard-focusable table contains scenario overflow on mobile; applied and draft states stay distinct. Desktop/mobile screenshots are proposals; visual acceptance remains pending.
+
+Cadence-review validation note: the initial mobile capture exposed a cramped heading beside the export button. The existing `stackOnMobile` title pattern is now applied. Browser automation became unavailable before recapture; the final mobile header and interrupted interactions remain a pre-merge check.
+
+2026-12-03 draft: Import Data adds a full-width local CGM CSV text-review card using existing serif headings, copper controls and rounded fields. Source text/unit edits clear the staged review. Browser connection failures prevented inspection or new screenshots; the proposal stays in PR #12 and is not visually accepted.
+
+2026-12-04: A new desktop capture verifies the existing cadence/pasted-source scheme. Fifteen desktop flow checks passed. Final narrow-view header capture remains blocked by stale browser test-tab attachments; the previous mobile image is still preliminary. User visual acceptance remains pending.
