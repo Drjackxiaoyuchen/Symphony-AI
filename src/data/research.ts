@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-12-03";
+export const RESEARCH_DATE = "2026-12-04";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -10,6 +10,17 @@ export type ResearchSource = {
   reviewedAt?: string; // Original sources: 2026-11-16; newer reviews override this.
 };
 export const RESEARCH_SOURCES: ResearchSource[] = [
+  {
+    id: "py-agata-reference",
+    title: "py-agata 0.0.8: explicit CGM metric conventions",
+    kind: "Repository",
+    url: "https://github.com/gcappon/py_agata/tree/d3da90ae8f1fd362598c6e8d4ea7d2f580d1fffd",
+    reviewedAt: "2026-12-04",
+    learning:
+      "Compare matched estimands explicitly: inclusive thresholds, homogeneous-grid support, sample versus population SD, and undefined single-point sample CV.",
+    boundary:
+      "GPL-3.0 repository/license and installed 0.0.8 methods inspected. Verified PyPI wheel ran only in a separate synthetic validation environment. Eight cases passed 31 harmonized metrics and 16 duration checks; raw default differences remain visible. No package/source is added to the app; clinical or whole-package equivalence is not established.",
+  },
   {
     id: "iglu-cadence",
     title: "iglu grid frequency and explicit interpolation policy",
@@ -566,9 +577,10 @@ export const SECTION_GUIDES: SectionGuide[] = [
       "Date-selectable trace, interactive hourly coverage audit, missing-duration TIR bounds, exploratory hourly profile and CSV/JSON reports",
     current:
       "Draft cadence review includes duration-weighted metrics and calendar audit with a reviewed, view-local sensor cadence. A sensitivity comparison and normalized-input JSON retain exact assumptions; source readings and default personal reports remain unchanged. Personal meal summaries retain existing observation gates.",
-    next: "Complete pasted-CSV preview/edit/unit-change checks, interrupted cadence interactions and final mobile recapture before merging PR #12. Browser access remains blocked as of 2026-12-03. Then add explicit analysis time zone and reviewed timestamp interpretation, followed by independent CGM-package numerical comparisons. Cadence review is view-local and must be renewed after reload or dataset replacement. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.",
+    next: "Pasted-source review, cadence scope and reset now have 15 desktop checks. Complete mobile capture/controls and browser download verification before merging PR #12; stale browser attachments block resizing. Extend timestamp/time-zone review and the first external-package comparison to calendars, sub-minute data and iglu. Cadence review is view-local and must be renewed after reload or dataset replacement. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.",
     sources: [
       "nightscout",
+      "py-agata-reference",
       "iglu-cadence",
       "iglu",
       "cgm-consensus",

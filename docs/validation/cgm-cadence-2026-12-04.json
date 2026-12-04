@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-04",
+  "product": "Symphony AI",
+  "pullRequest": "https://github.com/Drjackxiaoyuchen/Symphony-AI/pull/12",
+  "status": "Draft retained; desktop flows verified, mobile resizing blocked by stale browser attachments",
+  "syntheticOnly": true,
+  "browser": {
+    "engine": "Chrome through connected browser extension",
+    "origin": "Fresh disposable localhost origin; no private data",
+    "viewport": {
+      "width": 1412,
+      "height": 1294
+    },
+    "checks": [
+      {
+        "name": "Fresh origin has no saved CGM dataset and empty pasted input is held",
+        "passed": true
+      },
+      {
+        "name": "Invalid pasted CSV shows an error without a saveable preview",
+        "passed": true
+      },
+      {
+        "name": "Declared-column unit mismatch is held",
+        "passed": true
+      },
+      {
+        "name": "Valid pasted source is explicitly labeled and reviewed before saving",
+        "passed": true
+      },
+      {
+        "name": "Editing CSV clears a staged CGM review",
+        "passed": true
+      },
+      {
+        "name": "Changing units clears a staged CGM review",
+        "passed": true
+      },
+      {
+        "name": "Reviewed cadence applies and exposes 60 percent coverage",
+        "passed": true
+      },
+      {
+        "name": "Editing a cadence draft leaves the applied value active and clears acknowledgement",
+        "passed": true
+      },
+      {
+        "name": "Custom cadence applies only after review and is present in the comparison",
+        "passed": true
+      },
+      {
+        "name": "Explicit reset restores the automatic baseline and clears the form",
+        "passed": true
+      },
+      {
+        "name": "Out-of-range cadence displays an error and preserves the applied cadence",
+        "passed": true
+      },
+      {
+        "name": "A different source with identical filename/count invalidates the applied cadence, draft and acknowledgement",
+        "passed": true
+      },
+      {
+        "name": "Default personal report retains automatic coverage and original values after a view-local declaration",
+        "passed": true,
+        "observed": {
+          "coverage": "100.0%",
+          "mean": "8.00 mmol/L"
+        }
+      },
+      {
+        "name": "Leaving and returning to the glucose view clears its declaration",
+        "passed": true
+      },
+      {
+        "name": "Reload clears the declaration and restores the inferred baseline",
+        "passed": true
+      }
+    ],
+    "screenshot": "../screenshots/symphony-cgm-cadence-2026-12-04.jpg",
+    "screenshotScope": "Applied five-minute declaration with initial synthetic source, captured before replacement with the next synthetic date. No theme change or visual acceptance.",
+    "remaining": [
+      "Final mobile header capture and controls at narrow width",
+      "Browser download completion capture in Chrome"
+    ],
+    "toolFailures": [
+      "Browser setup helper timed out/reset; direct tab controls allowed continuation",
+      "Viewport setting failed because older test tabs had lost debugger attachments; normal close/reattach also failed",
+      "Chrome download-event wait timed out after 5 seconds; completion not recorded",
+      "Chrome downloads-page protocol was blocked by browser policy; no workaround or permission change attempted"
+    ],
+    "consoleMessages": {
+      "count": 8,
+      "message": "Error: Could not establish connection. Receiving end does not exist.",
+      "classification": "Connection-style messages captured during extension recovery; root cause not established, not presented as a clean console."
+    },
+    "harnessNotes": [
+      "Report definition values were read as rendered text after an accessible-name locator did not match",
+      "Reload assertion waits for workspace hydration; early preparing state was not treated as an application failure"
+    ]
+  },
+  "automated": {
+    "tests": {
+      "passed": 176,
+      "failed": 0,
+      "newExternalReferenceCases": 8
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "externalComparison": "cgm-pyagata-reference-2026-12-04.json",
+    "scope": "31 harmonized metrics and 16 support counts across eight minute-aligned synthetic cases; original eight cadence reference/integration tests retained"
+  },
+  "limits": [
+    "No final mobile or Chrome download-completion pass is claimed",
+    "No clinical validation or whole-package equivalence",
+    "Population/sample CV and threshold defaults differ explicitly",
+    "Calendar-zone selection and broader cross-package calendar/sub-minute validation remain unfinished"
+  ],
+  "visualAcceptance": "Pending explicit user feedback",
+  "next": "Repair stale test-tab/browser attachments, complete mobile and download verification, then merge after CI. Extend timestamp/time-zone review and external-package coverage afterward."
+}

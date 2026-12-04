@@ -55,3 +55,5 @@ Next: collect visual feedback and continue the same scheme in person-scoped sour
 Cadence-review validation note: the initial mobile capture exposed a cramped heading beside the export button. The existing `stackOnMobile` title pattern is now applied. Browser automation became unavailable before recapture; the final mobile header and interrupted interactions remain a pre-merge check.
 
 2026-12-03 draft: Import Data adds a full-width local CGM CSV text-review card using existing serif headings, copper controls and rounded fields. Source text/unit edits clear the staged review. Browser connection failures prevented inspection or new screenshots; the proposal stays in PR #12 and is not visually accepted.
+
+2026-12-04: A new desktop capture verifies the existing cadence/pasted-source scheme. Fifteen desktop flow checks passed. Final narrow-view header capture remains blocked by stale browser test-tab attachments; the previous mobile image is still preliminary. User visual acceptance remains pending.

@@ -8,7 +8,15 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI glucose workspace — proposed UI with synthetic data](docs/screenshots/symphony-glucose-overview-2026-11-19.jpg)
 
-## Latest draft revision — 2026-12-03
+## Latest draft revision — 2026-12-04
+
+**CGM support now has an independent numerical reference.** Eight synthetic cases were executed against py-agata 0.0.8 in a separate environment: 31 matched metric checks and 16 duration checks passed. Raw default-threshold and sample/population-CV differences remain visible; this is not clinical validation. The results now serve as eight automated regression cases. See [method and reproduction](docs/methods/cgm-reference-pyagata-v1.md).
+
+![Current desktop cadence review — invented data, UI proposal](docs/screenshots/symphony-cgm-cadence-2026-12-04.jpg)
+
+Fifteen desktop browser checks now cover pasted CSV review, text/unit edits, cadence/reset/reload, cross-tab source replacement and automatic default reports. [PR #12](https://github.com/Drjackxiaoyuchen/Symphony-AI/pull/12) stays a draft: stale browser attachments prevented final mobile resizing, and Chrome download completion was not captured. See [current validation](docs/validation/cgm-cadence-2026-12-04.json). **Main is unchanged; visual acceptance remains pending.**
+
+## Pasted-input draft revision — 2026-12-03
 
 **Small CGM exports can now be pasted for review.** Import Data has a local CSV text field using the same declared-unit, timestamp and reading parser as uploaded CSV. Inspect the normalized rows before saving. Editing pasted text or changing the glucose unit clears a pending CGM preview, and the source is explicitly labeled `pasted-cgm.csv`.
 

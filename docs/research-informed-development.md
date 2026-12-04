@@ -1,6 +1,6 @@
 # Symphony AI: research-informed development
 
-Library updated: **2026-12-03**. Individual source review dates are retained below.
+Library updated: **2026-12-04**. Individual source review dates are retained below.
 
 This pass reviews all 18 original sections. It adopts interface and data-quality patterns while keeping unimplemented integrations and clinical interpretation explicitly separate from imported observations. The catalog behind the app and this document is `src/data/research.ts`; regenerate this document with `npm run docs:research`.
 
@@ -41,6 +41,8 @@ This pass reviews all 18 original sections. It adopts interface and data-quality
 - 2026-12-02 draft: Added reviewed view-local CGM cadence, explicit support provenance in summaries/hourly CSV, cadence sensitivity scenarios and normalized-input JSON exports. Existing inferred defaults stay compatible. Initial desktop flows and mobile layout were inspected; interrupted browser interaction checks and final mobile recapture must be completed before merge. See [method and validation scope](methods/cgm-cadence-v1.md).
 
 - 2026-12-03 draft: Added a local pasted-CGM CSV preview through the same parser and review flow; text/unit edits invalidate the pending CGM preview. The original upload path is retained. Browser connection/upload capabilities were unavailable during the resumed check, so PR #12 remains a draft and no new UI checks are counted as passed.
+
+- 2026-12-04 draft: Added reproducible py-agata 0.0.8 comparison and eight frozen external-output regression cases. 31 harmonized metric checks and 16 duration checks passed with explicit threshold/SD adjustments. Fifteen desktop browser checks now cover pasted input, cadence/reset, cross-tab source replacement and default-report separation; a new desktop capture is published. Stale browser attachments still block final mobile resizing, and Chrome download completion was not captured. See [reference method](methods/cgm-reference-pyagata-v1.md).
 
 ## Evidence and implementation boundaries
 
@@ -104,9 +106,9 @@ Route: `/glucose`.
 
 **Current:** Draft cadence review includes duration-weighted metrics and calendar audit with a reviewed, view-local sensor cadence. A sensitivity comparison and normalized-input JSON retain exact assumptions; source readings and default personal reports remain unchanged. Personal meal summaries retain existing observation gates.
 
-**Next:** Complete pasted-CSV preview/edit/unit-change checks, interrupted cadence interactions and final mobile recapture before merging PR #12. Browser access remains blocked as of 2026-12-03. Then add explicit analysis time zone and reviewed timestamp interpretation, followed by independent CGM-package numerical comparisons. Cadence review is view-local and must be renewed after reload or dataset replacement. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.
+**Next:** Pasted-source review, cadence scope and reset now have 15 desktop checks. Complete mobile capture/controls and browser download verification before merging PR #12; stale browser attachments block resizing. Extend timestamp/time-zone review and the first external-package comparison to calendars, sub-minute data and iglu. Cadence review is view-local and must be renewed after reload or dataset replacement. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.
 
-**References:** [iglu grid frequency and explicit interpolation policy](https://github.com/irinagain/iglu/blob/68fcc626c85101e181b74d975fef8616048d40ae/R/utils.R), [Nightscout](https://github.com/nightscout/cgm-remote-monitor), [iglu AGP documentation](https://irinagain.github.io/iglu/reference/agp.html), [International Consensus on Time in Range (2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6973648/), [Yu et al. — TIR with incompletely observed trajectories (arXiv v1)](https://arxiv.org/abs/2410.03091v1), [iglu day-by-time plots](https://irinagain.github.io/iglu/articles/lasagna_plots.html), [Predicting Postprandial Glycemic Responses With Limited Data (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11883769/).
+**References:** [py-agata 0.0.8: explicit CGM metric conventions](https://github.com/gcappon/py_agata/tree/d3da90ae8f1fd362598c6e8d4ea7d2f580d1fffd), [iglu grid frequency and explicit interpolation policy](https://github.com/irinagain/iglu/blob/68fcc626c85101e181b74d975fef8616048d40ae/R/utils.R), [Nightscout](https://github.com/nightscout/cgm-remote-monitor), [iglu AGP documentation](https://irinagain.github.io/iglu/reference/agp.html), [International Consensus on Time in Range (2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6973648/), [Yu et al. — TIR with incompletely observed trajectories (arXiv v1)](https://arxiv.org/abs/2410.03091v1), [iglu day-by-time plots](https://irinagain.github.io/iglu/articles/lasagna_plots.html), [Predicting Postprandial Glycemic Responses With Limited Data (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11883769/).
 
 ### Supplements
 
@@ -349,6 +351,14 @@ Route: `/import`.
 **References:** [Open mHealth schemas](https://github.com/openmhealth/schemas), [apriha/snps](https://github.com/apriha/snps), [Medplum results and review](https://www.medplum.com/docs/labs-imaging/results-and-review), [MedGemma 1.5 4B model card](https://huggingface.co/google/medgemma-1.5-4b-it).
 
 ## Source register
+
+### py-agata 0.0.8: explicit CGM metric conventions
+
+[Repository](https://github.com/gcappon/py_agata/tree/d3da90ae8f1fd362598c6e8d4ea7d2f580d1fffd) · reviewed 2026-12-04.
+
+Pattern: Compare matched estimands explicitly: inclusive thresholds, homogeneous-grid support, sample versus population SD, and undefined single-point sample CV.
+
+Boundary: GPL-3.0 repository/license and installed 0.0.8 methods inspected. Verified PyPI wheel ran only in a separate synthetic validation environment. Eight cases passed 31 harmonized metrics and 16 duration checks; raw default differences remain visible. No package/source is added to the app; clinical or whole-package equivalence is not established.
 
 ### iglu grid frequency and explicit interpolation policy
 
@@ -714,7 +724,7 @@ Boundary: Our fixed-window observed summaries and quality gates are an explorato
 
 1. Collect user feedback on the proposed UI baseline and refine the same theme; visual acceptance remains pending.
 2. Versioned cross-import namespace comparison and held-source review are implemented. Next define source-specific identity evidence, revocation and independent validation before accepting aliases or multiple Patient identities in one notebook. Exact URI comparison is not patient verification. Copies remain frozen historical snapshots.
-3. Resume PR #12: verify pasted CSV validation, text/unit edit invalidation and dataset replacement, then finish interrupted cadence controls and mobile recapture before merging. Browser connection is blocked as of 2026-12-03; retain the tested code and numerical references. Then add explicit analysis time zone and timestamp interpretation, followed by independent CGM-package numerical comparisons. Default reports retain automatic cadence; reviewed analyte mappings and unit conversions must preserve original values.
+3. Resume PR #12: 15 desktop checks and a first external-package comparison are complete. Repair stale browser attachments and finish mobile/download verification before merge. Then add explicit analysis time zone/timestamp interpretation and extend cross-package comparisons to calendar/sub-minute cases and iglu. Default reports retain automatic cadence; reviewed analyte mappings and unit conversions must preserve original values.
 4. Evaluate explicit person-scoped source-document review and extraction on de-identified field-level references before sharing or family analyses. Offspring Risk/Family Comparison require verified input identity, genotype/haplotype coverage and a validated endpoint before conversion.
 5. Validate a pinned ClinVar release adapter with merged accession, condition-alias and reference-allele checks; then evaluate external pipeline reports with explicit build, allele and cohort context.
 
