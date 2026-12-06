@@ -41,7 +41,7 @@ export default function CgmCadenceReview({
     [source, cadence],
   );
   return (
-    <section id="sampling-support" className="scroll-mt-28">
+    <section id="sampling-support" className="scroll-mt-56 md:scroll-mt-28">
       <Card>
         <SectionTitle
           stackOnMobile

@@ -1,5 +1,7 @@
 # CGM cadence review and support sensitivity
 
+Latest review, 2026-12-06: mobile controls and final responsive previews are complete; the remaining pre-merge gate is browser download-completion verification. See [current review and sources](cgm-mobile-review-v1.md) and [machine-readable evidence](../validation/cgm-cadence-2026-12-06.json). The dated records below retain their original scope and incomplete checks; they are not all current blockers.
+
 Review/export: `symphony-cgm-cadence-review-v1`. Shared support policy: `symphony-cgm-support-v2`. Added 2026-12-02 on `codex/cgm-cadence-review`. Draft PR #12 pending completion of interrupted browser checks and the pasted-CSV UI checks added 2026-12-03; not yet merged or visually accepted.
 
 ## Target, assumptions and validity gates
@@ -52,3 +54,9 @@ Resume PR #12 rather than opening a replacement feature: preview invalid and val
 The [py-agata reference](cgm-reference-pyagata-v1.md) now provides actual external-package results for eight synthetic, minute-aligned cases. Explicit range/unit and population/sample-SD conventions are harmonized; raw differences are retained. Thirty-one metric comparisons and sixteen duration checks passed, and eight frozen external-output cases join the automated suite. This does not establish clinical accuracy, whole-package equivalence or calendar/sub-minute interoperability. No numerical policy or model changed.
 
 Fifteen desktop checks passed on a fresh local origin, including pasted invalid/valid data, unit conflict, text/unit edit invalidation, deliberate save, reviewed/custom cadence, invalid input, reset, reload, cross-tab source replacement despite matching filename/count, and default-report automatic coverage. The fresh screenshot precedes the cross-tab replacement with the next invented date. See [current evidence](../validation/cgm-cadence-2026-12-04.json). Earlier browser blockers are narrowed but not cleared: viewport changes failed on stale test-tab debugger attachments, while Chrome download-event capture timed out. The blocked downloads-page protocol was not worked around. Connection-style console messages remain unclassified. Final mobile controls/capture and browser download verification still gate merging PR #12.
+
+## 2026-12-06 continuation: mobile controls and navigation correction
+
+Browser resizing works again. Ten checks before the anchor-only CSS correction cover mobile input review, acknowledgement, applied/custom cadence, draft separation, reset/reload, table containment/keyboard scrolling and title/action stacking. A screenshot also exposed a separate problem: the two sticky mobile bars obscured the linked section heading. All six glucose anchors now use 14 rem of mobile scroll margin, retaining 7 rem at 768 px and above. Six post-build checks verify 390 px sampling navigation, 320 px sampling/trace navigation and reset, plus the desktop offset and applied result. New screenshots show the final rebuilt proposal; no visual acceptance is inferred.
+
+The 176-test suite, typecheck and production build passed. No numerical policy changed, and the external Python package was not rerun. Chrome's documented download-event capture again timed out after seven seconds. That is an unverified browser output, not a successful download check. PR #12 remains a draft until successful completion and the produced JSON can be inspected. No security setting or alternate downloads-page/filesystem inspection was used. Then proceed to explicit timestamp/time-zone review and broader independent numerical comparisons.

@@ -56,7 +56,7 @@ export default function GlucoseQuality({
     `${v.toLocaleString(undefined, { maximumFractionDigits: 1 })} min`;
 
   return (
-    <section id="data-quality" className="scroll-mt-28 space-y-5">
+    <section id="data-quality" className="scroll-mt-56 md:scroll-mt-28 space-y-5">
       <Card>
         <SectionTitle
           icon={Grid2X2}

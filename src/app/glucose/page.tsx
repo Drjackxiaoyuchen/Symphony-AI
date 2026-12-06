@@ -184,7 +184,7 @@ export default function GlucosePage() {
           </a>
         ))}
       </nav>
-      <section id="overview" className="scroll-mt-28">
+      <section id="overview" className="scroll-mt-56 md:scroll-mt-28">
         <Card>
           <div className="flex flex-wrap justify-between gap-4">
             <div>
@@ -285,7 +285,7 @@ export default function GlucosePage() {
         onApply={(minutes) => setCadenceReview({ source: stored, minutes })}
         onReset={() => setCadenceReview(null)}
       />
-      <section id="daily-trace" className="scroll-mt-28">
+      <section id="daily-trace" className="scroll-mt-56 md:scroll-mt-28">
         <Card>
           <SectionTitle
             icon={Activity}
@@ -507,7 +507,7 @@ export default function GlucosePage() {
         </Card>
       </div>
 
-      <section id="hourly-profile" className="scroll-mt-28">
+      <section id="hourly-profile" className="scroll-mt-56 md:scroll-mt-28">
         <Card>
           <SectionTitle
             icon={Activity}
@@ -598,7 +598,7 @@ export default function GlucosePage() {
         </Card>
       </section>
 
-      <section id="meal-context" className="scroll-mt-28">
+      <section id="meal-context" className="scroll-mt-56 md:scroll-mt-28">
         <Card>
           <SectionTitle
             icon={Utensils}

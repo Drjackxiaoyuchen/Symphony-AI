@@ -53,6 +53,8 @@ const lines = [
   "",
   "- 2026-12-04 draft: Added reproducible py-agata 0.0.8 comparison and eight frozen external-output regression cases. 31 harmonized metric checks and 16 duration checks passed with explicit threshold/SD adjustments. Fifteen desktop browser checks now cover pasted input, cadence/reset, cross-tab source replacement and default-report separation; a new desktop capture is published. Stale browser attachments still block final mobile resizing, and Chrome download completion was not captured. See [reference method](methods/cgm-reference-pyagata-v1.md).",
   "",
+  "- 2026-12-06 draft: Completed mobile pasted-input, acknowledgement, custom cadence, draft separation, reset/reload and keyboard-table checks. Glucose section links now reserve room for both mobile sticky bars; final narrow-width previews are published in the existing scheme. Chrome download-completion capture still times out, so PR #12 remains a draft. See [mobile review and sources](methods/cgm-mobile-review-v1.md).",
+  "",
   "## Evidence and implementation boundaries",
   "",
   "No third-party application source code, exercise media, model weights or genomic databases were copied. Public references inform our own implementation. Source/data licenses and model terms need separate review before a future integration. wger is AGPL-3.0-or-later; PhenoTips' open repository is unmaintained and is retained only as a historical interface/model reference.",

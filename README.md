@@ -8,7 +8,15 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI glucose workspace — proposed UI with synthetic data](docs/screenshots/symphony-glucose-overview-2026-11-19.jpg)
 
-## Latest draft revision — 2026-12-04
+## Latest draft revision — 2026-12-06
+
+**Mobile glucose section links now reveal the full heading below both sticky navigation bars.** The existing copper/ivory scheme is retained. Mobile pasted-input review, source acknowledgement, custom cadence, draft separation, reset/reload and keyboard table scrolling were inspected. Final rebuilt previews cover 320 px, 390 px and desktop.
+
+![Final mobile cadence proposal — invented readings, awaiting user visual acceptance](docs/screenshots/symphony-cgm-cadence-mobile-2026-12-06.jpg)
+
+All **176 tests**, typecheck and production build pass. See [review, sources and limits](docs/methods/cgm-mobile-review-v1.md), [actual validation](docs/validation/cgm-cadence-2026-12-06.json), [320 px preview](docs/screenshots/symphony-cgm-cadence-320-2026-12-06.jpg) and [desktop preview](docs/screenshots/symphony-cgm-cadence-desktop-2026-12-06.jpg). [PR #12](https://github.com/Drjackxiaoyuchen/Symphony-AI/pull/12) remains a draft because Chrome download-completion capture still times out. **Main is unchanged; user visual acceptance remains pending.** Complete that export gate before merging, then continue explicit timestamp/time-zone review and broader independent CGM comparisons.
+
+## External numerical reference — 2026-12-04
 
 **CGM support now has an independent numerical reference.** Eight synthetic cases were executed against py-agata 0.0.8 in a separate environment: 31 matched metric checks and 16 duration checks passed. Raw default-threshold and sample/population-CV differences remain visible; this is not clinical validation. The results now serve as eight automated regression cases. See [method and reproduction](docs/methods/cgm-reference-pyagata-v1.md).
 

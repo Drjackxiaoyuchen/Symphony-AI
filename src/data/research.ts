@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-12-04";
+export const RESEARCH_DATE = "2026-12-06";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -10,6 +10,17 @@ export type ResearchSource = {
   reviewedAt?: string; // Original sources: 2026-11-16; newer reviews override this.
 };
 export const RESEARCH_SOURCES: ResearchSource[] = [
+  {
+    id: "chrome-sticky-header",
+    title: "Chrome guidance: reserve space beneath sticky headers",
+    kind: "Repository",
+    url: "https://github.com/GoogleChrome/modern-web-guidance/blob/4dd968349e54ca45a05dd5c818fb035c9054b022/skills/modern-web-guidance/guides/ui-atoms/state-aware-sticky-headers.md",
+    reviewedAt: "2026-12-06",
+    learning:
+      "Allow scrolling content to clear the full sticky-header height, including the extra mobile navigation bar.",
+    boundary:
+      "Pinned guide and Apache-2.0 LICENSE inspected. Informs our own breakpoint-specific anchor margins; no source copied, scroll-state query, polyfill or dependency installed. Local narrow-width checks are not a full WCAG or cross-browser audit.",
+  },
   {
     id: "py-agata-reference",
     title: "py-agata 0.0.8: explicit CGM metric conventions",
@@ -577,7 +588,7 @@ export const SECTION_GUIDES: SectionGuide[] = [
       "Date-selectable trace, interactive hourly coverage audit, missing-duration TIR bounds, exploratory hourly profile and CSV/JSON reports",
     current:
       "Draft cadence review includes duration-weighted metrics and calendar audit with a reviewed, view-local sensor cadence. A sensitivity comparison and normalized-input JSON retain exact assumptions; source readings and default personal reports remain unchanged. Personal meal summaries retain existing observation gates.",
-    next: "Pasted-source review, cadence scope and reset now have 15 desktop checks. Complete mobile capture/controls and browser download verification before merging PR #12; stale browser attachments block resizing. Extend timestamp/time-zone review and the first external-package comparison to calendars, sub-minute data and iglu. Cadence review is view-local and must be renewed after reload or dataset replacement. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.",
+    next: "Desktop and mobile cadence controls have been inspected. Finish browser download-completion verification before merging PR #12. Then extend timestamp/time-zone review and external-package comparisons to calendars, sub-minute data and iglu. Cadence review is view-local and must be renewed after reload or dataset replacement. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.",
     sources: [
       "nightscout",
       "py-agata-reference",
