@@ -1,0 +1,235 @@
+{
+  "date": "2026-12-07",
+  "product": "Symphony AI",
+  "pullRequest": "https://github.com/Drjackxiaoyuchen/Symphony-AI/pull/12",
+  "status": "Draft retained; production JSON inspection and actual clipboard output verified; normal file download still requires manual verification",
+  "syntheticOnly": true,
+  "method": "symphony-cgm-cadence-review-v1",
+  "supportMethod": "symphony-cgm-support-v2",
+  "change": "Prepare a source-bound applied-analysis snapshot with metadata, native file link, read-only JSON inspection, clipboard output and discard. Scope guards remove stale links. Horizontal chart overflow is contained after a failed production resize check.",
+  "browser": {
+    "engine": "Chrome through connected browser extension",
+    "origin": "Disposable localhost production/development origin with invented data only",
+    "developmentChecks": [
+      {
+        "name": "Clipboard export carries the exact known five-minute estimand and bounds",
+        "passed": true,
+        "observed": {
+          "observed": 15,
+          "window": 25,
+          "coverage": 60,
+          "bounds": {
+            "lower": 40,
+            "upper": 80,
+            "missingMinutes": 10
+          }
+        }
+      },
+      {
+        "name": "Inspection text exactly matches the actual clipboard JSON and is read-only",
+        "passed": true
+      },
+      {
+        "name": "Visible native link has a local Blob target and declared JSON filename",
+        "passed": true
+      },
+      {
+        "name": "Editing the draft preserves the prepared five-minute snapshot and link",
+        "passed": true
+      },
+      {
+        "name": "Applying another cadence removes the previous prepared link and feedback",
+        "passed": true
+      },
+      {
+        "name": "Preparing again exports the new seven-minute snapshot",
+        "passed": true
+      },
+      {
+        "name": "Reset removes a prepared declared snapshot",
+        "passed": true
+      },
+      {
+        "name": "Automatic snapshot exports a null declaration and inferred ten-minute support",
+        "passed": true
+      },
+      {
+        "name": "Discard removes the file link, inspection and copy feedback",
+        "passed": true
+      },
+      {
+        "name": "Cross-tab replacement with the same filename and count removes the prepared file",
+        "passed": true
+      },
+      {
+        "name": "Fresh preparation after replacement exports only the current normalized source",
+        "passed": true
+      },
+      {
+        "name": "Reload does not restore a previous prepared file",
+        "passed": true
+      },
+      {
+        "name": "390px keyboard-activated copy exports the current applied five-minute snapshot",
+        "passed": true
+      },
+      {
+        "name": "390px inspection textarea is read-only and contained within the page",
+        "passed": true,
+        "observed": {
+          "documentWidth": 385,
+          "readOnly": true,
+          "viewport": 390,
+          "width": 269
+        }
+      },
+      {
+        "name": "320px prepared-file review remains within the page",
+        "passed": true,
+        "observed": {
+          "documentWidth": 319,
+          "viewport": 320,
+          "width": 233
+        }
+      }
+    ],
+    "initialProductionChecks": [
+      {
+        "name": "Production reload starts with no prepared file",
+        "passed": true
+      },
+      {
+        "name": "Production clipboard JSON contains exact inputs, provenance and reference totals",
+        "passed": true
+      },
+      {
+        "name": "Production inspection text is byte-identical to copied JSON",
+        "passed": true
+      },
+      {
+        "name": "Production 390px keyboard copy preserves the exact prepared artifact",
+        "passed": true
+      },
+      {
+        "name": "Production 390px file controls remain contained",
+        "passed": false,
+        "observed": {
+          "documentWidth": 411,
+          "height": 844,
+          "viewport": 390,
+          "width": 303
+        }
+      }
+    ],
+    "initialFailureResolution": "Initial production width assertion measured 411px document width at a 390px viewport. Read-only DOM inspection located an invisible Recharts tooltip at x321.5..411.28. Three glucose chart containers now clip horizontal overflow; final 390px and 320px assertions pass.",
+    "finalProductionChecks": [
+      {
+        "name": "Final production copied artifact retains the five-minute reference totals",
+        "passed": true
+      },
+      {
+        "name": "Final default desktop layout has no horizontal page overflow",
+        "passed": true,
+        "observed": {
+          "documentWidth": 957,
+          "height": 1246,
+          "viewport": 962,
+          "width": 707
+        }
+      },
+      {
+        "name": "Final production 390px keyboard copy equals the exact prepared bytes",
+        "passed": true
+      },
+      {
+        "name": "Final 390px resize contains hidden chart tooltips and prepared-file controls",
+        "passed": true,
+        "observed": {
+          "documentWidth": 385,
+          "regionWidth": 303,
+          "viewport": 390
+        }
+      },
+      {
+        "name": "Final 320px JSON inspection remains read-only, contained and byte-identical",
+        "passed": true,
+        "observed": {
+          "viewport": 320,
+          "documentWidth": 319,
+          "width": 199
+        }
+      }
+    ],
+    "finalDefaultViewport": {
+      "documentWidth": 957,
+      "height": 1246,
+      "viewport": 962,
+      "width": 707
+    },
+    "toolFailures": [
+      "Original synthesized-button download event timed out after 7000 ms",
+      "Prepared native-link download event timed out after 7000 ms",
+      "Visible-link retrieval API explicitly reported: Blob downloads are not supported by this browser.",
+      "The first action immediately after resizing navigated to Supplements instead of changing the checkbox. Fresh navigation/snapshot restored targeting; mobile checks then passed."
+    ],
+    "console": {
+      "capturedEntries": 12,
+      "warningCount": 8,
+      "errorLevelCount": 4,
+      "summary": "Warnings identify a chrome-extension URL. Four development hydration warnings name extra data-liner/gr-* attributes on body. Entries are retained as observed; no clean-console or extension-free-browser claim is made."
+    },
+    "fileDownload": {
+      "eventCapture": "Timed out on both original synthesized button and native prepared link",
+      "visibleLinkRetrieval": "Explicitly unsupported: Blob downloads are not supported by this browser.",
+      "normalBrowserCompletion": "Unverified; manual check required before merge",
+      "settingsChanged": false,
+      "blockedDownloadsProtocolOrFilesystemWorkaround": false
+    },
+    "screenshots": [
+      {
+        "path": "../screenshots/symphony-cgm-prepared-desktop-2026-12-07.jpg",
+        "width": 957,
+        "height": 1240,
+        "scope": "Final corrected production UI with invented readings; proposed visual design."
+      },
+      {
+        "path": "../screenshots/symphony-cgm-prepared-mobile-2026-12-07.jpg",
+        "width": 385,
+        "height": 833,
+        "scope": "Final corrected production UI with invented readings; proposed visual design."
+      },
+      {
+        "path": "../screenshots/symphony-cgm-prepared-320-2026-12-07.jpg",
+        "width": 315,
+        "height": 831,
+        "scope": "Final corrected production UI with invented readings; proposed visual design."
+      }
+    ]
+  },
+  "clipboardArtifact": {
+    "path": "cgm-prepared-clipboard-synthetic-2026-12-07.json",
+    "bytes": 13973,
+    "sha256": "93783b0dbad6b9e55705afa06ac5dba9bc75e4d8531064fd955587c045efb3ac",
+    "generatedAt": "2026-12-07T01:45:51.459Z",
+    "scope": "Exact UTF-8 bytes copied by the production UI, matched to visible read-only inspection; not a claimed browser file download."
+  },
+  "automated": {
+    "tests": {
+      "passed": 176,
+      "failed": 0,
+      "newTests": 0
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "analysis": "No estimator or source-data changes; frozen external-output and cadence/oracle regression cases passed. External Python comparison not rerun today."
+  },
+  "limits": [
+    "Normal operating-system file save has not been verified.",
+    "Copy/preparation errors were handled in code but clipboard-denial and out-of-memory failures were not fault-injected.",
+    "Browser checks cover the recorded desktop and 390/320px cases, not all zoom levels or browsers.",
+    "Object-URL cleanup is code-reviewed; URL revocation was not observed through hidden browser state.",
+    "No clinical validation or user visual acceptance is established."
+  ],
+  "visualAcceptance": "Pending explicit user feedback",
+  "next": "Manual native download check on the prepared synthetic report, then merge after green CI. Continue explicit timestamp/time-zone review and independent calendar/sub-minute/iglu comparisons."
+}

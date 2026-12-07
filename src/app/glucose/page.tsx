@@ -308,7 +308,7 @@ export default function GlucosePage() {
             }
           />
           {rows.length ? (
-            <div className="h-[280px] w-full">
+            <div className="h-[280px] w-full overflow-x-clip">
               <ResponsiveContainer>
                 <AreaChart
                   data={trace}
@@ -459,7 +459,8 @@ export default function GlucosePage() {
             title="Daily range summary"
             subtitle="TIR uses observed duration; completeness uses the full calendar day"
           />
-          <div className="h-[220px]">
+          {/* Inactive tooltips can retain old coordinates after resizing. */}
+          <div className="h-[220px] overflow-x-clip">
             <ResponsiveContainer>
               <BarChart data={daily}>
                 <CartesianGrid
@@ -514,7 +515,7 @@ export default function GlucosePage() {
             title="Hourly glucose profile"
             subtitle="AGP-style exploratory view · median with 25–75% and 5–95% bands"
           />
-          <div className="h-[280px]">
+          <div className="h-[280px] overflow-x-clip">
             <ResponsiveContainer>
               <ComposedChart data={agp} margin={{ left: -15, right: 10 }}>
                 <CartesianGrid

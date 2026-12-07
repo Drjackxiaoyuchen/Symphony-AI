@@ -1,6 +1,6 @@
 # Symphony AI: research-informed development
 
-Library updated: **2026-12-06**. Individual source review dates are retained below.
+Library updated: **2026-12-07**. Individual source review dates are retained below.
 
 This pass reviews all 18 original sections. It adopts interface and data-quality patterns while keeping unimplemented integrations and clinical interpretation explicitly separate from imported observations. The catalog behind the app and this document is `src/data/research.ts`; regenerate this document with `npm run docs:research`.
 
@@ -45,6 +45,8 @@ This pass reviews all 18 original sections. It adopts interface and data-quality
 - 2026-12-04 draft: Added reproducible py-agata 0.0.8 comparison and eight frozen external-output regression cases. 31 harmonized metric checks and 16 duration checks passed with explicit threshold/SD adjustments. Fifteen desktop browser checks now cover pasted input, cadence/reset, cross-tab source replacement and default-report separation; a new desktop capture is published. Stale browser attachments still block final mobile resizing, and Chrome download completion was not captured. See [reference method](methods/cgm-reference-pyagata-v1.md).
 
 - 2026-12-06 draft: Completed mobile pasted-input, acknowledgement, custom cadence, draft separation, reset/reload and keyboard-table checks. Glucose section links now reserve room for both mobile sticky bars; final narrow-width previews are published in the existing scheme. Chrome download-completion capture still times out, so PR #12 remains a draft. See [mobile review and sources](methods/cgm-mobile-review-v1.md).
+
+- 2026-12-07 draft: Added deliberate preparation of the applied analysis, source/cadence/count/file-size metadata, a native download link, read-only JSON inspection and a verified clipboard output. Prepared files clear on applied cadence/source changes, reset, discard and reload. Chrome tools explicitly report unsupported Blob downloads; normal file completion remains a manual pre-merge check. See [prepared export method and evidence](methods/cgm-prepared-export-v1.md).
 
 ## Evidence and implementation boundaries
 
@@ -108,7 +110,7 @@ Route: `/glucose`.
 
 **Current:** Draft cadence review includes duration-weighted metrics and calendar audit with a reviewed, view-local sensor cadence. A sensitivity comparison and normalized-input JSON retain exact assumptions; source readings and default personal reports remain unchanged. Personal meal summaries retain existing observation gates.
 
-**Next:** Desktop and mobile cadence controls have been inspected. Finish browser download-completion verification before merging PR #12. Then extend timestamp/time-zone review and external-package comparisons to calendars, sub-minute data and iglu. Cadence review is view-local and must be renewed after reload or dataset replacement. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.
+**Next:** Prepared analysis now has source-bound JSON inspection and copy output. Complete the normal file-download check manually before merging PR #12: connected Chrome tools report that Blob downloads are unsupported. Then extend timestamp/time-zone review and external-package comparisons to calendars, sub-minute data and iglu. Cadence review is view-local and must be renewed after reload or dataset replacement. Remaining clinical interpretations stay unimplemented.
 
 **References:** [py-agata 0.0.8: explicit CGM metric conventions](https://github.com/gcappon/py_agata/tree/d3da90ae8f1fd362598c6e8d4ea7d2f580d1fffd), [iglu grid frequency and explicit interpolation policy](https://github.com/irinagain/iglu/blob/68fcc626c85101e181b74d975fef8616048d40ae/R/utils.R), [Nightscout](https://github.com/nightscout/cgm-remote-monitor), [iglu AGP documentation](https://irinagain.github.io/iglu/reference/agp.html), [International Consensus on Time in Range (2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6973648/), [Yu et al. — TIR with incompletely observed trajectories (arXiv v1)](https://arxiv.org/abs/2410.03091v1), [iglu day-by-time plots](https://irinagain.github.io/iglu/articles/lasagna_plots.html), [Predicting Postprandial Glycemic Responses With Limited Data (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11883769/).
 
@@ -353,6 +355,14 @@ Route: `/import`.
 **References:** [Open mHealth schemas](https://github.com/openmhealth/schemas), [apriha/snps](https://github.com/apriha/snps), [Medplum results and review](https://www.medplum.com/docs/labs-imaging/results-and-review), [MedGemma 1.5 4B model card](https://huggingface.co/google/medgemma-1.5-4b-it).
 
 ## Source register
+
+### FileSaver.js: user-initiated local file outputs
+
+[Repository](https://github.com/eligrey/FileSaver.js/blob/9806041b0e800979dddabbaa1b5f6ce6952d7cd7/src/FileSaver.js) · reviewed 2026-12-07.
+
+Pattern: Keep a prepared local file available for deliberate download, disclose its scope, and release its URL when it is no longer needed.
+
+Boundary: Pinned source, package 2.0.5 and MIT LICENSE.md inspected. Informs our own native download link and prepared-file lifecycle; no library or source copied. Clipboard/inspection paths are locally checked; connected Chrome tools explicitly cannot retrieve Blob downloads, so normal file completion remains a manual pre-merge check.
 
 ### Chrome guidance: reserve space beneath sticky headers
 

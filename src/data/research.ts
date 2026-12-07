@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-12-06";
+export const RESEARCH_DATE = "2026-12-07";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -10,6 +10,17 @@ export type ResearchSource = {
   reviewedAt?: string; // Original sources: 2026-11-16; newer reviews override this.
 };
 export const RESEARCH_SOURCES: ResearchSource[] = [
+  {
+    id: "file-saver-downloads",
+    title: "FileSaver.js: user-initiated local file outputs",
+    kind: "Repository",
+    url: "https://github.com/eligrey/FileSaver.js/blob/9806041b0e800979dddabbaa1b5f6ce6952d7cd7/src/FileSaver.js",
+    reviewedAt: "2026-12-07",
+    learning:
+      "Keep a prepared local file available for deliberate download, disclose its scope, and release its URL when it is no longer needed.",
+    boundary:
+      "Pinned source, package 2.0.5 and MIT LICENSE.md inspected. Informs our own native download link and prepared-file lifecycle; no library or source copied. Clipboard/inspection paths are locally checked; connected Chrome tools explicitly cannot retrieve Blob downloads, so normal file completion remains a manual pre-merge check.",
+  },
   {
     id: "chrome-sticky-header",
     title: "Chrome guidance: reserve space beneath sticky headers",
@@ -588,7 +599,7 @@ export const SECTION_GUIDES: SectionGuide[] = [
       "Date-selectable trace, interactive hourly coverage audit, missing-duration TIR bounds, exploratory hourly profile and CSV/JSON reports",
     current:
       "Draft cadence review includes duration-weighted metrics and calendar audit with a reviewed, view-local sensor cadence. A sensitivity comparison and normalized-input JSON retain exact assumptions; source readings and default personal reports remain unchanged. Personal meal summaries retain existing observation gates.",
-    next: "Desktop and mobile cadence controls have been inspected. Finish browser download-completion verification before merging PR #12. Then extend timestamp/time-zone review and external-package comparisons to calendars, sub-minute data and iglu. Cadence review is view-local and must be renewed after reload or dataset replacement. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.",
+    next: "Prepared analysis now has source-bound JSON inspection and copy output. Complete the normal file-download check manually before merging PR #12: connected Chrome tools report that Blob downloads are unsupported. Then extend timestamp/time-zone review and external-package comparisons to calendars, sub-minute data and iglu. Cadence review is view-local and must be renewed after reload or dataset replacement. Remaining clinical interpretations stay unimplemented.",
     sources: [
       "nightscout",
       "py-agata-reference",

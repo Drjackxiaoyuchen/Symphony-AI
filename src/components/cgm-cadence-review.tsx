@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Clock3, Download } from "lucide-react";
 import { Card } from "./ui/card";
 import { SectionTitle } from "./ui/section-title";
@@ -11,7 +11,6 @@ import {
 } from "./ui/ledger-tools";
 import { validateCadence, type CgmStored } from "@/lib/cgm";
 import { cadenceSensitivity, cadenceReviewReport } from "@/lib/cgm-cadence";
-import { downloadFile } from "@/lib/download";
 
 export default function CgmCadenceReview({
   source,
@@ -40,6 +39,66 @@ export default function CgmCadenceReview({
     () => cadenceSensitivity(source, cadence),
     [source, cadence],
   );
+  const [prepared, setPrepared] = useState<{
+    source: CgmStored;
+    cadence: number | undefined;
+    url: string;
+    json: string;
+    bytes: number;
+    generatedAt: string;
+    count: number;
+    timeZone: string;
+    cadenceMinutes: number;
+    cadenceSource: string;
+  } | null>(null);
+  const [exportError, setExportError] = useState("");
+  const [copyFeedback, setCopyFeedback] = useState<{
+    url: string;
+    message: string;
+  } | null>(null);
+  // Hide a stale link during render, before effect cleanup runs.
+  const file =
+    prepared?.source === source && prepared.cadence === cadence
+      ? prepared
+      : null;
+  useEffect(() => {
+    setPrepared(null);
+    setExportError("");
+    setCopyFeedback(null);
+  }, [source, cadence]);
+  useEffect(() => {
+    return () => {
+      if (prepared) URL.revokeObjectURL(prepared.url);
+    };
+  }, [prepared]);
+  function prepareAnalysis() {
+    setPrepared(null);
+    setExportError("");
+    setCopyFeedback(null);
+    try {
+      const report = cadenceReviewReport(source, cadence);
+      const summary = report.analysis.summary;
+      if (!summary) throw new Error("No valid readings to export.");
+      const json = JSON.stringify(report, null, 2);
+      const blob = new Blob([json], {
+        type: "application/json",
+      });
+      setPrepared({
+        source,
+        cadence,
+        url: URL.createObjectURL(blob),
+        json,
+        bytes: blob.size,
+        generatedAt: report.generatedAt,
+        count: report.input.readings.length,
+        timeZone: report.analysis.timeZone,
+        cadenceMinutes: summary.cadence,
+        cadenceSource: summary.cadenceSource,
+      });
+    } catch {
+      setExportError("The analysis file could not be prepared. Try again.");
+    }
+  }
   return (
     <section id="sampling-support" className="scroll-mt-56 md:scroll-mt-28">
       <Card>
@@ -51,15 +110,9 @@ export default function CgmCadenceReview({
           action={
             <button
               className={`${actionClass} no-print`}
-              onClick={() =>
-                downloadFile(
-                  "symphony-cgm-cadence-review.json",
-                  JSON.stringify(cadenceReviewReport(source, cadence), null, 2),
-                  "application/json",
-                )
-              }
+              onClick={prepareAnalysis}
             >
-              <Download size={14} /> Export applied analysis
+              <Download size={14} /> Prepare applied analysis
             </button>
           }
         />
@@ -79,6 +132,94 @@ export default function CgmCadenceReview({
             unchanged.
           </p>
         </div>
+        {exportError && (
+          <p role="alert" className="text-caption text-red-700 mt-3">
+            {exportError}
+          </p>
+        )}
+        {file && (
+          <div
+            role="region"
+            aria-label="Prepared analysis file"
+            aria-live="polite"
+            className="rounded-xl border border-cream-300 bg-cream-50 p-4 mt-4 no-print"
+          >
+            <p className="text-caption font-medium text-copper-700">
+              Ready for this applied analysis
+            </p>
+            <p className="text-caption text-stone-600 mt-2 break-words">
+              {source.sourceFile || "Previous upload"} ·{" "}
+              {file.count.toLocaleString()} normalized readings
+              {" · "}
+              {file.cadenceMinutes.toFixed(1)} min {file.cadenceSource}
+              {" · "}
+              {file.timeZone}
+            </p>
+            <p className="text-micro text-stone-500 mt-1 break-words">
+              Prepared {file.generatedAt} · JSON · {file.bytes.toLocaleString()}{" "}
+              bytes
+            </p>
+            <div className="flex flex-wrap gap-2 mt-3">
+              <a
+                href={file.url}
+                download="symphony-cgm-cadence-review.json"
+                className={actionClass}
+              >
+                <Download size={14} /> Download analysis JSON
+              </a>
+              <button
+                className={actionClass}
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(file.json);
+                    setCopyFeedback({
+                      url: file.url,
+                      message: "Analysis JSON copied.",
+                    });
+                  } catch {
+                    setCopyFeedback({
+                      url: file.url,
+                      message:
+                        "Copy is unavailable. Open Inspect analysis JSON and select the text to copy it.",
+                    });
+                  }
+                }}
+              >
+                Copy analysis JSON
+              </button>
+              <button className={actionClass} onClick={() => setPrepared(null)}>
+                Discard prepared file
+              </button>
+            </div>
+            {copyFeedback?.url === file.url && (
+              <p role="status" className="text-caption text-stone-600 mt-3">
+                {copyFeedback.message}
+              </p>
+            )}
+            <details className="mt-3 text-caption text-stone-600">
+              <summary className="cursor-pointer">
+                Inspect analysis JSON
+              </summary>
+              <label className="block mt-3">
+                <span className="text-micro">Applied analysis JSON</span>
+                <textarea
+                  aria-label="Applied analysis JSON"
+                  readOnly
+                  value={file.json}
+                  rows={10}
+                  spellCheck={false}
+                  wrap="off"
+                  className={`${fieldClass} mt-1 font-mono text-micro`}
+                />
+              </label>
+            </details>
+            <p className="text-micro text-stone-500 mt-3">
+              Includes your glucose readings and source identifiers. Keep this
+              file private. Changing the applied cadence or dataset removes this
+              prepared link.
+            </p>
+          </div>
+        )}
         <div className="grid sm:grid-cols-[1fr_2fr] gap-4 mt-5 no-print">
           <Field label="Declared cadence (minutes)">
             <input

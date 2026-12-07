@@ -8,7 +8,17 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI glucose workspace — proposed UI with synthetic data](docs/screenshots/symphony-glucose-overview-2026-11-19.jpg)
 
-## Latest draft revision — 2026-12-06
+## Latest draft revision — 2026-12-07
+
+**Inspect the applied analysis before exporting it.** Select **Prepare applied analysis** to review the source, reading count, cadence, time zone, preparation time and file size. Download the prepared JSON, copy it, or inspect its read-only text. Applying another cadence or replacing the source removes the previous prepared output. The existing copper/ivory visual scheme is retained.
+
+![Prepared analysis review — invented data, UI proposal](docs/screenshots/symphony-cgm-prepared-mobile-2026-12-07.jpg)
+
+All **176 tests**, typecheck and production build pass. Actual clipboard bytes match the inspected JSON and the known five-minute reference case. Fifteen development checks and five final production checks cover the output path and responsive layouts. A failed resize check exposed hidden chart-tooltip overflow; the three glucose chart containers now contain it, and final 320/390 px checks pass. See [method and references](docs/methods/cgm-prepared-export-v1.md), [validation](docs/validation/cgm-prepared-export-2026-12-07.json), [actual synthetic clipboard output](docs/validation/cgm-prepared-clipboard-synthetic-2026-12-07.json), [desktop](docs/screenshots/symphony-cgm-prepared-desktop-2026-12-07.jpg) and [320 px inspection](docs/screenshots/symphony-cgm-prepared-320-2026-12-07.jpg).
+
+**PR #12 remains a draft; main is unchanged.** The connected browser tool explicitly reports unsupported Blob downloads. The remaining manual check is to save **Download analysis JSON** and confirm the resulting file opens with the prepared contents. Clipboard success is not counted as file-download completion. UI acceptance remains with the user. After this gate and green CI, merge the PR, then continue timestamp/time-zone analysis and broader independent comparisons.
+
+## Mobile navigation draft — 2026-12-06
 
 **Mobile glucose section links now reveal the full heading below both sticky navigation bars.** The existing copper/ivory scheme is retained. Mobile pasted-input review, source acknowledgement, custom cadence, draft separation, reset/reload and keyboard table scrolling were inspected. Final rebuilt previews cover 320 px, 390 px and desktop.
 

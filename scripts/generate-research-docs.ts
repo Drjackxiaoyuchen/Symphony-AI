@@ -55,6 +55,8 @@ const lines = [
   "",
   "- 2026-12-06 draft: Completed mobile pasted-input, acknowledgement, custom cadence, draft separation, reset/reload and keyboard-table checks. Glucose section links now reserve room for both mobile sticky bars; final narrow-width previews are published in the existing scheme. Chrome download-completion capture still times out, so PR #12 remains a draft. See [mobile review and sources](methods/cgm-mobile-review-v1.md).",
   "",
+  "- 2026-12-07 draft: Added deliberate preparation of the applied analysis, source/cadence/count/file-size metadata, a native download link, read-only JSON inspection and a verified clipboard output. Prepared files clear on applied cadence/source changes, reset, discard and reload. Chrome tools explicitly report unsupported Blob downloads; normal file completion remains a manual pre-merge check. See [prepared export method and evidence](methods/cgm-prepared-export-v1.md).",
+  "",
   "## Evidence and implementation boundaries",
   "",
   "No third-party application source code, exercise media, model weights or genomic databases were copied. Public references inform our own implementation. Source/data licenses and model terms need separate review before a future integration. wger is AGPL-3.0-or-later; PhenoTips' open repository is unmaintained and is retained only as a historical interface/model reference.",
