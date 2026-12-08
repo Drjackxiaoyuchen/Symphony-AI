@@ -79,7 +79,11 @@ export function parseCgmCsv(
     let rejected = 0,
       duplicates = 0;
     for (const row of rows.slice(hi + 1)) {
-      const date = parseTimestamp(row[ti]);
+      // A collection date alone does not locate a CGM observation in time.
+      const timestamp = row[ti];
+      const date = /^\d{4}-\d{2}-\d{2}[T ]/.test(timestamp || "")
+        ? parseTimestamp(timestamp)
+        : null;
       const raw = finiteNumber(row[gi]);
       const value = raw === null ? NaN : unit === "mg/dL" ? raw / 18.0182 : raw;
       if (!date || !Number.isFinite(value) || value < 1 || value > 40) {

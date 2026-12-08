@@ -45,13 +45,15 @@ export function finiteNumber(value: string | undefined): number | null {
 }
 
 // Reject ambiguous calendar dates rather than silently swapping day and month.
-// Offsets are retained as instants; offset-free values use the device time zone.
+// Explicit offsets define instants. Offset-free date-times use the device zone;
+// date-only values remain UTC calendar-validation sentinels, not observations.
 export function parseTimestamp(value: string): Date | null {
   const match = value?.match(
-    /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/,
+    /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?(Z|[+-]\d{2}:?\d{2})?)?$/,
   );
   if (!match) return null;
-  const [, y, m, d, h = "00", min = "00", sec = "00"] = match;
+  const [, y, m, d, h = "00", min = "00", sec = "00", fraction = "", offset] =
+    match;
   const calendar = new Date(Date.UTC(+y, +m - 1, +d));
   if (
     calendar.getUTCFullYear() !== +y ||
@@ -63,7 +65,22 @@ export function parseTimestamp(value: string): Date | null {
   )
     return null;
   const date = new Date(value.replace(" ", "T"));
-  return Number.isFinite(date.getTime()) ? date : null;
+  if (!Number.isFinite(date.getTime())) return null;
+  // Date silently advances skipped wall-clock times across offset transitions.
+  // Hold those inputs rather than inventing a different observation time.
+  if (
+    match[4] !== undefined &&
+    !offset &&
+    (date.getFullYear() !== +y ||
+      date.getMonth() !== +m - 1 ||
+      date.getDate() !== +d ||
+      date.getHours() !== +h ||
+      date.getMinutes() !== +min ||
+      date.getSeconds() !== +sec ||
+      date.getMilliseconds() !== +(fraction + "000").slice(0, 3))
+  )
+    return null;
+  return date;
 }
 
 export function localDay(date: Date): string {

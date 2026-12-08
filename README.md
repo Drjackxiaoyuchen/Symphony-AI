@@ -199,3 +199,9 @@ Tests also cover label unit/basis handling, planned/completed separation, missin
 Remaining demonstration pages include a fictional Morgan family and illustrative genetic, clinical and lifestyle interpretations. The working Family Hub contains only entered profiles and does not use these fictional people. These examples have not been validated for clinical decisions. Imported measurements are useful for personal organization and exploration; the application does not diagnose conditions or recommend medication changes.
 
 Demo / educational use only. No warranty. The `symphony-*.jpg` screenshots show the refreshed interface with synthetic examples. Other screenshots in `docs/screenshots` predate the refresh and are historical references.
+
+## Timestamp input correction — 2026-12-08
+
+New CGM imports require a clock time. Offset-free date-times that fall inside a skipped local clock interval are excluded rather than silently shifted. Explicit offsets preserve their instants, and laboratory collection dates retain date-only validation. Repeated local times still use the earlier runtime instant; use explicit offsets to distinguish them.
+
+Twenty-nine independent Python/ZoneInfo reference cases across seven zones agree with the parser. Eleven new regression/integration tests bring this main-based branch to 171 passing tests; typecheck and production build pass. See [method, sources and reproduction](docs/methods/timestamp-validation-v1.md) and the [remaining-feature queue](docs/remaining-features.md). The separate cadence/export proposal in PR #12 still awaits its manual file-download check.
