@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-08",
+  "product": "Symphony AI",
+  "method": "symphony-timestamp-input-v1",
+  "syntheticOnly": true,
+  "baseCommit": "b39637d6b5bfadd4840ea4c54f2aa81e0c848b71",
+  "branch": "codex/cgm-timestamp-gates",
+  "scope": "CGM import requires a clock time; shared date-time parser holds skipped local wall times; no estimator, schema or UI change.",
+  "before": "timestamp-before-2026-12-08.json",
+  "independentReference": "timestamp-zoneinfo-2026-12-08.json",
+  "referenceChecks": {
+    "passed": 29,
+    "total": 29,
+    "zones": 7,
+    "gapCases": 7,
+    "repeatedCases": 3,
+    "explicitOffsetCases": 5,
+    "ordinaryLocalCases": 14
+  },
+  "automated": {
+    "tests": {
+      "passed": 171,
+      "failed": 0,
+      "newTests": 11,
+      "baselineMainTests": 160
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed"
+  },
+  "browser": {
+    "actionsPerformed": false,
+    "reason": "No UI component/style changes. Earlier PR #12 manual browser handoff remains pending; no CUA calls or takeover completion were made."
+  },
+  "preservation": {
+    "originalCheckout": "codex/cgm-cadence-review remains untouched at c032dcc075e6759c6174e283421bfa3f4963703e",
+    "storedRecords": "No migration, reparse or personal-data access",
+    "draftPR12": "Still requires manual normal file-save verification; its gate is not waived"
+  },
+  "limits": [
+    "Offset-free repeated times retain the earlier legacy Date instant; ambiguity is not detected by this round-trip guard.",
+    "Explicit offsets do not verify agreement with an unrecorded source zone.",
+    "Timezone rule versions differ between independent runtimes; selected cases only establish their recorded agreement.",
+    "Calendar-only parser values remain UTC validation sentinels, not observation timestamps.",
+    "No clinical validation or new UI acceptance is claimed."
+  ],
+  "next": "Preserve PR #12 manual gate; then explicit source/analysis timezone, raw timestamp provenance and repeated-time review."
+}
