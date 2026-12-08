@@ -1,6 +1,6 @@
 # Symphony AI: research-informed development
 
-Library updated: **2026-12-01**. Individual source review dates are retained below.
+Library updated: **2026-12-07**. Individual source review dates are retained below.
 
 This pass reviews all 18 original sections. It adopts interface and data-quality patterns while keeping unimplemented integrations and clinical interpretation explicitly separate from imported observations. The catalog behind the app and this document is `src/data/research.ts`; regenerate this document with `npm run docs:research`.
 
@@ -37,6 +37,16 @@ This pass reviews all 18 original sections. It adopts interface and data-quality
 - 2026-11-29: Added explicitly reviewed copies from the source register into person notebooks, gated on current selected-person attribution. Original stores are unchanged; v2 receipts preserve review/source context and survive removal/undo. V1 backups remain readable, and restore previews disclose copy-history replacement. See [method and validation scope](methods/record-copy-v1.md).
 
 - 2026-12-01: Completed the unfinished cross-import Patient namespace audit: inspect held and compatible source previews, distinguish reused IDs across service bases from different local IDs and opaque identities, export a method-tagged identity audit with an independently checked input fingerprint, and retain existing write/ownership gates. See [method and validation scope](methods/patient-namespaces-v1.md).
+
+- 2026-12-02 draft: Added reviewed view-local CGM cadence, explicit support provenance in summaries/hourly CSV, cadence sensitivity scenarios and normalized-input JSON exports. Existing inferred defaults stay compatible. Initial desktop flows and mobile layout were inspected; interrupted browser interaction checks and final mobile recapture must be completed before merge. See [method and validation scope](methods/cgm-cadence-v1.md).
+
+- 2026-12-03 draft: Added a local pasted-CGM CSV preview through the same parser and review flow; text/unit edits invalidate the pending CGM preview. The original upload path is retained. Browser connection/upload capabilities were unavailable during the resumed check, so PR #12 remains a draft and no new UI checks are counted as passed.
+
+- 2026-12-04 draft: Added reproducible py-agata 0.0.8 comparison and eight frozen external-output regression cases. 31 harmonized metric checks and 16 duration checks passed with explicit threshold/SD adjustments. Fifteen desktop browser checks now cover pasted input, cadence/reset, cross-tab source replacement and default-report separation; a new desktop capture is published. Stale browser attachments still block final mobile resizing, and Chrome download completion was not captured. See [reference method](methods/cgm-reference-pyagata-v1.md).
+
+- 2026-12-06 draft: Completed mobile pasted-input, acknowledgement, custom cadence, draft separation, reset/reload and keyboard-table checks. Glucose section links now reserve room for both mobile sticky bars; final narrow-width previews are published in the existing scheme. Chrome download-completion capture still times out, so PR #12 remains a draft. See [mobile review and sources](methods/cgm-mobile-review-v1.md).
+
+- 2026-12-07 draft: Added deliberate preparation of the applied analysis, source/cadence/count/file-size metadata, a native download link, read-only JSON inspection and a verified clipboard output. Prepared files clear on applied cadence/source changes, reset, discard and reload. Chrome tools explicitly report unsupported Blob downloads; normal file completion remains a manual pre-merge check. See [prepared export method and evidence](methods/cgm-prepared-export-v1.md).
 
 ## Evidence and implementation boundaries
 
@@ -98,11 +108,11 @@ Route: `/glucose`.
 
 **Output:** Date-selectable trace, interactive hourly coverage audit, missing-duration TIR bounds, exploratory hourly profile and CSV/JSON reports
 
-**Current:** Local duration-weighted metrics, missing-calendar-day/hour audit including DST, algebraic TIR sensitivity bounds and reproducible hourly exports. Personal meal summaries retain observation quality gates.
+**Current:** Draft cadence review includes duration-weighted metrics and calendar audit with a reviewed, view-local sensor cadence. A sensitivity comparison and normalized-input JSON retain exact assumptions; source readings and default personal reports remain unchanged. Personal meal summaries retain existing observation gates.
 
-**Next:** Add user-confirmed sensor cadence and report time zone, then reference-validation against an independent CGM package. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.
+**Next:** Prepared analysis now has source-bound JSON inspection and copy output. Complete the normal file-download check manually before merging PR #12: connected Chrome tools report that Blob downloads are unsupported. Then extend timestamp/time-zone review and external-package comparisons to calendars, sub-minute data and iglu. Cadence review is view-local and must be renewed after reload or dataset replacement. Remaining clinical interpretations stay unimplemented.
 
-**References:** [Nightscout](https://github.com/nightscout/cgm-remote-monitor), [iglu AGP documentation](https://irinagain.github.io/iglu/reference/agp.html), [International Consensus on Time in Range (2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6973648/), [Yu et al. — TIR with incompletely observed trajectories (arXiv v1)](https://arxiv.org/abs/2410.03091v1), [iglu day-by-time plots](https://irinagain.github.io/iglu/articles/lasagna_plots.html), [Predicting Postprandial Glycemic Responses With Limited Data (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11883769/).
+**References:** [py-agata 0.0.8: explicit CGM metric conventions](https://github.com/gcappon/py_agata/tree/d3da90ae8f1fd362598c6e8d4ea7d2f580d1fffd), [iglu grid frequency and explicit interpolation policy](https://github.com/irinagain/iglu/blob/68fcc626c85101e181b74d975fef8616048d40ae/R/utils.R), [Nightscout](https://github.com/nightscout/cgm-remote-monitor), [iglu AGP documentation](https://irinagain.github.io/iglu/reference/agp.html), [International Consensus on Time in Range (2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6973648/), [Yu et al. — TIR with incompletely observed trajectories (arXiv v1)](https://arxiv.org/abs/2410.03091v1), [iglu day-by-time plots](https://irinagain.github.io/iglu/articles/lasagna_plots.html), [Predicting Postprandial Glycemic Responses With Limited Data (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11883769/).
 
 ### Supplements
 
@@ -346,6 +356,38 @@ Route: `/import`.
 
 ## Source register
 
+### FileSaver.js: user-initiated local file outputs
+
+[Repository](https://github.com/eligrey/FileSaver.js/blob/9806041b0e800979dddabbaa1b5f6ce6952d7cd7/src/FileSaver.js) · reviewed 2026-12-07.
+
+Pattern: Keep a prepared local file available for deliberate download, disclose its scope, and release its URL when it is no longer needed.
+
+Boundary: Pinned source, package 2.0.5 and MIT LICENSE.md inspected. Informs our own native download link and prepared-file lifecycle; no library or source copied. Clipboard/inspection paths are locally checked; connected Chrome tools explicitly cannot retrieve Blob downloads, so normal file completion remains a manual pre-merge check.
+
+### Chrome guidance: reserve space beneath sticky headers
+
+[Repository](https://github.com/GoogleChrome/modern-web-guidance/blob/4dd968349e54ca45a05dd5c818fb035c9054b022/skills/modern-web-guidance/guides/ui-atoms/state-aware-sticky-headers.md) · reviewed 2026-12-06.
+
+Pattern: Allow scrolling content to clear the full sticky-header height, including the extra mobile navigation bar.
+
+Boundary: Pinned guide and Apache-2.0 LICENSE inspected. Informs our own breakpoint-specific anchor margins; no source copied, scroll-state query, polyfill or dependency installed. Local narrow-width checks are not a full WCAG or cross-browser audit.
+
+### py-agata 0.0.8: explicit CGM metric conventions
+
+[Repository](https://github.com/gcappon/py_agata/tree/d3da90ae8f1fd362598c6e8d4ea7d2f580d1fffd) · reviewed 2026-12-04.
+
+Pattern: Compare matched estimands explicitly: inclusive thresholds, homogeneous-grid support, sample versus population SD, and undefined single-point sample CV.
+
+Boundary: GPL-3.0 repository/license and installed 0.0.8 methods inspected. Verified PyPI wheel ran only in a separate synthetic validation environment. Eight cases passed 31 harmonized metrics and 16 duration checks; raw default differences remain visible. No package/source is added to the app; clinical or whole-package equivalence is not established.
+
+### iglu grid frequency and explicit interpolation policy
+
+[Repository](https://github.com/irinagain/iglu/blob/68fcc626c85101e181b74d975fef8616048d40ae/R/utils.R) · reviewed 2026-12-03.
+
+Pattern: Make cadence and missing-gap assumptions explicit, including whether frequency was declared or inferred.
+
+Boundary: Version 4.5.4, pinned CGMS2DayByDay, dt0 inference/adjustment, interpolation and DESCRIPTION GPL >=2 inspected. No source copied or package installed. Symphony retains bounded left-hold support and does not reproduce iglu's interpolated grid or clinical metrics. Independent CGM-package execution remains pending.
+
 ### FHIR R4 logical IDs, complete references and Patient links
 
 [Documentation](https://hl7.org/fhir/R4/resource.html#id) · reviewed 2026-12-01.
@@ -532,11 +574,11 @@ Boundary: The 3.9–10.0 mmol/L range is a diabetes reporting convention; indivi
 
 ### Yu et al. — TIR with incompletely observed trajectories (arXiv v1)
 
-[Paper](https://arxiv.org/abs/2410.03091v1) · reviewed 2026-11-19.
+[Paper](https://arxiv.org/abs/2410.03091v1) · reviewed 2026-12-03.
 
 Pattern: Define the full time window and show the effect of missingness before interpreting observed-only TIR.
 
-Boundary: Preprint about population-level inpatient inference. Our individual-record missing-duration bounds are a separate algebraic sensitivity analysis; its IPW estimator is not implemented.
+Boundary: Preprint v1, CC BY 4.0, methods and MAR/positivity conditions rechecked 2026-12-03. Population-level inpatient inference differs from our deterministic individual-record support scenarios and algebraic bounds. No IPW estimator, population confidence interval or reported result reproduced.
 
 ### iglu day-by-time plots
 
@@ -702,7 +744,7 @@ Boundary: Our fixed-window observed summaries and quality gates are an explorato
 
 1. Collect user feedback on the proposed UI baseline and refine the same theme; visual acceptance remains pending.
 2. Versioned cross-import namespace comparison and held-source review are implemented. Next define source-specific identity evidence, revocation and independent validation before accepting aliases or multiple Patient identities in one notebook. Exact URI comparison is not patient verification. Copies remain frozen historical snapshots.
-3. Add user-confirmed CGM cadence/time zone and independent package reference comparisons, then reviewed analyte mappings and unit conversions preserving original values.
+3. Resume PR #12: 15 desktop checks and a first external-package comparison are complete. Repair stale browser attachments and finish mobile/download verification before merge. Then add explicit analysis time zone/timestamp interpretation and extend cross-package comparisons to calendar/sub-minute cases and iglu. Default reports retain automatic cadence; reviewed analyte mappings and unit conversions must preserve original values.
 4. Evaluate explicit person-scoped source-document review and extraction on de-identified field-level references before sharing or family analyses. Offspring Risk/Family Comparison require verified input identity, genotype/haplotype coverage and a validated endpoint before conversion.
 5. Validate a pinned ClinVar release adapter with merged accession, condition-alias and reference-allele checks; then evaluate external pipeline reports with explicit build, allele and cohort context.
 

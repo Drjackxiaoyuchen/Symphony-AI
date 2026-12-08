@@ -8,7 +8,47 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI glucose workspace — proposed UI with synthetic data](docs/screenshots/symphony-glucose-overview-2026-11-19.jpg)
 
-## Latest revision for UI review — 2026-12-01
+## Latest draft revision — 2026-12-07
+
+**Inspect the applied analysis before exporting it.** Select **Prepare applied analysis** to review the source, reading count, cadence, time zone, preparation time and file size. Download the prepared JSON, copy it, or inspect its read-only text. Applying another cadence or replacing the source removes the previous prepared output. The existing copper/ivory visual scheme is retained.
+
+![Prepared analysis review — invented data, UI proposal](docs/screenshots/symphony-cgm-prepared-mobile-2026-12-07.jpg)
+
+All **176 tests**, typecheck and production build pass. Actual clipboard bytes match the inspected JSON and the known five-minute reference case. Fifteen development checks and five final production checks cover the output path and responsive layouts. A failed resize check exposed hidden chart-tooltip overflow; the three glucose chart containers now contain it, and final 320/390 px checks pass. See [method and references](docs/methods/cgm-prepared-export-v1.md), [validation](docs/validation/cgm-prepared-export-2026-12-07.json), [actual synthetic clipboard output](docs/validation/cgm-prepared-clipboard-synthetic-2026-12-07.json), [desktop](docs/screenshots/symphony-cgm-prepared-desktop-2026-12-07.jpg) and [320 px inspection](docs/screenshots/symphony-cgm-prepared-320-2026-12-07.jpg).
+
+**PR #12 remains a draft; main is unchanged.** The connected browser tool explicitly reports unsupported Blob downloads. The remaining manual check is to save **Download analysis JSON** and confirm the resulting file opens with the prepared contents. Clipboard success is not counted as file-download completion. UI acceptance remains with the user. After this gate and green CI, merge the PR, then continue timestamp/time-zone analysis and broader independent comparisons.
+
+## Mobile navigation draft — 2026-12-06
+
+**Mobile glucose section links now reveal the full heading below both sticky navigation bars.** The existing copper/ivory scheme is retained. Mobile pasted-input review, source acknowledgement, custom cadence, draft separation, reset/reload and keyboard table scrolling were inspected. Final rebuilt previews cover 320 px, 390 px and desktop.
+
+![Final mobile cadence proposal — invented readings, awaiting user visual acceptance](docs/screenshots/symphony-cgm-cadence-mobile-2026-12-06.jpg)
+
+All **176 tests**, typecheck and production build pass. See [review, sources and limits](docs/methods/cgm-mobile-review-v1.md), [actual validation](docs/validation/cgm-cadence-2026-12-06.json), [320 px preview](docs/screenshots/symphony-cgm-cadence-320-2026-12-06.jpg) and [desktop preview](docs/screenshots/symphony-cgm-cadence-desktop-2026-12-06.jpg). [PR #12](https://github.com/Drjackxiaoyuchen/Symphony-AI/pull/12) remains a draft because Chrome download-completion capture still times out. **Main is unchanged; user visual acceptance remains pending.** Complete that export gate before merging, then continue explicit timestamp/time-zone review and broader independent CGM comparisons.
+
+## External numerical reference — 2026-12-04
+
+**CGM support now has an independent numerical reference.** Eight synthetic cases were executed against py-agata 0.0.8 in a separate environment: 31 matched metric checks and 16 duration checks passed. Raw default-threshold and sample/population-CV differences remain visible; this is not clinical validation. The results now serve as eight automated regression cases. See [method and reproduction](docs/methods/cgm-reference-pyagata-v1.md).
+
+![Current desktop cadence review — invented data, UI proposal](docs/screenshots/symphony-cgm-cadence-2026-12-04.jpg)
+
+Fifteen desktop browser checks now cover pasted CSV review, text/unit edits, cadence/reset/reload, cross-tab source replacement and automatic default reports. [PR #12](https://github.com/Drjackxiaoyuchen/Symphony-AI/pull/12) stays a draft: stale browser attachments prevented final mobile resizing, and Chrome download completion was not captured. See [current validation](docs/validation/cgm-cadence-2026-12-04.json). **Main is unchanged; visual acceptance remains pending.**
+
+## Pasted-input draft revision — 2026-12-03
+
+**Small CGM exports can now be pasted for review.** Import Data has a local CSV text field using the same declared-unit, timestamp and reading parser as uploaded CSV. Inspect the normalized rows before saving. Editing pasted text or changing the glucose unit clears a pending CGM preview, and the source is explicitly labeled `pasted-cgm.csv`.
+
+This continues [draft PR #12](https://github.com/Drjackxiaoyuchen/Symphony-AI/pull/12). The automated suite, typecheck and production build pass. Browser reconnection timed out before new UI checks could be performed; pasted-input flows and the cadence/mobile checks below remain required before merge. No extension permissions were changed. See [current validation and resume steps](docs/validation/cgm-cadence-2026-12-03.json). **Main remains unchanged; visual acceptance remains pending.**
+
+## Cadence proposal for UI review — 2026-12-02
+
+**Glucose analysis now lets you review the sampling interval.** Declare and acknowledge a whole-minute cadence, then compare its duration-weighted summary, coverage and missing-time TIR bounds with the automatic baseline and explicit scenarios. This view's trace gaps and hourly audit follow the applied declaration; changing a draft does not silently apply it.
+
+![CGM cadence review — proposed Symphony AI UI using invented readings](docs/screenshots/symphony-cgm-cadence-2026-12-02.jpg)
+
+Open **Glucose & Diet → Sampling support**. **Export applied analysis** preserves normalized readings, the declaration, method, time zone, summary, hourly audit and scenario denominators. Hourly CSV also records cadence provenance. The declaration clears on reload, navigation or dataset replacement; dashboard, default personal reports and meal analysis retain their existing methods. See [method and references](docs/methods/cgm-cadence-v1.md), [validation evidence](docs/validation/cgm-cadence-2026-12-02.json) and [preliminary mobile capture](docs/screenshots/symphony-cgm-cadence-mobile-2026-12-02.jpg). Browser automation failed during later interaction checks; a stacked mobile header refinement awaits recapture. This revision is retained in a draft PR until browser checks are completed. Time-zone selection and independent CGM-package comparisons remain next work. **UI acceptance remains with the user.**
+
+## Patient-namespace revision — 2026-12-01
 
 **Person notebooks now explain cross-import Patient identity compatibility.** A source preview compares the complete incoming URI with saved structured sources, showing the declared service base and logical ID. Reused short IDs across bases, different local IDs and distinct opaque identifiers remain held. Valid parsed reports can be inspected while held, and a local identity-only JSON audit preserves the method, exact comparison inputs and their SHA-256 fingerprint.
 

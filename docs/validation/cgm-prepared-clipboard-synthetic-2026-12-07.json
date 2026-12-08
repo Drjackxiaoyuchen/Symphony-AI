@@ -1,0 +1,473 @@
+{
+  "format": "symphony-cgm-cadence-review-v1",
+  "product": "Symphony AI",
+  "generatedAt": "2026-12-07T01:45:51.459Z",
+  "source": {
+    "filename": "pasted-cgm.csv",
+    "uploadedAt": "2026-12-07T01:37:33.913Z",
+    "originalUnit": "mmol/L"
+  },
+  "input": {
+    "normalizedUnit": "mmol/L",
+    "readings": [
+      {
+        "t": "2026-12-02T00:00:00.000Z",
+        "v": 6
+      },
+      {
+        "t": "2026-12-02T00:10:00.000Z",
+        "v": 12
+      },
+      {
+        "t": "2026-12-02T00:20:00.000Z",
+        "v": 6
+      }
+    ]
+  },
+  "analysis": {
+    "supportMethod": "symphony-cgm-support-v2",
+    "declaredCadenceMinutes": 5,
+    "timeZone": "Asia/Shanghai",
+    "summary": {
+      "avg": 8,
+      "tir": 66.66666666666666,
+      "low": 0,
+      "veryLow": 0,
+      "high": 33.33333333333333,
+      "veryHigh": 0,
+      "min": 6,
+      "max": 12,
+      "cv": 35.35533905932738,
+      "coverage": 60,
+      "observedMinutes": 15,
+      "elapsedMinutes": 25,
+      "cadence": 5,
+      "cadenceSource": "declared",
+      "supportMethod": "symphony-cgm-support-v2",
+      "count": 3,
+      "days": 1,
+      "start": "2026-12-02T00:00:00.000Z",
+      "end": "2026-12-02T00:20:00.000Z",
+      "gmi": null
+    },
+    "quality": {
+      "method": "symphony-cgm-quality-v1",
+      "timeZone": "Asia/Shanghai",
+      "cadenceMinutes": 5,
+      "cadenceInferred": false,
+      "cadenceSource": "declared",
+      "supportMethod": "symphony-cgm-support-v2",
+      "start": "2026-12-02T00:00:00.000Z",
+      "endExclusive": "2026-12-02T00:25:00.000Z",
+      "windowMinutes": 25,
+      "observedMinutes": 15,
+      "inRangeMinutes": 10,
+      "bounds": {
+        "lower": 40,
+        "upper": 80,
+        "missingMinutes": 10
+      },
+      "detailStart": "2026-12-02",
+      "detailTruncated": false,
+      "maxDetailDays": 366,
+      "days": [
+        {
+          "day": "2026-12-02",
+          "calendarCoverage": 1.0416666666666667,
+          "calendarMinutes": 1440,
+          "windowMinutes": 25,
+          "observedMinutes": 15,
+          "inRangeMinutes": 10,
+          "glucoseMinutes": 120,
+          "mean": 8,
+          "tir": 66.66666666666667,
+          "coverage": 60,
+          "hours": [
+            {
+              "hour": 0,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 1,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 2,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 3,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 4,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 5,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 6,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 7,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 8,
+              "calendarMinutes": 60,
+              "windowMinutes": 25,
+              "observedMinutes": 15,
+              "inRangeMinutes": 10,
+              "glucoseMinutes": 120,
+              "mean": 8,
+              "tir": 66.66666666666667,
+              "coverage": 60,
+              "start": "2026-12-02T00:00:00.000Z",
+              "end": "2026-12-02T00:25:00.000Z"
+            },
+            {
+              "hour": 9,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 10,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 11,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 12,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 13,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 14,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 15,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 16,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 17,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 18,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 19,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 20,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 21,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 22,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 23,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sensitivity": [
+    {
+      "label": "Automatic baseline",
+      "cadenceMinutes": 10,
+      "cadenceSource": "inferred",
+      "observedMinutes": 30,
+      "windowMinutes": 30,
+      "coverage": 100,
+      "mean": 8,
+      "observedTir": 66.66666666666666,
+      "bounds": {
+        "lower": 66.66666666666666,
+        "upper": 66.66666666666666,
+        "missingMinutes": 0
+      }
+    },
+    {
+      "label": "1 min scenario",
+      "cadenceMinutes": 1,
+      "cadenceSource": "declared",
+      "observedMinutes": 3,
+      "windowMinutes": 21,
+      "coverage": 14.285714285714285,
+      "mean": 8,
+      "observedTir": 66.66666666666666,
+      "bounds": {
+        "lower": 9.523809523809522,
+        "upper": 95.23809523809524,
+        "missingMinutes": 18
+      }
+    },
+    {
+      "label": "5 min scenario",
+      "cadenceMinutes": 5,
+      "cadenceSource": "declared",
+      "observedMinutes": 15,
+      "windowMinutes": 25,
+      "coverage": 60,
+      "mean": 8,
+      "observedTir": 66.66666666666666,
+      "bounds": {
+        "lower": 39.99999999999999,
+        "upper": 80,
+        "missingMinutes": 10
+      }
+    },
+    {
+      "label": "15 min scenario",
+      "cadenceMinutes": 15,
+      "cadenceSource": "declared",
+      "observedMinutes": 35,
+      "windowMinutes": 35,
+      "coverage": 100,
+      "mean": 7.714285714285714,
+      "observedTir": 71.42857142857143,
+      "bounds": {
+        "lower": 71.42857142857143,
+        "upper": 71.42857142857143,
+        "missingMinutes": 0
+      }
+    }
+  ],
+  "scope": "Current glucose view only. Reload, navigation or dataset replacement clears the declaration. Default personal reports, dashboard, hourly sample percentiles and meal analysis retain their existing methods. No stored readings or timestamps are changed.",
+  "assumptions": [
+    "Left-hold each reading until min(next reading, reading time + cadence). The last reading contributes one cadence. Longer gaps stay missing; no interpolation or imputation.",
+    "Each scenario has its own window, first reading to last reading + its cadence. Bounds across scenarios target different windows and are not confidence intervals or sensor-wear measurements.",
+    "The declaration is user supplied, not independently verified sensor metadata. Whole minutes 1–30 are a product input bound, not a clinically recommended interval.",
+    "Normalized instants are preserved. Calendar grouping uses the executing device time zone; original offset-free timestamp interpretation cannot be recovered from these readings.",
+    "The export includes private glucose readings and source identifiers. Keep it private. No signature, original-file hash or clinical validation is implied."
+  ]
+}

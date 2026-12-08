@@ -1,0 +1,489 @@
+{
+  "date": "2026-12-04",
+  "product": "Symphony AI",
+  "scope": "Synthetic, minute-aligned support-policy comparison; not clinical validation or general package equivalence.",
+  "symphonySupportMethod": "symphony-cgm-support-v2",
+  "reference": {
+    "package": "py-agata",
+    "version": "0.0.8",
+    "license": "GPL-3.0",
+    "wheelSha256": "eca2d82f964f5ce12f59f188770cb0d9a778b8636b9a2672654115f3b649ffb0",
+    "repositoryMethodsInspectedAt": "d3da90ae8f1fd362598c6e8d4ea7d2f580d1fffd",
+    "installedModuleSha256": {
+      "inspection": "8a2c592645df8efd86ff2338e4b22c6c83ad38bd352c1fb4845ecbc9a06ecd18",
+      "time_in_ranges": "545b1420e3fde944fa72a7817ab50972a8d50c8aebcfe1e9bfc2911605603be0",
+      "variability": "6a64d715cfd3c832fe1e906b0a3730def559727d85c0193fc6690efefd3fa6ea"
+    }
+  },
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Darwin",
+    "packages": [
+      "Pygments==2.21.0",
+      "coverage==7.18.0",
+      "et_xmlfile==2.0.0",
+      "formulaic==1.2.2",
+      "iniconfig==2.3.1",
+      "interface_meta==2.0.1",
+      "narwhals==2.30.0",
+      "numpy==2.2.6",
+      "openpyxl==3.1.5",
+      "packaging==26.4",
+      "pandas==2.2.3",
+      "patsy==1.0.3",
+      "pip==25.2",
+      "pluggy==1.7.0",
+      "py_agata==0.0.8",
+      "pytest-cov==7.1.0",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "pytz==2026.6",
+      "scipy==1.15.3",
+      "statsmodels==0.15.0",
+      "typing_extensions==4.16.0",
+      "tzdata==2026.6",
+      "wrapt==2.6.0.dev1"
+    ]
+  },
+  "adapter": "One-minute left-endpoint grid with NaN for unsupported minutes. All input/support boundaries align exactly to this grid. mg/dL = mmol/L \u00d7 18.0182; explicit inclusive [3.9,10] thresholds; sample CV \u00d7 sqrt((n-1)/n) gives population CV for n grid observations.",
+  "passed": true,
+  "cases": [
+    {
+      "id": "regular_thresholds",
+      "cadenceMinutes": 5,
+      "readings": [
+        {
+          "t": "2026-12-01T00:00:00.000Z",
+          "v": 2.9
+        },
+        {
+          "t": "2026-12-01T00:05:00.000Z",
+          "v": 3
+        },
+        {
+          "t": "2026-12-01T00:10:00.000Z",
+          "v": 3.9
+        },
+        {
+          "t": "2026-12-01T00:15:00.000Z",
+          "v": 10
+        },
+        {
+          "t": "2026-12-01T00:20:00.000Z",
+          "v": 13.9
+        },
+        {
+          "t": "2026-12-01T00:25:00.000Z",
+          "v": 14
+        }
+      ],
+      "symphony": {
+        "meanMmolL": 7.95,
+        "observedTirPct": 33.33333333333333,
+        "cvPopulationPct": 61.32532370227703,
+        "coveragePct": 100,
+        "observedMinutes": 30,
+        "windowMinutes": 30,
+        "bounds": {
+          "lower": 33.333333333333336,
+          "upper": 33.333333333333336,
+          "missingMinutes": 0
+        }
+      },
+      "grid": {
+        "stepMinutes": 1,
+        "observed": 30,
+        "missing": 0
+      },
+      "pyAgata": {
+        "meanMmolL": 7.950000000000001,
+        "observedTirPct": 33.333333333333336,
+        "coveragePct": 100.0,
+        "rawSampleCvPct": 62.373695775369434,
+        "populationAdjustedCvPct": 61.325323702277025,
+        "defaultTargetTirPct": 16.666666666666668
+      },
+      "absoluteErrors": {
+        "meanMmolL": 8.881784197001252e-16,
+        "observedTirPct": 7.105427357601002e-15,
+        "coveragePct": 0.0,
+        "cvPopulationPct": 7.105427357601002e-15
+      },
+      "sampleSdWarningCount": 0
+    },
+    {
+      "id": "systematic_sample_loss",
+      "cadenceMinutes": 5,
+      "readings": [
+        {
+          "t": "2026-12-01T00:00:00.000Z",
+          "v": 6
+        },
+        {
+          "t": "2026-12-01T00:10:00.000Z",
+          "v": 12
+        },
+        {
+          "t": "2026-12-01T00:20:00.000Z",
+          "v": 6
+        }
+      ],
+      "symphony": {
+        "meanMmolL": 8,
+        "observedTirPct": 66.66666666666666,
+        "cvPopulationPct": 35.35533905932738,
+        "coveragePct": 60,
+        "observedMinutes": 15,
+        "windowMinutes": 25,
+        "bounds": {
+          "lower": 40,
+          "upper": 80,
+          "missingMinutes": 10
+        }
+      },
+      "grid": {
+        "stepMinutes": 1,
+        "observed": 15,
+        "missing": 10
+      },
+      "pyAgata": {
+        "meanMmolL": 8.0,
+        "observedTirPct": 66.66666666666667,
+        "coveragePct": 60.0,
+        "rawSampleCvPct": 36.59625273557,
+        "populationAdjustedCvPct": 35.35533905932738,
+        "defaultTargetTirPct": 66.66666666666667
+      },
+      "absoluteErrors": {
+        "meanMmolL": 0.0,
+        "observedTirPct": 1.4210854715202004e-14,
+        "coveragePct": 0.0,
+        "cvPopulationPct": 0.0
+      },
+      "sampleSdWarningCount": 0
+    },
+    {
+      "id": "irregular_1min",
+      "cadenceMinutes": 1,
+      "readings": [
+        {
+          "t": "2026-12-01T00:00:00.000Z",
+          "v": 3
+        },
+        {
+          "t": "2026-12-01T00:01:00.000Z",
+          "v": 14
+        },
+        {
+          "t": "2026-12-01T00:12:00.000Z",
+          "v": 3.9
+        },
+        {
+          "t": "2026-12-01T01:20:00.000Z",
+          "v": 10
+        }
+      ],
+      "symphony": {
+        "meanMmolL": 7.725,
+        "observedTirPct": 50,
+        "cvPopulationPct": 58.43463054795864,
+        "coveragePct": 4.938271604938271,
+        "observedMinutes": 4,
+        "windowMinutes": 81,
+        "bounds": {
+          "lower": 2.4691358024691357,
+          "upper": 97.53086419753086,
+          "missingMinutes": 77
+        }
+      },
+      "grid": {
+        "stepMinutes": 1,
+        "observed": 4,
+        "missing": 77
+      },
+      "pyAgata": {
+        "meanMmolL": 7.725,
+        "observedTirPct": 50.0,
+        "coveragePct": 4.938271604938265,
+        "rawSampleCvPct": 67.47449935372052,
+        "populationAdjustedCvPct": 58.434630547958655,
+        "defaultTargetTirPct": 25.0
+      },
+      "absoluteErrors": {
+        "meanMmolL": 0.0,
+        "observedTirPct": 0.0,
+        "coveragePct": 6.217248937900877e-15,
+        "cvPopulationPct": 1.4210854715202004e-14
+      },
+      "sampleSdWarningCount": 0
+    },
+    {
+      "id": "irregular_5min",
+      "cadenceMinutes": 5,
+      "readings": [
+        {
+          "t": "2026-12-01T00:00:00.000Z",
+          "v": 3
+        },
+        {
+          "t": "2026-12-01T00:01:00.000Z",
+          "v": 14
+        },
+        {
+          "t": "2026-12-01T00:12:00.000Z",
+          "v": 3.9
+        },
+        {
+          "t": "2026-12-01T01:20:00.000Z",
+          "v": 10
+        }
+      ],
+      "symphony": {
+        "meanMmolL": 8.90625,
+        "observedTirPct": 62.5,
+        "cvPopulationPct": 48.28636237726126,
+        "coveragePct": 18.823529411764707,
+        "observedMinutes": 16,
+        "windowMinutes": 85,
+        "bounds": {
+          "lower": 11.764705882352942,
+          "upper": 92.94117647058823,
+          "missingMinutes": 69
+        }
+      },
+      "grid": {
+        "stepMinutes": 1,
+        "observed": 16,
+        "missing": 69
+      },
+      "pyAgata": {
+        "meanMmolL": 8.90625,
+        "observedTirPct": 62.5,
+        "coveragePct": 18.82352941176471,
+        "rawSampleCvPct": 49.869940622951816,
+        "populationAdjustedCvPct": 48.286362377261284,
+        "defaultTargetTirPct": 31.25
+      },
+      "absoluteErrors": {
+        "meanMmolL": 0.0,
+        "observedTirPct": 0.0,
+        "coveragePct": 3.552713678800501e-15,
+        "cvPopulationPct": 2.1316282072803006e-14
+      },
+      "sampleSdWarningCount": 0
+    },
+    {
+      "id": "irregular_15min",
+      "cadenceMinutes": 15,
+      "readings": [
+        {
+          "t": "2026-12-01T00:00:00.000Z",
+          "v": 3
+        },
+        {
+          "t": "2026-12-01T00:01:00.000Z",
+          "v": 14
+        },
+        {
+          "t": "2026-12-01T00:12:00.000Z",
+          "v": 3.9
+        },
+        {
+          "t": "2026-12-01T01:20:00.000Z",
+          "v": 10
+        }
+      ],
+      "symphony": {
+        "meanMmolL": 8.702380952380953,
+        "observedTirPct": 71.42857142857143,
+        "cvPopulationPct": 47.32692534296784,
+        "coveragePct": 44.21052631578947,
+        "observedMinutes": 42,
+        "windowMinutes": 95,
+        "bounds": {
+          "lower": 31.57894736842105,
+          "upper": 87.36842105263158,
+          "missingMinutes": 53
+        }
+      },
+      "grid": {
+        "stepMinutes": 1,
+        "observed": 42,
+        "missing": 53
+      },
+      "pyAgata": {
+        "meanMmolL": 8.70238095238095,
+        "observedTirPct": 71.42857142857143,
+        "coveragePct": 44.21052631578947,
+        "rawSampleCvPct": 47.90060598974887,
+        "populationAdjustedCvPct": 47.32692534296784,
+        "defaultTargetTirPct": 35.714285714285715
+      },
+      "absoluteErrors": {
+        "meanMmolL": 1.7763568394002505e-15,
+        "observedTirPct": 0.0,
+        "coveragePct": 0.0,
+        "cvPopulationPct": 0.0
+      },
+      "sampleSdWarningCount": 0
+    },
+    {
+      "id": "irregular_30min",
+      "cadenceMinutes": 30,
+      "readings": [
+        {
+          "t": "2026-12-01T00:00:00.000Z",
+          "v": 3
+        },
+        {
+          "t": "2026-12-01T00:01:00.000Z",
+          "v": 14
+        },
+        {
+          "t": "2026-12-01T00:12:00.000Z",
+          "v": 3.9
+        },
+        {
+          "t": "2026-12-01T01:20:00.000Z",
+          "v": 10
+        }
+      ],
+      "symphony": {
+        "meanMmolL": 7.972222222222222,
+        "observedTirPct": 83.33333333333334,
+        "cvPopulationPct": 47.79288967018655,
+        "coveragePct": 65.45454545454545,
+        "observedMinutes": 72,
+        "windowMinutes": 110,
+        "bounds": {
+          "lower": 54.54545454545455,
+          "upper": 89.0909090909091,
+          "missingMinutes": 38
+        }
+      },
+      "grid": {
+        "stepMinutes": 1,
+        "observed": 72,
+        "missing": 38
+      },
+      "pyAgata": {
+        "meanMmolL": 7.972222222222222,
+        "observedTirPct": 83.33333333333333,
+        "coveragePct": 65.45454545454545,
+        "rawSampleCvPct": 48.12828248442112,
+        "populationAdjustedCvPct": 47.79288967018653,
+        "defaultTargetTirPct": 41.666666666666664
+      },
+      "absoluteErrors": {
+        "meanMmolL": 0.0,
+        "observedTirPct": 1.4210854715202004e-14,
+        "coveragePct": 0.0,
+        "cvPopulationPct": 1.4210854715202004e-14
+      },
+      "sampleSdWarningCount": 0
+    },
+    {
+      "id": "constant",
+      "cadenceMinutes": 5,
+      "readings": [
+        {
+          "t": "2026-12-01T00:00:00.000Z",
+          "v": 6
+        },
+        {
+          "t": "2026-12-01T00:05:00.000Z",
+          "v": 6
+        },
+        {
+          "t": "2026-12-01T00:10:00.000Z",
+          "v": 6
+        }
+      ],
+      "symphony": {
+        "meanMmolL": 6,
+        "observedTirPct": 100,
+        "cvPopulationPct": 0,
+        "coveragePct": 100,
+        "observedMinutes": 15,
+        "windowMinutes": 15,
+        "bounds": {
+          "lower": 100,
+          "upper": 100,
+          "missingMinutes": 0
+        }
+      },
+      "grid": {
+        "stepMinutes": 1,
+        "observed": 15,
+        "missing": 0
+      },
+      "pyAgata": {
+        "meanMmolL": 6.000000000000003,
+        "observedTirPct": 100.0,
+        "coveragePct": 100.0,
+        "rawSampleCvPct": 4.0818816839829166e-14,
+        "populationAdjustedCvPct": 3.9434723543977746e-14,
+        "defaultTargetTirPct": 100.0
+      },
+      "absoluteErrors": {
+        "meanMmolL": 2.6645352591003757e-15,
+        "observedTirPct": 0.0,
+        "coveragePct": 0.0,
+        "cvPopulationPct": 3.9434723543977746e-14
+      },
+      "sampleSdWarningCount": 0
+    },
+    {
+      "id": "single_reading",
+      "cadenceMinutes": 1,
+      "readings": [
+        {
+          "t": "2026-12-01T00:00:00.000Z",
+          "v": 6
+        }
+      ],
+      "symphony": {
+        "meanMmolL": 6,
+        "observedTirPct": 100,
+        "cvPopulationPct": 0,
+        "coveragePct": 100,
+        "observedMinutes": 1,
+        "windowMinutes": 1,
+        "bounds": {
+          "lower": 100,
+          "upper": 100,
+          "missingMinutes": 0
+        }
+      },
+      "grid": {
+        "stepMinutes": 1,
+        "observed": 1,
+        "missing": 0
+      },
+      "pyAgata": {
+        "meanMmolL": 6.0,
+        "observedTirPct": 100.0,
+        "coveragePct": 100.0,
+        "rawSampleCvPct": null,
+        "populationAdjustedCvPct": null,
+        "defaultTargetTirPct": 100.0
+      },
+      "absoluteErrors": {
+        "meanMmolL": 0.0,
+        "observedTirPct": 0.0,
+        "coveragePct": 0.0
+      },
+      "sampleSdWarningCount": 2
+    }
+  ],
+  "harmonizedMetricChecks": 31,
+  "supportConservationChecks": 16,
+  "irregularGridGate": "`data` has not an homogeneous timegrid",
+  "limits": [
+    "Default py-agata target thresholds/inclusivity differ and remain visible in results.",
+    "Raw sample CV differs from population CV; n=1 sample CV is undefined.",
+    "Grid replication is numerical support accounting, not independent biological samples or a basis for confidence intervals.",
+    "No assertion about original device wear, missingness mechanism, calendar/DST agreement or sub-minute inputs.",
+    "GPL package executed only in a separate validation environment; no source/weights copied or app dependency added."
+  ]
+}

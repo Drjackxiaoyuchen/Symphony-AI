@@ -42,6 +42,7 @@ import { useLedger } from "@/lib/use-ledger";
 import { mealSchema } from "@/lib/personal-ledgers";
 import { createMealContextAnalyzer } from "@/lib/meal-context";
 import { buildCgmQuality } from "@/lib/cgm-quality";
+import CgmCadenceReview from "@/components/cgm-cadence-review";
 import GlucoseQuality from "@/components/glucose-quality";
 
 const DEMO: CgmStored = {
@@ -65,9 +66,18 @@ export default function GlucosePage() {
   );
   const stored = uploaded?.readings?.length ? uploaded : DEMO;
   const personal = stored !== DEMO;
+  const [cadenceReview, setCadenceReview] = useState<{
+    source: CgmStored;
+    minutes: number;
+  } | null>(null);
+  const cadence =
+    cadenceReview?.source === stored ? cadenceReview.minutes : undefined;
   const [selected, setSelected] = useState("");
   const groups = useMemo(() => dailyReadings(stored.readings), [stored]);
-  const quality = useMemo(() => buildCgmQuality(stored.readings), [stored]);
+  const quality = useMemo(
+    () => buildCgmQuality(stored.readings, cadence),
+    [stored, cadence],
+  );
   const dates = quality?.days.map((row) => row.day) || [...groups.keys()];
   const day = dates.includes(selected)
     ? selected
@@ -81,7 +91,10 @@ export default function GlucosePage() {
         )
         .sort((a, b) => a.at.localeCompare(b.at))
     : [];
-  const stats = useMemo(() => computeStats(stored.readings), [stored]);
+  const stats = useMemo(
+    () => computeStats(stored.readings, cadence),
+    [stored, cadence],
+  );
   const dayAudit = quality?.days.find((row) => row.day === day);
   const daily = quality?.days || [];
   const agp = useMemo(
@@ -156,6 +169,7 @@ export default function GlucosePage() {
       >
         {[
           ["#overview", "Overview"],
+          ["#sampling-support", "Sampling support"],
           ["#daily-trace", "Daily trace"],
           ["#data-quality", "Data quality"],
           ["#hourly-profile", "Hourly patterns"],
@@ -170,7 +184,7 @@ export default function GlucosePage() {
           </a>
         ))}
       </nav>
-      <section id="overview" className="scroll-mt-28">
+      <section id="overview" className="scroll-mt-56 md:scroll-mt-28">
         <Card>
           <div className="flex flex-wrap justify-between gap-4">
             <div>
@@ -256,15 +270,22 @@ export default function GlucosePage() {
               />
             </div>
             <p className="text-micro text-stone-500 mt-2">
-              Values are held for at most one inferred sensor interval (
-              {stats.cadence.toFixed(1)} min). Longer gaps stay missing.
-              Coverage does not imply a full 14-day record.
+              Values are held for at most one {stats.cadenceSource} sensor
+              interval ({stats.cadence.toFixed(1)} min). Longer gaps stay
+              missing. Coverage does not imply a full 14-day record.
             </p>
           </div>
         </Card>
       </section>
 
-      <section id="daily-trace" className="scroll-mt-28">
+      <CgmCadenceReview
+        source={stored}
+        personal={personal}
+        cadence={cadence}
+        onApply={(minutes) => setCadenceReview({ source: stored, minutes })}
+        onReset={() => setCadenceReview(null)}
+      />
+      <section id="daily-trace" className="scroll-mt-56 md:scroll-mt-28">
         <Card>
           <SectionTitle
             icon={Activity}
@@ -287,7 +308,7 @@ export default function GlucosePage() {
             }
           />
           {rows.length ? (
-            <div className="h-[280px] w-full">
+            <div className="h-[280px] w-full overflow-x-clip">
               <ResponsiveContainer>
                 <AreaChart
                   data={trace}
@@ -438,7 +459,8 @@ export default function GlucosePage() {
             title="Daily range summary"
             subtitle="TIR uses observed duration; completeness uses the full calendar day"
           />
-          <div className="h-[220px]">
+          {/* Inactive tooltips can retain old coordinates after resizing. */}
+          <div className="h-[220px] overflow-x-clip">
             <ResponsiveContainer>
               <BarChart data={daily}>
                 <CartesianGrid
@@ -486,14 +508,14 @@ export default function GlucosePage() {
         </Card>
       </div>
 
-      <section id="hourly-profile" className="scroll-mt-28">
+      <section id="hourly-profile" className="scroll-mt-56 md:scroll-mt-28">
         <Card>
           <SectionTitle
             icon={Activity}
             title="Hourly glucose profile"
             subtitle="AGP-style exploratory view · median with 25–75% and 5–95% bands"
           />
-          <div className="h-[280px]">
+          <div className="h-[280px] overflow-x-clip">
             <ResponsiveContainer>
               <ComposedChart data={agp} margin={{ left: -15, right: 10 }}>
                 <CartesianGrid
@@ -571,13 +593,13 @@ export default function GlucosePage() {
             </a>{" "}
             ·{" "}
             <Link href="/reports" className="text-copper-700 underline">
-              Download full report
+              Default report (automatic cadence)
             </Link>
           </p>
         </Card>
       </section>
 
-      <section id="meal-context" className="scroll-mt-28">
+      <section id="meal-context" className="scroll-mt-56 md:scroll-mt-28">
         <Card>
           <SectionTitle
             icon={Utensils}

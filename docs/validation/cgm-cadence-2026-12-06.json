@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-06",
+  "product": "Symphony AI",
+  "pullRequest": "https://github.com/Drjackxiaoyuchen/Symphony-AI/pull/12",
+  "status": "Draft retained; mobile checks and anchor correction complete, browser download completion still unverified",
+  "syntheticOnly": true,
+  "change": "Glucose section anchors use 14rem scroll margin below 768px, retaining 7rem on desktop. No theme, method, data or export-format change.",
+  "browser": {
+    "engine": "Chrome through connected browser extension",
+    "origin": "Fresh disposable localhost origin with only the committed synthetic three-reading CSV",
+    "checks": [
+      {
+        "name": "Mobile pasted CSV preview requires deliberate save",
+        "passed": true,
+        "phase": "before anchor-only CSS change"
+      },
+      {
+        "name": "Mobile Apply stays disabled without source acknowledgement",
+        "passed": true,
+        "phase": "before anchor-only CSS change"
+      },
+      {
+        "name": "Mobile declared five-minute cadence updates coverage to 60 percent",
+        "passed": true,
+        "phase": "before anchor-only CSS change"
+      },
+      {
+        "name": "Mobile draft edit does not alter applied cadence and requires fresh acknowledgement",
+        "passed": true,
+        "phase": "before anchor-only CSS change"
+      },
+      {
+        "name": "Mobile custom seven-minute scenario appears with 21 of 27 supported minutes",
+        "passed": true,
+        "phase": "before anchor-only CSS change"
+      },
+      {
+        "name": "Mobile reset restores inferred ten-minute baseline",
+        "passed": true,
+        "phase": "before anchor-only CSS change"
+      },
+      {
+        "name": "Mobile reload clears the applied declaration and resets the form",
+        "passed": true,
+        "phase": "before anchor-only CSS change"
+      },
+      {
+        "name": "390px layout contains table overflow inside a keyboard-focusable region",
+        "passed": true,
+        "observed": {
+          "documentWidth": 385,
+          "scrollLeft": 0,
+          "scrollWidth": 640,
+          "tabIndex": 0,
+          "viewport": 390,
+          "width": 303
+        },
+        "phase": "before anchor-only CSS change"
+      },
+      {
+        "name": "Mobile comparison scrolls horizontally with the keyboard",
+        "passed": true,
+        "observed": {
+          "focused": true,
+          "scrollLeft": 40
+        },
+        "phase": "before anchor-only CSS change"
+      },
+      {
+        "name": "Mobile title/action stack does not overlap itself; sticky-header overlap tracked separately",
+        "passed": true,
+        "observed": {
+          "headingRect": {
+            "bottom": 163.96875,
+            "height": 27.1953125,
+            "width": 221.625,
+            "x": 69,
+            "y": 136.7734375
+          },
+          "exportRect": {
+            "bottom": 264.96875,
+            "height": 39,
+            "width": 203.1015625,
+            "x": 41,
+            "y": 225.96875
+          }
+        },
+        "phase": "before anchor-only CSS change"
+      },
+      {
+        "name": "Rebuilt 390px sampling anchor reveals the full heading below both sticky bars",
+        "passed": true,
+        "observed": {
+          "bannerBottom": 186.3984375,
+          "documentWidth": 385,
+          "headingTop": 248.7734375,
+          "scrollMargin": "224px",
+          "sectionTop": 223.7734375,
+          "viewport": 390
+        },
+        "phase": "after production rebuild"
+      },
+      {
+        "name": "320px daily-trace anchor clears sticky navigation without page overflow",
+        "passed": true,
+        "observed": {
+          "bannerBottom": 186.3984375,
+          "documentWidth": 319,
+          "headingTop": 249.1640625,
+          "viewport": 320
+        },
+        "phase": "after production rebuild"
+      },
+      {
+        "name": "320px sampling heading clears both sticky bars",
+        "passed": true,
+        "observed": {
+          "bannerBottom": 186.3984375,
+          "documentWidth": 319,
+          "headingTop": 248.7734375,
+          "viewport": 320
+        },
+        "phase": "after production rebuild"
+      },
+      {
+        "name": "Rebuilt 320px mobile controls retain reset behavior",
+        "passed": true,
+        "phase": "after production rebuild"
+      },
+      {
+        "name": "Desktop retains the seven-rem anchor margin and an unobscured heading",
+        "passed": true,
+        "observed": {
+          "bannerBottom": 79.3984375,
+          "documentWidth": 1723,
+          "headingTop": 136.9921875,
+          "scrollMargin": "112px",
+          "viewport": 1728
+        },
+        "phase": "after production rebuild"
+      },
+      {
+        "name": "Rebuilt desktop applied result retains 60 percent coverage",
+        "passed": true,
+        "phase": "after production rebuild"
+      }
+    ],
+    "passedChecks": 16,
+    "screenshots": [
+      {
+        "path": "../screenshots/symphony-cgm-cadence-mobile-2026-12-06.jpg",
+        "width": 385,
+        "height": 833,
+        "scope": "Applied five-minute declaration on invented 6,12,6 mmol/L readings; final rebuilt UI proposal"
+      },
+      {
+        "path": "../screenshots/symphony-cgm-cadence-320-2026-12-06.jpg",
+        "width": 315,
+        "height": 831,
+        "scope": "Applied five-minute declaration on invented 6,12,6 mmol/L readings; final rebuilt UI proposal"
+      },
+      {
+        "path": "../screenshots/symphony-cgm-cadence-desktop-2026-12-06.jpg",
+        "width": 1723,
+        "height": 907,
+        "scope": "Applied five-minute declaration on invented 6,12,6 mmol/L readings; final rebuilt UI proposal"
+      }
+    ],
+    "download": {
+      "completed": false,
+      "timeoutMs": 7000,
+      "message": "Chrome documented download-event capture timed out; no broader permission or alternate downloads-page/filesystem inspection attempted."
+    },
+    "console": {
+      "errors": 0,
+      "warnings": 4,
+      "warningSource": "All four recorded warnings identify a chrome-extension URL. This does not establish cross-browser console cleanliness."
+    },
+    "priorDesktopEvidence": "cgm-cadence-2026-12-04.json",
+    "remaining": [
+      "Capture successful completion and inspect content of the browser-produced applied-analysis JSON; do not treat a timed-out tool event as a pass."
+    ]
+  },
+  "automated": {
+    "tests": {
+      "passed": 176,
+      "failed": 0,
+      "newTests": 0
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "analysis": "No analysis policy changed. Existing cadence/oracle and eight frozen py-agata reference cases passed; the external Python package was not rerun today."
+  },
+  "limits": [
+    "No browser download-completion pass is claimed.",
+    "Responsive checks cover 320px, 390px and the default 1728px viewport in Chrome, not every width, zoom level, browser or a full WCAG audit.",
+    "Prior desktop cross-tab/default-report checks are historical evidence and were not all rerun today.",
+    "No clinical accuracy or user visual acceptance is established."
+  ],
+  "visualAcceptance": "Pending explicit user feedback",
+  "next": "Finish the remaining export gate on PR #12, then merge after passing CI. Continue explicit timestamp/time-zone review and independent calendar/sub-minute/iglu comparison afterward."
+}
