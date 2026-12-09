@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-09",
+  "product": "Symphony AI",
+  "method": "symphony-cgm-timestamp-provenance-v1",
+  "baseCommit": "475539a42fbf13541f7792c15b5b748a317b97f0",
+  "branch": "codex/cgm-timestamp-provenance",
+  "syntheticOnly": true,
+  "change": "New CGM imports preserve aligned parser timestamp text, source-record positions, effective offsets, import device zone and count partitions. The shared import constructor carries metadata into reviewed storage; report v2 adds cgm.timestampAudit.",
+  "automated": {
+    "tests": {
+      "passed": 186,
+      "failed": 0,
+      "newTests": 15,
+      "baseMainTests": 171
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "priorIndependentCasesReplayed": 29,
+    "retainedReferenceCases": 22,
+    "heldReferenceCases": 7,
+    "perturbationsWithinOneTest": 13,
+    "coverage": [
+      "mixed lexical forms and priority count partitions",
+      "duplicate winner and original parsed record",
+      "JSON storage plus New York import/Shanghai report",
+      "legacy/malformed/inconsistent metadata states",
+      "canonical order and column alignment",
+      "historical sub-minute offset",
+      "Excel projection label",
+      "timestamp consistency does not authenticate glucose values"
+    ]
+  },
+  "reference": "cgm-timestamp-provenance-reference-2026-12-09.json",
+  "syntheticReport": "cgm-timestamp-provenance-example-2026-12-09.json",
+  "additionalIndependentReference": {
+    "implementation": "Python datetime/zoneinfo",
+    "python": "3.13.7",
+    "zone": "Europe/Paris",
+    "timestampText": "1910-01-01T12:00:00",
+    "normalizedTimestamp": "1910-01-01T11:50:39.000Z",
+    "effectiveOffsetMilliseconds": 561000
+  },
+  "storageUtf8Bytes": {
+    "withoutTimestampMetadata": 337194,
+    "withTimestampMetadata": 630338
+  },
+  "browser": {
+    "actionsPerformed": false,
+    "reason": "No rendered JSX/style changes; data construction and report output were covered by reference/integration tests. PR #12 manual takeover remains pending."
+  },
+  "preservation": {
+    "originalCheckout": "codex/cgm-cadence-review retained at c032dcc075e6759c6174e283421bfa3f4963703e",
+    "privateDataReadOrUploaded": false,
+    "savedLegacyDataRewritten": false,
+    "estimatorChanged": false,
+    "reportVersion": "symphony-report-v2; additive cgm.timestampAudit"
+  },
+  "limits": [
+    "Receipts are internally checked claims, not source/file/clock authentication.",
+    "Only retained parser timestamp text is kept; excluded/replaced contents and original upload bytes are not recovered.",
+    "Worksheet text is an explicitly labeled projection.",
+    "Device-zone name is recorded, but source zone and timezone-rule version are not authenticated.",
+    "Repeated naive times retain the earlier legacy instant; named-zone review is unfinished.",
+    "Storage overhead is measured as UTF-8 JSON, not a browser quota guarantee; quota failure was not newly exercised.",
+    "No native download completion, new visual acceptance or clinical validation is claimed."
+  ],
+  "next": "Preserve PR #12 manual gate. Later integrate shared import construction into its pasted path and the audit into view-local outputs; then add reviewed source/analysis zones and repeated-time policy."
+}

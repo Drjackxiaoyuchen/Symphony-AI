@@ -5,6 +5,13 @@ import {
   parseTable,
   parseTimestamp,
 } from "./tabular";
+import {
+  CGM_TIMESTAMP_PROVENANCE,
+  emptyTimestampModes,
+  timestampReceipt,
+  type CgmTimestampProvenance,
+  type CgmTimestampReceipt,
+} from "./cgm-timestamp-provenance";
 
 export type GlucoseUnit = "mmol/L" | "mg/dL";
 export type CgmReading = { t: string; v: number };
@@ -15,9 +22,16 @@ export type CgmStored = {
   unit: GlucoseUnit; // Original input unit; readings are always normalized to mmol/L.
   readings: CgmReading[];
   warnings?: string[];
+  timestampProvenance?: CgmTimestampProvenance;
 };
 export type ParseResult =
-  | { ok: true; readings: CgmReading[]; unit: GlucoseUnit; warnings: string[] }
+  | {
+      ok: true;
+      readings: CgmReading[];
+      unit: GlucoseUnit;
+      warnings: string[];
+      timestampProvenance: CgmTimestampProvenance;
+    }
   | { ok: false; error: string };
 export const CGM_METHOD = "symphony-cgm-v1";
 export const CGM_RANGE = { low: 3.9, high: 10, veryHigh: 13.9 };
@@ -76,9 +90,14 @@ export function parseCgmCsv(
           "Choose the file's glucose unit below, or use a glucose_mmol_l / glucose_mg_dl column. Units are never guessed from values.",
       };
     const readings = new Map<string, CgmReading>();
+    const receipts = new Map<string, CgmTimestampReceipt>();
+    const eligibleModes = emptyTimestampModes();
     let rejected = 0,
-      duplicates = 0;
-    for (const row of rows.slice(hi + 1)) {
+      duplicates = 0,
+      rejectedTimestampRecords = 0,
+      rejectedGlucoseRecords = 0;
+    const dataRows = rows.slice(hi + 1);
+    for (const [index, row] of dataRows.entries()) {
       // A collection date alone does not locate a CGM observation in time.
       const timestamp = row[ti];
       const date = /^\d{4}-\d{2}-\d{2}[T ]/.test(timestamp || "")
@@ -88,11 +107,16 @@ export function parseCgmCsv(
       const value = raw === null ? NaN : unit === "mg/dL" ? raw / 18.0182 : raw;
       if (!date || !Number.isFinite(value) || value < 1 || value > 40) {
         rejected++;
+        if (!date) rejectedTimestampRecords++;
+        else rejectedGlucoseRecords++;
         continue;
       }
       const t = date.toISOString();
       if (readings.has(t)) duplicates++;
       readings.set(t, { t, v: value });
+      const receipt = timestampReceipt(timestamp, date, hi + index + 2);
+      receipts.set(t, receipt);
+      eligibleModes[receipt.mode]++;
     }
     if (!readings.size)
       return {
@@ -100,10 +124,37 @@ export function parseCgmCsv(
         error:
           "No valid readings. Use unambiguous ISO dates and numeric glucose values (1–40 mmol/L or equivalent).",
       };
+    const normalizedReadings = [...readings.values()].sort((a, b) =>
+      a.t.localeCompare(b.t),
+    );
+    const retained = normalizedReadings.map((r) => receipts.get(r.t)!);
     return {
       ok: true,
       unit,
-      readings: [...readings.values()].sort((a, b) => a.t.localeCompare(b.t)),
+      readings: normalizedReadings,
+      timestampProvenance: {
+        method: CGM_TIMESTAMP_PROVENANCE,
+        inputRepresentation: "delimited-text",
+        deviceTimeZone:
+          Intl.DateTimeFormat().resolvedOptions().timeZone || null,
+        headerRecord: hi + 1,
+        counts: {
+          inputRecords: dataRows.length,
+          rejectedTimestampRecords,
+          rejectedGlucoseRecords,
+          eligibleRecords: dataRows.length - rejected,
+          duplicateRecords: duplicates,
+          retainedReadings: readings.size,
+        },
+        eligibleModes,
+        retained: {
+          timestampTexts: retained.map((r) => r.timestampText),
+          sourceRecords: retained.map((r) => r.sourceRecord),
+          effectiveOffsetsMilliseconds: retained.map(
+            (r) => r.effectiveOffsetMilliseconds,
+          ),
+        },
+      },
       warnings: [
         ...(rejected
           ? [`${rejected} rows excluded: missing/invalid timestamps or values.`]
@@ -135,10 +186,35 @@ export async function parseCgmXlsx(
   });
   const sheet = wb.Sheets[wb.SheetNames[0]];
   if (!sheet) return { ok: false, error: "Workbook contains no sheets." };
-  return parseCgmCsv(
+  const parsed = parseCgmCsv(
     XLSX.utils.sheet_to_csv(sheet, { dateNF: "yyyy-mm-dd hh:mm:ss" }),
     unit,
   );
+  return parsed.ok
+    ? {
+        ...parsed,
+        timestampProvenance: {
+          ...parsed.timestampProvenance,
+          inputRepresentation: "worksheet-projection",
+        },
+      }
+    : parsed;
+}
+
+export function cgmImportData(
+  parsed: Extract<ParseResult, { ok: true }>,
+  sourceFile: string,
+  uploadedAt = new Date().toISOString(),
+): CgmStored {
+  return {
+    uploadedAt,
+    sourceFile,
+    count: parsed.readings.length,
+    unit: parsed.unit,
+    readings: parsed.readings,
+    warnings: parsed.warnings,
+    timestampProvenance: parsed.timestampProvenance,
+  };
 }
 
 export function validReadings(readings: CgmReading[]): CgmReading[] {
