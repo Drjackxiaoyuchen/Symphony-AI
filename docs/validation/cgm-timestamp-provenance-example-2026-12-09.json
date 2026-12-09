@@ -1,0 +1,1063 @@
+{
+  "schemaVersion": "symphony-report-v2",
+  "product": "Symphony AI",
+  "generatedAt": "2026-12-09T00:00:00Z",
+  "purpose": "Personal data summary and exploratory analysis. Illustrative section values are not included.",
+  "timeZone": "UTC",
+  "cgm": {
+    "source": {
+      "filename": "invented-mixed-timestamps.csv",
+      "uploadedAt": "2026-12-09T00:00:00Z",
+      "originalUnit": "mmol/L"
+    },
+    "normalizedUnit": "mmol/L",
+    "timestampAudit": {
+      "status": "internally-consistent",
+      "scope": "Internal timestamp/count consistency only; not a signature, original-file hash, source-zone authentication or verification of device clock accuracy. Local fold choice remains legacy earlier-compatible.",
+      "provenance": {
+        "method": "symphony-cgm-timestamp-provenance-v1",
+        "inputRepresentation": "delimited-text",
+        "deviceTimeZone": "UTC",
+        "headerRecord": 1,
+        "counts": {
+          "inputRecords": 5,
+          "rejectedTimestampRecords": 1,
+          "rejectedGlucoseRecords": 1,
+          "eligibleRecords": 3,
+          "duplicateRecords": 1,
+          "retainedReadings": 2
+        },
+        "eligibleModes": {
+          "z-designator": 1,
+          "numeric-offset": 1,
+          "negative-zero-offset": 1,
+          "device-local": 0
+        },
+        "retained": {
+          "timestampTexts": [
+            "2026-12-01T08:00:00+0800",
+            "2026-12-01T00:05:00-00:00"
+          ],
+          "sourceRecords": [
+            3,
+            4
+          ],
+          "effectiveOffsetsMilliseconds": [
+            28800000,
+            0
+          ]
+        }
+      },
+      "issues": []
+    },
+    "method": "symphony-cgm-v1",
+    "methodNotes": [
+      "Duration weighted by left-holding each reading for at most one median short (≤20 min) sensor interval; 5 min fallback when no short interval exists.",
+      "Coverage denominator: first reading to last reading plus one sensor interval; longer gaps are missing.",
+      "Ranges (mmol/L): <3; 3–<3.9; 3.9–10; >10–13.9; >13.9.",
+      "GMI reported only with ≥14 elapsed days and ≥70% observed coverage; not a laboratory HbA1c result.",
+      "Hourly profile: unweighted sample percentiles in the report's device time zone; no interpolation.",
+      "Quality audit: actual civil-day/hour durations, including missing days and daylight-saving transitions; hourly detail limited to the latest 366 calendar days.",
+      "Missing-time TIR bounds: [I/W, (I+W-O)/W] × 100, conditional on declared sensor support; not confidence intervals or bias correction."
+    ],
+    "summary": {
+      "avg": 7.5,
+      "tir": 100,
+      "low": 0,
+      "veryLow": 0,
+      "high": 0,
+      "veryHigh": 0,
+      "min": 7,
+      "max": 8,
+      "cv": 6.666666666666667,
+      "coverage": 100,
+      "observedMinutes": 10,
+      "elapsedMinutes": 10,
+      "cadence": 5,
+      "count": 2,
+      "days": 1,
+      "start": "2026-12-01T00:00:00.000Z",
+      "end": "2026-12-01T00:05:00.000Z",
+      "gmi": null
+    },
+    "hourlyProfile": [
+      {
+        "hour": "00:00",
+        "n": 2,
+        "days": 1,
+        "p05": 7.05,
+        "p25": 7.25,
+        "median": 7.5,
+        "p75": 7.75,
+        "p95": 7.95
+      },
+      {
+        "hour": "01:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "02:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "03:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "04:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "05:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "06:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "07:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "08:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "09:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "10:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "11:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "12:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "13:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "14:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "15:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "16:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "17:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "18:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "19:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "20:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "21:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "22:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      },
+      {
+        "hour": "23:00",
+        "n": 0,
+        "days": 0,
+        "p05": null,
+        "p25": null,
+        "median": null,
+        "p75": null,
+        "p95": null
+      }
+    ],
+    "qualityAudit": {
+      "method": "symphony-cgm-quality-v1",
+      "timeZone": "UTC",
+      "cadenceMinutes": 5,
+      "cadenceInferred": true,
+      "start": "2026-12-01T00:00:00.000Z",
+      "endExclusive": "2026-12-01T00:10:00.000Z",
+      "windowMinutes": 10,
+      "observedMinutes": 10,
+      "inRangeMinutes": 10,
+      "bounds": {
+        "lower": 100,
+        "upper": 100,
+        "missingMinutes": 0
+      },
+      "detailStart": "2026-12-01",
+      "detailTruncated": false,
+      "maxDetailDays": 366,
+      "days": [
+        {
+          "day": "2026-12-01",
+          "calendarCoverage": 0.6944444444444444,
+          "calendarMinutes": 1440,
+          "windowMinutes": 10,
+          "observedMinutes": 10,
+          "inRangeMinutes": 10,
+          "glucoseMinutes": 75,
+          "mean": 7.5,
+          "tir": 100,
+          "coverage": 100,
+          "hours": [
+            {
+              "hour": 0,
+              "calendarMinutes": 60,
+              "windowMinutes": 10,
+              "observedMinutes": 10,
+              "inRangeMinutes": 10,
+              "glucoseMinutes": 75,
+              "mean": 7.5,
+              "tir": 100,
+              "coverage": 100,
+              "start": "2026-12-01T00:00:00.000Z",
+              "end": "2026-12-01T00:10:00.000Z"
+            },
+            {
+              "hour": 1,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 2,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 3,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 4,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 5,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 6,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 7,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 8,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 9,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 10,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 11,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 12,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 13,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 14,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 15,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 16,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 17,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 18,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 19,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 20,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 21,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 22,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            },
+            {
+              "hour": 23,
+              "calendarMinutes": 60,
+              "windowMinutes": 0,
+              "observedMinutes": 0,
+              "inRangeMinutes": 0,
+              "glucoseMinutes": 0,
+              "mean": null,
+              "tir": null,
+              "coverage": null,
+              "start": null,
+              "end": null
+            }
+          ]
+        }
+      ]
+    },
+    "warnings": [
+      "2 rows excluded: missing/invalid timestamps or values.",
+      "1 duplicate timestamps replaced by the last value in the file.",
+      "Times display in this device's time zone; offset-free timestamps are interpreted in that zone."
+    ],
+    "readings": [
+      {
+        "t": "2026-12-01T00:00:00.000Z",
+        "v": 8
+      },
+      {
+        "t": "2026-12-01T00:05:00.000Z",
+        "v": 7
+      }
+    ]
+  },
+  "genome": null,
+  "bloodwork": null,
+  "supplements": null,
+  "nutrition": null,
+  "fitness": null,
+  "medicalRecords": null,
+  "medicalRecordOwnership": {
+    "method": "symphony-record-ownership-v1",
+    "withheldSourceRecords": 0,
+    "scope": "Counts only. Attribution identities, basis notes and person-assigned source records are excluded from this default report."
+  },
+  "familyWorkspace": null,
+  "medications": null,
+  "genomeEvidence": null,
+  "sections": [
+    {
+      "path": "/dashboard",
+      "title": "Dashboard",
+      "status": "personal overview; missing values remain missing"
+    },
+    {
+      "path": "/genomics",
+      "title": "Genomics",
+      "status": "illustrative demo; values omitted"
+    },
+    {
+      "path": "/glucose",
+      "title": "Glucose & Diet",
+      "status": "imported observations"
+    },
+    {
+      "path": "/supplements",
+      "title": "Supplements",
+      "status": "working ledger; no personal records"
+    },
+    {
+      "path": "/diet",
+      "title": "Diet & Nutrition",
+      "status": "working diary; no personal records"
+    },
+    {
+      "path": "/fitness",
+      "title": "Fitness",
+      "status": "working training log; no personal records"
+    },
+    {
+      "path": "/records",
+      "title": "Medical Records",
+      "status": "working register; no personal records"
+    },
+    {
+      "path": "/annotations",
+      "title": "Genome Tracker",
+      "status": "working evidence ledger; no personal records"
+    },
+    {
+      "path": "/medicine",
+      "title": "Medicine Checker",
+      "status": "working medication ledger; no personal records"
+    },
+    {
+      "path": "/bloodwork",
+      "title": "Blood Work",
+      "status": "illustrative demo; values omitted"
+    },
+    {
+      "path": "/family",
+      "title": "Family Hub",
+      "status": "working family workspace; no personal records"
+    },
+    {
+      "path": "/offspring",
+      "title": "Offspring Risk",
+      "status": "illustrative demo; values omitted"
+    },
+    {
+      "path": "/enrichment",
+      "title": "Pathway Enrichment",
+      "status": "illustrative demo; values omitted"
+    },
+    {
+      "path": "/gwas",
+      "title": "GWAS & Disease",
+      "status": "illustrative demo; values omitted"
+    },
+    {
+      "path": "/comparison",
+      "title": "Family Comparison",
+      "status": "illustrative demo; values omitted"
+    },
+    {
+      "path": "/prs",
+      "title": "Polygenic Risk",
+      "status": "illustrative demo; values omitted"
+    },
+    {
+      "path": "/pharmacogenomics",
+      "title": "Pharmacogenomics",
+      "status": "illustrative demo; values omitted"
+    },
+    {
+      "path": "/import",
+      "title": "Import Data",
+      "status": "local import workspace"
+    }
+  ],
+  "evidence": {
+    "reviewedAt": "2026-12-01",
+    "references": [
+      {
+        "title": "FHIR R4 logical IDs, complete references and Patient links",
+        "type": "Documentation",
+        "url": "https://hl7.org/fhir/R4/resource.html#id",
+        "reviewedAt": "2026-12-01"
+      },
+      {
+        "title": "HAPI FHIR IdType: full identity versus base-ignoring equality",
+        "type": "Repository",
+        "url": "https://github.com/hapifhir/org.hl7.fhir.core/blob/b1f0beaafb35bb2fc8d65e85d1a95553fed40823/org.hl7.fhir.r4/src/main/java/org/hl7/fhir/r4/model/IdType.java",
+        "reviewedAt": "2026-12-01"
+      },
+      {
+        "title": "EHR2Trace: source-linked artifacts and temporal validation",
+        "type": "Paper",
+        "url": "https://arxiv.org/html/2609.38193v1",
+        "reviewedAt": "2026-11-29"
+      },
+      {
+        "title": "EHR2Trace patient trace and persisted-output fault tests",
+        "type": "Repository",
+        "url": "https://github.com/Yangxinyee/ehr2trace/tree/ee75fb244b27906da00c0dba2748ea69dfaf2d1b",
+        "reviewedAt": "2026-11-29"
+      },
+      {
+        "title": "FHIR R4 patient-associated resource compartments",
+        "type": "Documentation",
+        "url": "https://hl7.org/fhir/R4/compartmentdefinition.html",
+        "reviewedAt": "2026-11-28"
+      },
+      {
+        "title": "Medplum explicit repository scopes",
+        "type": "Repository",
+        "url": "https://github.com/medplum/medplum/blob/1f2c185cb97e93b4f1decbf19a19ea41ab39e8d0/packages/server/src/fhir/accesspolicy.ts",
+        "reviewedAt": "2026-11-28"
+      },
+      {
+        "title": "FHIR R4 Bundle reference resolution",
+        "type": "Documentation",
+        "url": "https://hl7.org/fhir/R4/bundle.html#references",
+        "reviewedAt": "2026-11-26"
+      },
+      {
+        "title": "Synthea source-linked synthetic FHIR output",
+        "type": "Repository",
+        "url": "https://github.com/synthetichealth/synthea/tree/0857400eacbbecc5a67c7d05740efa227d22db39",
+        "reviewedAt": "2026-11-26"
+      },
+      {
+        "title": "FHIR R4 Provenance: source and attribution boundaries",
+        "type": "Documentation",
+        "url": "https://hl7.org/fhir/R4/provenance.html",
+        "reviewedAt": "2026-11-29"
+      },
+      {
+        "title": "Medplum Patient $match: ambiguity and disclosure gates",
+        "type": "Documentation",
+        "url": "https://www.medplum.com/docs/api/fhir/operations/patient-match",
+        "reviewedAt": "2026-11-25"
+      },
+      {
+        "title": "Language models for patient record linkage: evaluation limits",
+        "type": "Paper",
+        "url": "https://arxiv.org/abs/2504.15261v1",
+        "reviewedAt": "2026-12-01"
+      },
+      {
+        "title": "pedigreejs relationship validation",
+        "type": "Repository",
+        "url": "https://github.com/CCGE-BOADICEA/pedigreejs/tree/daa9faa61634b4f57279c7478cc918ee3fe0274c",
+        "reviewedAt": "2026-11-23"
+      },
+      {
+        "title": "Family-history extraction: deep learning and heuristics (JMIR 2020)",
+        "type": "Paper",
+        "url": "https://medinform.jmir.org/2020/12/e22898",
+        "reviewedAt": "2026-11-23"
+      },
+      {
+        "title": "Medplum medication order boundary and validation",
+        "type": "Repository",
+        "url": "https://github.com/medplum/medplum/blob/88af41c092baed5ad35dfa603df17353d3e33e48/packages/react-hooks/src/useMedicationOrder/useMedicationOrder.ts",
+        "reviewedAt": "2026-11-22"
+      },
+      {
+        "title": "HL7 FHIR R4 MedicationStatement and Dosage",
+        "type": "Documentation",
+        "url": "https://hl7.org/fhir/R4/medicationstatement.html",
+        "reviewedAt": "2026-11-22"
+      },
+      {
+        "title": "MedExtractor extraction model and medication-regimen research screening",
+        "type": "Model card",
+        "url": "https://huggingface.co/lion-ai/medextractor-nano",
+        "reviewedAt": "2026-11-22"
+      },
+      {
+        "title": "NCBI ClinVar public prototypes",
+        "type": "Repository",
+        "url": "https://github.com/ncbi/clinvar",
+        "reviewedAt": "2026-11-21"
+      },
+      {
+        "title": "DNABERT-2 model, implementation and ICLR 2024 paper",
+        "type": "Model card",
+        "url": "https://huggingface.co/zhihan1996/DNABERT-2-117M",
+        "reviewedAt": "2026-11-21"
+      },
+      {
+        "title": "HL7 FHIR R4 DiagnosticReport and Observation",
+        "type": "Documentation",
+        "url": "https://hl7.org/fhir/R4/diagnosticreport.html",
+        "reviewedAt": "2026-11-20"
+      },
+      {
+        "title": "Open mHealth schemas",
+        "type": "Repository",
+        "url": "https://github.com/openmhealth/schemas",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "Nightscout",
+        "type": "Repository",
+        "url": "https://github.com/nightscout/cgm-remote-monitor",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "iglu AGP documentation",
+        "type": "Documentation",
+        "url": "https://irinagain.github.io/iglu/reference/agp.html",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "International Consensus on Time in Range (2019)",
+        "type": "Paper",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6973648/",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "Yu et al. — TIR with incompletely observed trajectories (arXiv v1)",
+        "type": "Paper",
+        "url": "https://arxiv.org/abs/2410.03091v1",
+        "reviewedAt": "2026-11-19"
+      },
+      {
+        "title": "iglu day-by-time plots",
+        "type": "Documentation",
+        "url": "https://irinagain.github.io/iglu/articles/lasagna_plots.html",
+        "reviewedAt": "2026-11-19"
+      },
+      {
+        "title": "apriha/snps",
+        "type": "Repository",
+        "url": "https://github.com/apriha/snps",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "ClinVar documentation",
+        "type": "Documentation",
+        "url": "https://www.ncbi.nlm.nih.gov/clinvar/docs/",
+        "reviewedAt": "2026-11-21"
+      },
+      {
+        "title": "NIH dietary supplement fact sheets",
+        "type": "Documentation",
+        "url": "https://ods.od.nih.gov/factsheets/list-all/",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "Open Food Facts",
+        "type": "Repository",
+        "url": "https://github.com/openfoodfacts/openfoodfacts-server",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "wger workout manager",
+        "type": "Repository",
+        "url": "https://github.com/wger-project/wger",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "Medplum results and review",
+        "type": "Documentation",
+        "url": "https://www.medplum.com/docs/labs-imaging/results-and-review",
+        "reviewedAt": "2026-11-20"
+      },
+      {
+        "title": "FHIR FamilyMemberHistory",
+        "type": "Documentation",
+        "url": "https://hl7.org/fhir/R4/familymemberhistory-definitions.html",
+        "reviewedAt": "2026-11-23"
+      },
+      {
+        "title": "PhenoTips pedigree and phenotype model",
+        "type": "Repository",
+        "url": "https://github.com/phenotips/phenotips",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "g:Profiler 2023 methods update",
+        "type": "Paper",
+        "url": "https://academic.oup.com/nar/article/51/W1/W207/7152869",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "GWAS Catalog data format",
+        "type": "Documentation",
+        "url": "https://www.ebi.ac.uk/gwas/docs/summary-statistics-format/",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "PGS Catalog Calculator",
+        "type": "Repository",
+        "url": "https://github.com/PGScatalog/pgsc_calc",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "PharmCAT",
+        "type": "Repository",
+        "url": "https://github.com/PharmGKB/PharmCAT",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "CPIC guidelines",
+        "type": "Documentation",
+        "url": "https://cpicpgx.org/guidelines/",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "MedGemma 1.5 4B model card",
+        "type": "Model card",
+        "url": "https://huggingface.co/google/medgemma-1.5-4b-it",
+        "reviewedAt": "2026-11-20"
+      },
+      {
+        "title": "Function Medical Intelligence announcement",
+        "type": "Company",
+        "url": "https://www.functionhealth.com/article/function-announcement",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "NIH Dietary Supplement Label Database API",
+        "type": "Documentation",
+        "url": "https://dsldapi.od.nih.gov/",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "NIH Vitamin D fact sheet",
+        "type": "Documentation",
+        "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "USDA FoodData Central API guide",
+        "type": "Documentation",
+        "url": "https://fdc.nal.usda.gov/api-guide/",
+        "reviewedAt": "2026-11-16"
+      },
+      {
+        "title": "Predicting Postprandial Glycemic Responses With Limited Data (2025)",
+        "type": "Paper",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883769/",
+        "reviewedAt": "2026-11-16"
+      }
+    ]
+  }
+}

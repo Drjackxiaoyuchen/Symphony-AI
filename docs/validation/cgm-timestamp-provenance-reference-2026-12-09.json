@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-09",
+  "syntheticOnly": true,
+  "method": "symphony-cgm-timestamp-provenance-v1",
+  "recipe": {
+    "readings": 8640,
+    "start": "2026-11-01T00:00:00.000Z",
+    "spacingMilliseconds": 300000,
+    "glucoseMmolL": 6,
+    "csvSha256": "9162793d60b1b52cb1c4c5f77a64acc7c74bfa9bd6c4ab88a3625d13f4b471ed"
+  },
+  "runtime": {
+    "node": "24.7.0",
+    "icu": "77.1",
+    "tz": "2025a",
+    "deviceTimeZone": "UTC"
+  },
+  "results": {
+    "timestampStatus": "internally-consistent",
+    "counts": {
+      "inputRecords": 8640,
+      "rejectedTimestampRecords": 0,
+      "rejectedGlucoseRecords": 0,
+      "eligibleRecords": 8640,
+      "duplicateRecords": 0,
+      "retainedReadings": 8640
+    },
+    "meanMmolL": 6,
+    "observedMinutes": 43200,
+    "elapsedMinutes": 43200,
+    "coveragePercent": 100,
+    "normalizedReadingsMatchRecipe": true,
+    "referenceStatisticsMatched": true
+  },
+  "storageUtf8Bytes": {
+    "withoutTimestampMetadata": 337194,
+    "withTimestampMetadata": 630338
+  },
+  "descriptiveTimingMilliseconds": {
+    "parseAndPrepare": 50.124000000000024,
+    "auditAfterJsonStorage": 30.146667000000008
+  },
+  "limits": [
+    "One local descriptive timing, not a performance guarantee or clinical benchmark.",
+    "UTF-8 serialized byte sizes do not establish browser-specific localStorage quota or memory usage. Metadata increases storage; existing atomic-save error handling remains in use.",
+    "No source authentication, original-file hash or clock-accuracy claim."
+  ]
+}

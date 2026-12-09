@@ -205,3 +205,9 @@ Demo / educational use only. No warranty. The `symphony-*.jpg` screenshots show 
 New CGM imports require a clock time. Offset-free date-times that fall inside a skipped local clock interval are excluded rather than silently shifted. Explicit offsets preserve their instants, and laboratory collection dates retain date-only validation. Repeated local times still use the earlier runtime instant; use explicit offsets to distinguish them.
 
 Twenty-nine independent Python/ZoneInfo reference cases across seven zones agree with the parser. Eleven new regression/integration tests bring this main-based branch to 171 passing tests; typecheck and production build pass. See [method, sources and reproduction](docs/methods/timestamp-validation-v1.md) and the [remaining-feature queue](docs/remaining-features.md). The separate cadence/export proposal in PR #12 still awaits its manual file-download check.
+
+## Timestamp provenance — 2026-12-09
+
+New CGM imports retain compact timestamp text, parsed-record positions and applied-offset columns. Personal report JSON adds a timestamp audit, preserving import-time interpretation when reports are generated in another zone. Legacy imports remain explicitly unrecorded; inconsistent metadata is flagged. This is internal consistency checking, not source authentication or device-clock validation.
+
+All 186 tests, typecheck and production build pass. The 8,640-reading reference retains exact summary results and measures serialized storage overhead. See [method and primary references](docs/methods/cgm-timestamp-provenance-v1.md), [synthetic report example](docs/validation/cgm-timestamp-provenance-example-2026-12-09.json) and [validation](docs/validation/cgm-timestamp-provenance-2026-12-09.json). The existing visual scheme and pending PR #12 handoff are preserved.

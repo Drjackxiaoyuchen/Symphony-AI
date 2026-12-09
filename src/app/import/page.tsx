@@ -25,6 +25,7 @@ import {
 import {
   parseCgmCsv,
   parseCgmXlsx,
+  cgmImportData,
   computeStats,
   type CgmStored,
   type GlucoseUnit,
@@ -76,14 +77,7 @@ export default function ImportPage() {
         if (!parsed.ok) throw new Error(parsed.error);
         setPending({
           kind,
-          data: {
-            uploadedAt,
-            sourceFile: file.name,
-            count: parsed.readings.length,
-            unit: parsed.unit,
-            readings: parsed.readings,
-            warnings: parsed.warnings,
-          },
+          data: cgmImportData(parsed, file.name, uploadedAt),
           warnings: parsed.warnings,
         });
       } else if (kind === "genome") {
