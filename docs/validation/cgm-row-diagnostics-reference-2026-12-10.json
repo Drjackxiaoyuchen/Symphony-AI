@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-10",
+  "syntheticOnly": true,
+  "method": "symphony-cgm-row-diagnostics-v1",
+  "recipe": {
+    "inputRecords": 10002,
+    "rejectedRecords": 10000,
+    "retainedReadings": 2,
+    "csvSha256": "8b10c51d001a77ff2dd4fc55149da76cbe8dce7921c0998fe34ca312028a76b7"
+  },
+  "runtime": {
+    "node": "24.7.0",
+    "icu": "77.1",
+    "tz": "2025a",
+    "deviceTimeZone": "UTC"
+  },
+  "results": {
+    "status": "internally-consistent",
+    "rejectedRecords": 10000,
+    "sampledRecords": 200,
+    "omittedRecords": 9800,
+    "firstSampledRecord": 2,
+    "lastSampledRecord": 201,
+    "normalizedReadingsMatchRecipe": true,
+    "meanMmolL": 7,
+    "observedMinutes": 10,
+    "coveragePercent": 100,
+    "tirPercent": 100
+  },
+  "storageUtf8Bytes": {
+    "withoutRowDiagnostics": 916,
+    "withRowDiagnostics": 35629,
+    "rowDiagnosticsOnly": 34695
+  },
+  "descriptiveTimingMilliseconds": {
+    "parseAndPrepare": 23.420582999999965,
+    "auditAfterJsonStorage": 3.0727090000000317
+  },
+  "limits": [
+    "One local synthetic stress case; timings are descriptive, not a performance guarantee.",
+    "Serialized UTF-8 bytes do not establish browser storage quota or whole-parser memory bounds.",
+    "Only bounded excerpts from the first 200 rejected parsed records are preserved; this is not a random or complete text sample.",
+    "No missingness correction, clinical validation or original-file authentication."
+  ]
+}
