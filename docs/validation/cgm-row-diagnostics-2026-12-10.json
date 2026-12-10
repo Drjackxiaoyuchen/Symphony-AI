@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-10",
+  "product": "Symphony AI",
+  "method": "symphony-cgm-row-diagnostics-v1",
+  "baseCommit": "59970868f1f7e137d2c6e4e2ad0f85ce379b8d45",
+  "branch": "codex/cgm-row-diagnostics",
+  "syntheticOnly": true,
+  "change": "New CGM imports preserve primary rejection reason counts and bounded source-record excerpts; shared reviewed storage and personal report v2 carry internally checked diagnostics.",
+  "automated": {
+    "tests": {
+      "passed": 202,
+      "failed": 0,
+      "newTests": 16,
+      "baseMainTests": 186
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "priorIndependentTimestampCasesReplayed": 29,
+    "acceptedReferenceCases": 22,
+    "heldReferenceCases": 7,
+    "metadataPerturbationsWithinOneTest": 17,
+    "coverage": [
+      "reason precedence and count partitions",
+      "unchanged declared-unit bounds and duplicate retention",
+      "bounded first-200 sample and exact omissions",
+      "Unicode truncation, empty versus absent fields",
+      "parsed nonempty coordinates and embedded newlines",
+      "all-invalid and early format/unit failures",
+      "Excel success and failure projection labels",
+      "New York import and Shanghai report after JSON serialization",
+      "legacy and malformed/inconsistent states",
+      "coordinated-edit counterexample documents authentication limit"
+    ]
+  },
+  "reference": "cgm-row-diagnostics-reference-2026-12-10.json",
+  "syntheticReport": "cgm-row-diagnostics-example-2026-12-10.json",
+  "browser": {
+    "actionsPerformed": false,
+    "reason": "No rendered markup or style changes. Preserve pending PR #12 manual browser takeover and file-save/open gate."
+  },
+  "preservation": {
+    "originalCheckout": "codex/cgm-cadence-review retained at c032dcc075e6759c6174e283421bfa3f4963703e",
+    "privateDataReadOrUploaded": false,
+    "savedLegacyDataRewritten": false,
+    "estimatorChanged": false,
+    "reportVersion": "symphony-report-v2; additive cgm.rowDiagnostics"
+  },
+  "limits": [
+    "One primary reason per rejected parsed record, timestamp first; secondary faults are not counted.",
+    "Only the first 200 rejected-record excerpts are retained; the sample is neither random nor complete.",
+    "Excerpts can contain private data; truncation is not anonymization.",
+    "Coordinates and text describe trimmed/unescaped parser output or worksheet projection, not physical source rows/bytes.",
+    "Internal consistency cannot authenticate rejection reasons or original files.",
+    "No imputation, missingness correction, clinical validation, new visual acceptance or native download success is claimed.",
+    "Diagnostics are exported in report JSON; the current Import interface still has its aggregate warning/error."
+  ],
+  "next": "Preserve PR #12 manual gate. Integrate shared import construction and both report audits after control returns; then explicit source/analysis zones and reviewed repeated-time policy, with a compact diagnostics GUI proposal."
+}

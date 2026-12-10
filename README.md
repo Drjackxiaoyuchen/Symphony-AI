@@ -211,3 +211,9 @@ Twenty-nine independent Python/ZoneInfo reference cases across seven zones agree
 New CGM imports retain compact timestamp text, parsed-record positions and applied-offset columns. Personal report JSON adds a timestamp audit, preserving import-time interpretation when reports are generated in another zone. Legacy imports remain explicitly unrecorded; inconsistent metadata is flagged. This is internal consistency checking, not source authentication or device-clock validation.
 
 All 186 tests, typecheck and production build pass. The 8,640-reading reference retains exact summary results and measures serialized storage overhead. See [method and primary references](docs/methods/cgm-timestamp-provenance-v1.md), [synthetic report example](docs/validation/cgm-timestamp-provenance-example-2026-12-09.json) and [validation](docs/validation/cgm-timestamp-provenance-2026-12-09.json). The existing visual scheme and pending PR #12 handoff are preserved.
+
+## Explainable CGM exclusions — 2026-12-10
+
+New imports retain full primary rejection counts and bounded examples from the first 200 rejected parsed records. Personal report JSON explains timestamp/value failures, flags excerpt truncation and states how many examples were omitted. Legacy diagnostics remain unrecorded; inconsistent metadata is flagged. Excerpts can contain personal data and do not authenticate the source or correct missingness bias.
+
+All 202 tests, typecheck and production build pass. See [method, references and reproduction](docs/methods/cgm-row-diagnostics-v1.md), [invented report example](docs/validation/cgm-row-diagnostics-example-2026-12-10.json) and [10,002-record reference](docs/validation/cgm-row-diagnostics-reference-2026-12-10.json). This is a parser/storage/report improvement; the existing interface and pending PR #12 browser handoff are preserved.

@@ -700,6 +700,8 @@ Boundary: Our fixed-window observed summaries and quality gates are an explorato
 
 ## Next development sequence
 
+2026-12-10: [Rejected-record diagnostics](methods/cgm-row-diagnostics-v1.md) applies Frictionless typed/positioned errors and Great Expectations full-count/partial-evidence reporting to new CGM imports. Explicit omissions and source-record coordinates support reproducible inspection. The arXiv mean-TIR missingness method was reviewed to keep selection diagnostics distinct from bias correction; no cohort estimator or forecasting model was integrated. Access dates, repository pins, license review, screening limits and actual local validation are recorded in the method note.
+
 1. Collect user feedback on the proposed UI baseline and refine the same theme; visual acceptance remains pending.
 2. Versioned cross-import namespace comparison and held-source review are implemented. Next define source-specific identity evidence, revocation and independent validation before accepting aliases or multiple Patient identities in one notebook. Exact URI comparison is not patient verification. Copies remain frozen historical snapshots.
 3. Add user-confirmed CGM cadence/time zone and independent package reference comparisons, then reviewed analyte mappings and unit conversions preserving original values.

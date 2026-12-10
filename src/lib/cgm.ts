@@ -3,7 +3,7 @@ import {
   headerKey,
   localDay,
   parseTable,
-  parseTimestamp,
+  inspectTimestamp,
 } from "./tabular";
 import {
   CGM_TIMESTAMP_PROVENANCE,
@@ -12,6 +12,13 @@ import {
   type CgmTimestampProvenance,
   type CgmTimestampReceipt,
 } from "./cgm-timestamp-provenance";
+
+import {
+  emptyCgmRowDiagnostics,
+  recordCgmRowIssue,
+  type CgmRowDiagnostics,
+  type CgmRowIssueCode,
+} from "./cgm-row-diagnostics";
 
 export type GlucoseUnit = "mmol/L" | "mg/dL";
 export type CgmReading = { t: string; v: number };
@@ -23,6 +30,7 @@ export type CgmStored = {
   readings: CgmReading[];
   warnings?: string[];
   timestampProvenance?: CgmTimestampProvenance;
+  rowDiagnostics?: CgmRowDiagnostics;
 };
 export type ParseResult =
   | {
@@ -31,8 +39,9 @@ export type ParseResult =
       unit: GlucoseUnit;
       warnings: string[];
       timestampProvenance: CgmTimestampProvenance;
+      rowDiagnostics: CgmRowDiagnostics;
     }
-  | { ok: false; error: string };
+  | { ok: false; error: string; rowDiagnostics?: CgmRowDiagnostics };
 export const CGM_METHOD = "symphony-cgm-v1";
 export const CGM_RANGE = { low: 3.9, high: 10, veryHigh: 13.9 };
 
@@ -97,20 +106,41 @@ export function parseCgmCsv(
       rejectedTimestampRecords = 0,
       rejectedGlucoseRecords = 0;
     const dataRows = rows.slice(hi + 1);
+    const rowDiagnostics = emptyCgmRowDiagnostics(
+      hi + 1,
+      dataRows.length,
+      unit,
+    );
     for (const [index, row] of dataRows.entries()) {
       // A collection date alone does not locate a CGM observation in time.
       const timestamp = row[ti];
-      const date = /^\d{4}-\d{2}-\d{2}[T ]/.test(timestamp || "")
-        ? parseTimestamp(timestamp)
-        : null;
+      const inspected = /^\d{4}-\d{2}-\d{2}$/.test(timestamp || "")
+        ? { ok: false as const, reason: "timestamp-clock-required" as const }
+        : inspectTimestamp(timestamp);
       const raw = finiteNumber(row[gi]);
       const value = raw === null ? NaN : unit === "mg/dL" ? raw / 18.0182 : raw;
-      if (!date || !Number.isFinite(value) || value < 1 || value > 40) {
+      const glucoseIssue: CgmRowIssueCode | null = !row[gi]
+        ? "glucose-missing"
+        : raw === null
+          ? "glucose-not-numeric"
+          : !Number.isFinite(value) || value < 1 || value > 40
+            ? "glucose-out-of-bounds"
+            : null;
+      // One primary reason per rejected record; timestamp takes precedence.
+      if (!inspected.ok || glucoseIssue) {
         rejected++;
-        if (!date) rejectedTimestampRecords++;
+        if (!inspected.ok) rejectedTimestampRecords++;
         else rejectedGlucoseRecords++;
+        recordCgmRowIssue(
+          rowDiagnostics,
+          hi + index + 2,
+          !inspected.ok ? inspected.reason : glucoseIssue!,
+          timestamp,
+          row[gi],
+        );
         continue;
       }
+      const date = inspected.date;
       const t = date.toISOString();
       if (readings.has(t)) duplicates++;
       readings.set(t, { t, v: value });
@@ -121,6 +151,7 @@ export function parseCgmCsv(
     if (!readings.size)
       return {
         ok: false,
+        rowDiagnostics,
         error:
           "No valid readings. Use unambiguous ISO dates and numeric glucose values (1–40 mmol/L or equivalent).",
       };
@@ -132,6 +163,7 @@ export function parseCgmCsv(
       ok: true,
       unit,
       readings: normalizedReadings,
+      rowDiagnostics,
       timestampProvenance: {
         method: CGM_TIMESTAMP_PROVENANCE,
         inputRepresentation: "delimited-text",
@@ -193,12 +225,24 @@ export async function parseCgmXlsx(
   return parsed.ok
     ? {
         ...parsed,
+        rowDiagnostics: {
+          ...parsed.rowDiagnostics,
+          inputRepresentation: "worksheet-projection",
+        },
         timestampProvenance: {
           ...parsed.timestampProvenance,
           inputRepresentation: "worksheet-projection",
         },
       }
-    : parsed;
+    : parsed.rowDiagnostics
+      ? {
+          ...parsed,
+          rowDiagnostics: {
+            ...parsed.rowDiagnostics,
+            inputRepresentation: "worksheet-projection",
+          },
+        }
+      : parsed;
 }
 
 export function cgmImportData(
@@ -214,6 +258,7 @@ export function cgmImportData(
     readings: parsed.readings,
     warnings: parsed.warnings,
     timestampProvenance: parsed.timestampProvenance,
+    rowDiagnostics: parsed.rowDiagnostics,
   };
 }
 
