@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-11",
+  "product": "Symphony AI",
+  "method": "symphony-cgm-local-time-audit-v1",
+  "baseCommit": "8395f383a609625eaef72b3c70b84da511545613",
+  "branch": "codex/cgm-local-time-audit",
+  "syntheticOnly": true,
+  "change": "Personal report v2 adds cgm.localTimeAudit with retained local-time candidate sets, source-review flags, count partitions, bounded examples and unassessed states. Stored imports and estimators are unchanged.",
+  "automated": {
+    "tests": {
+      "passed": 229,
+      "failed": 0,
+      "newTests": 27,
+      "baseMainTests": 202
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "independentCandidateCases": 35,
+    "zones": 15,
+    "classifications": {
+      "ordinary": 17,
+      "repeated": 9,
+      "skipped": 9
+    },
+    "priorParserCasesReplayed": 29,
+    "coverage": [
+      "New York parser import and Shanghai report after JSON storage",
+      "explicit Z/numeric/negative-zero offsets are not reinterpreted",
+      "ordinary, repeated, skipped and unsupported states",
+      "internally consistent wrong-zone and later-fold claims",
+      "null versus zero for missing/inconsistent provenance",
+      "bounded chronological examples with exact omission counts",
+      "historical sub-minute and large offset shifts",
+      "coordinated fabricated claim cannot be authenticated"
+    ]
+  },
+  "independentReference": "cgm-local-time-zoneinfo-2026-12-11.json",
+  "benchmark": "cgm-local-time-reference-2026-12-11.json",
+  "syntheticReport": "cgm-local-time-example-2026-12-11.json",
+  "benchmarkResults": {
+    "review": "needs-source-review",
+    "counts": {
+      "retainedReadings": 8640,
+      "explicitOffsetReadings": 0,
+      "deviceLocalReadings": 8640,
+      "ordinaryLocalReadings": 8628,
+      "repeatedLocalReadings": 12,
+      "skippedLocalReadings": 0,
+      "unassessedLocalReadings": 0,
+      "recordedInstantMismatches": 0
+    },
+    "examples": 12,
+    "storedSourceUnchanged": true,
+    "summaryMatchesExistingEstimator": true,
+    "meanMmolL": 6,
+    "observedMinutes": 43200,
+    "elapsedMinutes": 43260,
+    "coveragePercent": 99.86130374479889,
+    "tirPercent": 100
+  },
+  "descriptiveTimingMilliseconds": {
+    "localTimeAudit": 74.75729100000001,
+    "wholeReport": 169.282708
+  },
+  "browser": {
+    "actionsPerformed": false,
+    "reason": "No rendered interface/styles changed. Original PR #12 manual takeover/file-save-open check remains pending."
+  },
+  "preservation": {
+    "originalCheckout": "codex/cgm-cadence-review at c032dcc075e6759c6174e283421bfa3f4963703e",
+    "privateDataReadOrUploaded": false,
+    "savedReadingsOrMetadataRewritten": false,
+    "estimatorChanged": false,
+    "newDependencies": false
+  },
+  "limits": [
+    "Source zone is an unverified recorded device-zone assumption, not an authenticated source clock.",
+    "Host Intl rule version can differ from import-time rules; mismatches are review findings, not proof of tampering.",
+    "Endpoint-offset candidate strategy assumes no hidden intervening excursion when probe offsets agree.",
+    "Only retained local receipts are assessed; rejected and duplicate-replaced text is unavailable.",
+    "Candidate alternatives do not provide probabilities, exhaustive analysis scenarios or missingness correction.",
+    "JSON audit details are not yet dedicated GUI warnings; no visual acceptance or file-download success is claimed."
+  ],
+  "next": "Preserve PR #12 manual gate. After browser control returns, integrate all three audits in its view-local exports and propose source/analysis-zone plus repeated-time review within the existing scheme."
+}

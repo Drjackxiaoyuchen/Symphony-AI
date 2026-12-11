@@ -217,3 +217,9 @@ All 186 tests, typecheck and production build pass. The 8,640-reading reference 
 New imports retain full primary rejection counts and bounded examples from the first 200 rejected parsed records. Personal report JSON explains timestamp/value failures, flags excerpt truncation and states how many examples were omitted. Legacy diagnostics remain unrecorded; inconsistent metadata is flagged. Excerpts can contain personal data and do not authenticate the source or correct missingness bias.
 
 All 202 tests, typecheck and production build pass. See [method, references and reproduction](docs/methods/cgm-row-diagnostics-v1.md), [invented report example](docs/validation/cgm-row-diagnostics-example-2026-12-10.json) and [10,002-record reference](docs/validation/cgm-row-diagnostics-reference-2026-12-10.json). This is a parser/storage/report improvement; the existing interface and pending PR #12 browser handoff are preserved.
+
+## Repeated local-time review — 2026-12-11
+
+Personal report JSON now exposes candidate instants for retained offset-free readings in the recorded import zone. Repeated times, recorded-instant mismatches and unassessed local readings receive a source-review flag. Current host zone rules are used; this does not authenticate source zones, resolve folds or alter stored readings and statistics.
+
+All 229 tests, typecheck and production build pass, including 35 independent Python/ZoneInfo candidate sets across 15 zones. See [method, assumptions and references](docs/methods/cgm-local-time-audit-v1.md), [actual invented report](docs/validation/cgm-local-time-example-2026-12-11.json) and [8,640-reading reference](docs/validation/cgm-local-time-reference-2026-12-11.json). Audit details currently appear in JSON; the existing UI and pending PR #12 manual handoff are preserved.

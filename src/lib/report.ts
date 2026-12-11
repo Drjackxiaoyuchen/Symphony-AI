@@ -20,6 +20,7 @@ import { createMealContextAnalyzer, MEAL_CONTEXT_METHOD } from "./meal-context";
 import { buildCgmQuality } from "./cgm-quality";
 import { auditCgmTimestamps } from "./cgm-timestamp-provenance";
 import { auditCgmRowDiagnostics } from "./cgm-row-diagnostics";
+import { auditCgmLocalTimes } from "./cgm-local-time-audit";
 import {
   GENOME_EVIDENCE_METHOD,
   buildEvidenceHistory,
@@ -124,6 +125,7 @@ export function createReport(
           normalizedUnit: "mmol/L",
           timestampAudit: timestampAudit!,
           rowDiagnostics: auditCgmRowDiagnostics(cgm, timestampAudit!),
+          localTimeAudit: auditCgmLocalTimes(cgm, timestampAudit!),
           method: CGM_METHOD,
           methodNotes: [
             "Duration weighted by left-holding each reading for at most one median short (≤20 min) sensor interval; 5 min fallback when no short interval exists.",

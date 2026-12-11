@@ -1,0 +1,537 @@
+{
+  "date": "2026-12-11",
+  "syntheticOnly": true,
+  "reference": {
+    "implementation": "Python datetime/ZoneInfo, fold 0/1 UTC round-trip candidate sets",
+    "python": "3.13.7",
+    "databases": {
+      "UTC": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "8b85846791ab2c8a5463c83a5be3c043e2570d7448434d41398969ed47e3e6f2"
+      },
+      "Asia/Shanghai": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "64ffc2e43a94435a043c040d1d3af7e92d031adc78e7737af1861baa4eeef3e6"
+      },
+      "Asia/Kathmandu": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "fd1b1f79259b0abf24338611262ed7bfa8401221d6d7820586c5ec7e16cf8e83"
+      },
+      "America/New_York": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "e9ed07d7bee0c76a9d442d091ef1f01668fee7c4f26014c0a868b19fe6c18a95"
+      },
+      "Europe/Berlin": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "5ee475f71a0fc1a32faeb849f8c39c6e7aa66d6d41ec742b97b3a7436b3b0701"
+      },
+      "Australia/Lord_Howe": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "a323c5433991a963eb497b7da4d1d09848bf3ef5f5d64d9c9649f388e4bab9df"
+      },
+      "Pacific/Apia": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "33740ab29ef943b1f55f769e13ff59a90962f5a12434209072d650e6c10abb4d"
+      },
+      "Europe/Paris": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "ab77a1488a2dd4667a4f23072236e0d2845fe208405eec1b4834985629ba7af8"
+      },
+      "Africa/Monrovia": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "f95b095b9714e0a76f7e061a415bf895cbb399a28854531de369cee915ce05d5"
+      },
+      "Pacific/Kwajalein": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "4e667fd1ffb2490fac6810254575747f8f48b709dee755415e7eab59cad6a874"
+      },
+      "Pacific/Kiritimati": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "8589353a8cfe2e3d4fb9909b355d96248bce2ed0b04b0ab6bbaddc6f567edcd4"
+      },
+      "Europe/Kyiv": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "fb0ae91bd8cfb882853f5360055be7c6c3117fd2ff879cf727a4378e3d40c0d3"
+      },
+      "Europe/Dublin": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "dde53d4c45d70e07671cf073f313c16e6238955f37adba7f0da95d09026e2c71"
+      },
+      "America/St_Johns": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "af5fb5eee2afdbb799dc9b15930fc32d941ba3ac2f8eeb95bbb0b6a43b263a02"
+      },
+      "Antarctica/Casey": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "55e68b3b14df0f28df197ab9525f7924420c5cd587496fb4377c8ea12ed52be7"
+      }
+    }
+  },
+  "nodeRuntime": {
+    "node": "24.7.0",
+    "icu": "77.1",
+    "tz": "2025a"
+  },
+  "cases": [
+    {
+      "zone": "UTC",
+      "input": "2026-03-08T02:30:00",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "2026-03-08T02:30:00.000Z"
+      ],
+      "expectedISO": "2026-03-08T02:30:00.000Z",
+      "actualCandidates": [
+        "2026-03-08T02:30:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "UTC",
+      "input": "2026-12-01 08:00:00.1234",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "2026-12-01T08:00:00.123Z"
+      ],
+      "expectedISO": "2026-12-01T08:00:00.123Z",
+      "actualCandidates": [
+        "2026-12-01T08:00:00.123Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Asia/Shanghai",
+      "input": "2026-12-01T08:00:00",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "2026-12-01T00:00:00.000Z"
+      ],
+      "expectedISO": "2026-12-01T00:00:00.000Z",
+      "actualCandidates": [
+        "2026-12-01T00:00:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Asia/Shanghai",
+      "input": "2026-03-08T02:30:00",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "2026-03-07T18:30:00.000Z"
+      ],
+      "expectedISO": "2026-03-07T18:30:00.000Z",
+      "actualCandidates": [
+        "2026-03-07T18:30:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Asia/Kathmandu",
+      "input": "2026-12-01T08:00:00",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "2026-12-01T02:15:00.000Z"
+      ],
+      "expectedISO": "2026-12-01T02:15:00.000Z",
+      "actualCandidates": [
+        "2026-12-01T02:15:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Asia/Kathmandu",
+      "input": "2026-12-01T08:00:00.001",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "2026-12-01T02:15:00.001Z"
+      ],
+      "expectedISO": "2026-12-01T02:15:00.001Z",
+      "actualCandidates": [
+        "2026-12-01T02:15:00.001Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "America/New_York",
+      "input": "2026-03-08T01:59:59.999",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "2026-03-08T06:59:59.999Z"
+      ],
+      "expectedISO": "2026-03-08T06:59:59.999Z",
+      "actualCandidates": [
+        "2026-03-08T06:59:59.999Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "America/New_York",
+      "input": "2026-03-08T02:00:00",
+      "kind": "skipped",
+      "possibleInstants": [],
+      "expectedISO": null,
+      "actualCandidates": [],
+      "passed": true
+    },
+    {
+      "zone": "America/New_York",
+      "input": "2026-03-08T02:30:00.123",
+      "kind": "skipped",
+      "possibleInstants": [],
+      "expectedISO": null,
+      "actualCandidates": [],
+      "passed": true
+    },
+    {
+      "zone": "America/New_York",
+      "input": "2026-03-08T02:59:59.999",
+      "kind": "skipped",
+      "possibleInstants": [],
+      "expectedISO": null,
+      "actualCandidates": [],
+      "passed": true
+    },
+    {
+      "zone": "America/New_York",
+      "input": "2026-03-08T03:00:00",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "2026-03-08T07:00:00.000Z"
+      ],
+      "expectedISO": "2026-03-08T07:00:00.000Z",
+      "actualCandidates": [
+        "2026-03-08T07:00:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "America/New_York",
+      "input": "2026-11-01T01:30:00",
+      "kind": "repeated",
+      "possibleInstants": [
+        "2026-11-01T05:30:00.000Z",
+        "2026-11-01T06:30:00.000Z"
+      ],
+      "expectedISO": "2026-11-01T05:30:00.000Z",
+      "actualCandidates": [
+        "2026-11-01T05:30:00.000Z",
+        "2026-11-01T06:30:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Europe/Berlin",
+      "input": "2026-03-29T01:59:59.999",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "2026-03-29T00:59:59.999Z"
+      ],
+      "expectedISO": "2026-03-29T00:59:59.999Z",
+      "actualCandidates": [
+        "2026-03-29T00:59:59.999Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Europe/Berlin",
+      "input": "2026-03-29T02:30:00",
+      "kind": "skipped",
+      "possibleInstants": [],
+      "expectedISO": null,
+      "actualCandidates": [],
+      "passed": true
+    },
+    {
+      "zone": "Europe/Berlin",
+      "input": "2026-03-29T03:00:00",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "2026-03-29T01:00:00.000Z"
+      ],
+      "expectedISO": "2026-03-29T01:00:00.000Z",
+      "actualCandidates": [
+        "2026-03-29T01:00:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Europe/Berlin",
+      "input": "2026-10-25T02:30:00",
+      "kind": "repeated",
+      "possibleInstants": [
+        "2026-10-25T00:30:00.000Z",
+        "2026-10-25T01:30:00.000Z"
+      ],
+      "expectedISO": "2026-10-25T00:30:00.000Z",
+      "actualCandidates": [
+        "2026-10-25T00:30:00.000Z",
+        "2026-10-25T01:30:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Australia/Lord_Howe",
+      "input": "2026-10-04T01:59:59.999",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "2026-10-03T15:29:59.999Z"
+      ],
+      "expectedISO": "2026-10-03T15:29:59.999Z",
+      "actualCandidates": [
+        "2026-10-03T15:29:59.999Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Australia/Lord_Howe",
+      "input": "2026-10-04T02:15:00",
+      "kind": "skipped",
+      "possibleInstants": [],
+      "expectedISO": null,
+      "actualCandidates": [],
+      "passed": true
+    },
+    {
+      "zone": "Australia/Lord_Howe",
+      "input": "2026-10-04T02:30:00",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "2026-10-03T15:30:00.000Z"
+      ],
+      "expectedISO": "2026-10-03T15:30:00.000Z",
+      "actualCandidates": [
+        "2026-10-03T15:30:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Australia/Lord_Howe",
+      "input": "2026-04-05T01:45:00",
+      "kind": "repeated",
+      "possibleInstants": [
+        "2026-04-04T14:45:00.000Z",
+        "2026-04-04T15:15:00.000Z"
+      ],
+      "expectedISO": "2026-04-04T14:45:00.000Z",
+      "actualCandidates": [
+        "2026-04-04T14:45:00.000Z",
+        "2026-04-04T15:15:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Pacific/Apia",
+      "input": "2011-12-29T12:00:00",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "2011-12-29T22:00:00.000Z"
+      ],
+      "expectedISO": "2011-12-29T22:00:00.000Z",
+      "actualCandidates": [
+        "2011-12-29T22:00:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Pacific/Apia",
+      "input": "2011-12-30T00:00:00",
+      "kind": "skipped",
+      "possibleInstants": [],
+      "expectedISO": null,
+      "actualCandidates": [],
+      "passed": true
+    },
+    {
+      "zone": "Pacific/Apia",
+      "input": "2011-12-30T12:00:00",
+      "kind": "skipped",
+      "possibleInstants": [],
+      "expectedISO": null,
+      "actualCandidates": [],
+      "passed": true
+    },
+    {
+      "zone": "Pacific/Apia",
+      "input": "2011-12-31T12:00:00",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "2011-12-30T22:00:00.000Z"
+      ],
+      "expectedISO": "2011-12-30T22:00:00.000Z",
+      "actualCandidates": [
+        "2011-12-30T22:00:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Europe/Paris",
+      "input": "1910-01-01T12:00:00.1234",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "1910-01-01T11:50:39.123Z"
+      ],
+      "expectedISO": "1910-01-01T11:50:39.123Z",
+      "actualCandidates": [
+        "1910-01-01T11:50:39.123Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Europe/Paris",
+      "input": "1911-03-10T23:55:00",
+      "kind": "repeated",
+      "possibleInstants": [
+        "1911-03-10T23:45:39.000Z",
+        "1911-03-10T23:55:00.000Z"
+      ],
+      "expectedISO": "1911-03-10T23:45:39.000Z",
+      "actualCandidates": [
+        "1911-03-10T23:45:39.000Z",
+        "1911-03-10T23:55:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Africa/Monrovia",
+      "input": "1972-01-07T00:30:00",
+      "kind": "skipped",
+      "possibleInstants": [],
+      "expectedISO": null,
+      "actualCandidates": [],
+      "passed": true
+    },
+    {
+      "zone": "Pacific/Kwajalein",
+      "input": "1969-09-30T12:30:00",
+      "kind": "repeated",
+      "possibleInstants": [
+        "1969-09-30T01:30:00.000Z",
+        "1969-10-01T00:30:00.000Z"
+      ],
+      "expectedISO": "1969-09-30T01:30:00.000Z",
+      "actualCandidates": [
+        "1969-09-30T01:30:00.000Z",
+        "1969-10-01T00:30:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Pacific/Kiritimati",
+      "input": "1994-12-31T12:00:00",
+      "kind": "skipped",
+      "possibleInstants": [],
+      "expectedISO": null,
+      "actualCandidates": [],
+      "passed": true
+    },
+    {
+      "zone": "Europe/Kyiv",
+      "input": "1990-07-01T01:30:00",
+      "kind": "repeated",
+      "possibleInstants": [
+        "1990-06-30T21:30:00.000Z",
+        "1990-06-30T22:30:00.000Z"
+      ],
+      "expectedISO": "1990-06-30T21:30:00.000Z",
+      "actualCandidates": [
+        "1990-06-30T21:30:00.000Z",
+        "1990-06-30T22:30:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Europe/Dublin",
+      "input": "1971-10-31T02:30:00",
+      "kind": "repeated",
+      "possibleInstants": [
+        "1971-10-31T01:30:00.000Z",
+        "1971-10-31T02:30:00.000Z"
+      ],
+      "expectedISO": "1971-10-31T01:30:00.000Z",
+      "actualCandidates": [
+        "1971-10-31T01:30:00.000Z",
+        "1971-10-31T02:30:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "America/St_Johns",
+      "input": "2026-11-01T01:30:00",
+      "kind": "repeated",
+      "possibleInstants": [
+        "2026-11-01T04:00:00.000Z",
+        "2026-11-01T05:00:00.000Z"
+      ],
+      "expectedISO": "2026-11-01T04:00:00.000Z",
+      "actualCandidates": [
+        "2026-11-01T04:00:00.000Z",
+        "2026-11-01T05:00:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Antarctica/Casey",
+      "input": "2019-03-17T01:30:00",
+      "kind": "repeated",
+      "possibleInstants": [
+        "2019-03-16T14:30:00.000Z",
+        "2019-03-16T17:30:00.000Z"
+      ],
+      "expectedISO": "2019-03-16T14:30:00.000Z",
+      "actualCandidates": [
+        "2019-03-16T14:30:00.000Z",
+        "2019-03-16T17:30:00.000Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "UTC",
+      "input": "0100-01-01T00:00:00.001",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "0100-01-01T00:00:00.001Z"
+      ],
+      "expectedISO": "0100-01-01T00:00:00.001Z",
+      "actualCandidates": [
+        "0100-01-01T00:00:00.001Z"
+      ],
+      "passed": true
+    },
+    {
+      "zone": "Pacific/Kiritimati",
+      "input": "9999-12-31T23:59:59.999",
+      "kind": "ordinary-local",
+      "possibleInstants": [
+        "9999-12-31T09:59:59.999Z"
+      ],
+      "expectedISO": "9999-12-31T09:59:59.999Z",
+      "actualCandidates": [
+        "9999-12-31T09:59:59.999Z"
+      ],
+      "passed": true
+    }
+  ],
+  "checks": 35,
+  "passed": 35,
+  "classifications": {
+    "ordinary-local": 17,
+    "repeated": 9,
+    "skipped": 9
+  },
+  "limits": "Selected millisecond candidate semantics, not all-zone conformance, source-zone verification or device-clock synchronization."
+}
