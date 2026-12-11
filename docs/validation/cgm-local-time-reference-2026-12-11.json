@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-11",
+  "syntheticOnly": true,
+  "method": "symphony-cgm-local-time-audit-v1",
+  "recipe": {
+    "readings": 8640,
+    "localWallStart": "2026-11-01T00:00:00",
+    "wallSpacingMinutes": 5,
+    "glucoseMmolL": 6,
+    "importDeviceZone": "America/New_York",
+    "csvSha256": "79eddb0e7d798b9ce679c6133de0717e712179446198953ae962f34556e7ef09"
+  },
+  "runtime": {
+    "node": "24.7.0",
+    "icu": "77.1",
+    "tz": "2025a",
+    "reportDeviceZone": "UTC"
+  },
+  "results": {
+    "review": "needs-source-review",
+    "counts": {
+      "retainedReadings": 8640,
+      "explicitOffsetReadings": 0,
+      "deviceLocalReadings": 8640,
+      "ordinaryLocalReadings": 8628,
+      "repeatedLocalReadings": 12,
+      "skippedLocalReadings": 0,
+      "unassessedLocalReadings": 0,
+      "recordedInstantMismatches": 0
+    },
+    "examples": 12,
+    "storedSourceUnchanged": true,
+    "summaryMatchesExistingEstimator": true,
+    "meanMmolL": 6,
+    "observedMinutes": 43200,
+    "elapsedMinutes": 43260,
+    "coveragePercent": 99.86130374479889,
+    "tirPercent": 100
+  },
+  "reportUtf8Bytes": {
+    "withLocalTimeAudit": 876118,
+    "localTimeAuditOnly": 4448
+  },
+  "descriptiveTimingMilliseconds": {
+    "localTimeAudit": 74.75729100000001,
+    "wholeReport": 169.282708
+  },
+  "limits": [
+    "One local descriptive run; no browser latency, memory or quota guarantee.",
+    "One-hour backward transition leaves 12 repeated readings; inferred earlier choices create an unobserved hour in the existing support calculation.",
+    "Source-zone authentication, clock calibration, exhaustive time-zone conformance and uncertainty correction are not established."
+  ]
+}

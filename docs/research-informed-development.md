@@ -700,6 +700,8 @@ Boundary: Our fixed-window observed summaries and quality gates are an explorato
 
 ## Next development sequence
 
+2026-12-11: [Local-time candidate audit](methods/cgm-local-time-audit-v1.md) adds retained-reading fold/mismatch review to report JSON. TC39 disambiguation semantics and the pinned Temporal polyfill's endpoint-offset strategy informed the native-Intl resolver (ISC notice retained). Python/ZoneInfo independently reproduces 35 candidate sets across 15 zones. Forecasting-model and preprint screening did not lead to model/synchronization integration. Stored choices and estimator values remain unchanged; source-zone and visual review are still pending.
+
 2026-12-10: [Rejected-record diagnostics](methods/cgm-row-diagnostics-v1.md) applies Frictionless typed/positioned errors and Great Expectations full-count/partial-evidence reporting to new CGM imports. Explicit omissions and source-record coordinates support reproducible inspection. The arXiv mean-TIR missingness method was reviewed to keep selection diagnostics distinct from bias correction; no cohort estimator or forecasting model was integrated. Access dates, repository pins, license review, screening limits and actual local validation are recorded in the method note.
 
 1. Collect user feedback on the proposed UI baseline and refine the same theme; visual acceptance remains pending.
