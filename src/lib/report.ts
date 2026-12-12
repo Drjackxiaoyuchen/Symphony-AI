@@ -20,7 +20,7 @@ import { createMealContextAnalyzer, MEAL_CONTEXT_METHOD } from "./meal-context";
 import { buildCgmQuality } from "./cgm-quality";
 import { auditCgmTimestamps } from "./cgm-timestamp-provenance";
 import { auditCgmRowDiagnostics } from "./cgm-row-diagnostics";
-import { auditCgmLocalTimes } from "./cgm-local-time-audit";
+import { analyzeCgmFoldSensitivity } from "./cgm-fold-sensitivity";
 import {
   GENOME_EVIDENCE_METHOD,
   buildEvidenceHistory,
@@ -94,6 +94,9 @@ export function createReport(
 ) {
   const cgm = data.cgm?.readings?.length ? data.cgm : null;
   const timestampAudit = cgm ? auditCgmTimestamps(cgm) : null;
+  const foldReview = cgm
+    ? analyzeCgmFoldSensitivity(cgm, timestampAudit!)
+    : null;
   const bloodwork = data.bloodwork?.observations?.length
     ? data.bloodwork
     : null;
@@ -125,7 +128,8 @@ export function createReport(
           normalizedUnit: "mmol/L",
           timestampAudit: timestampAudit!,
           rowDiagnostics: auditCgmRowDiagnostics(cgm, timestampAudit!),
-          localTimeAudit: auditCgmLocalTimes(cgm, timestampAudit!),
+          localTimeAudit: foldReview!.localTimeAudit,
+          foldSensitivity: foldReview!.sensitivity,
           method: CGM_METHOD,
           methodNotes: [
             "Duration weighted by left-holding each reading for at most one median short (≤20 min) sensor interval; 5 min fallback when no short interval exists.",

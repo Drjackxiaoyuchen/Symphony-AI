@@ -223,3 +223,9 @@ All 202 tests, typecheck and production build pass. See [method, references and 
 Personal report JSON now exposes candidate instants for retained offset-free readings in the recorded import zone. Repeated times, recorded-instant mismatches and unassessed local readings receive a source-review flag. Current host zone rules are used; this does not authenticate source zones, resolve folds or alter stored readings and statistics.
 
 All 229 tests, typecheck and production build pass, including 35 independent Python/ZoneInfo candidate sets across 15 zones. See [method, assumptions and references](docs/methods/cgm-local-time-audit-v1.md), [actual invented report](docs/validation/cgm-local-time-example-2026-12-11.json) and [8,640-reading reference](docs/validation/cgm-local-time-reference-2026-12-11.json). Audit details currently appear in JSON; the existing UI and pending PR #12 manual handoff are preserved.
+
+## Repeated-time sensitivity — 2026-12-12
+
+Personal report JSON now compares recorded/all-earlier/all-later assignments for eligible retained readings. It reports changes in mean, observed TIR, CV, cadence, duration and coverage; colliding scenarios are blocked without dropping measurements. These are hypothetical policies, not confidence bounds, source corrections or accepted clock choices. Stored data and primary statistics remain unchanged.
+
+All 247 tests, typecheck and production build pass. See [methods and references](docs/methods/cgm-fold-sensitivity-v1.md), [independent Python comparison](docs/validation/cgm-fold-reference-2026-12-12.json) and [actual invented report](docs/validation/cgm-fold-example-2026-12-12.json). The established visual scheme and PR #12's pending manual handoff are preserved.

@@ -1,0 +1,1663 @@
+{
+  "date": "2026-12-12",
+  "syntheticOnly": true,
+  "method": "symphony-cgm-fold-sensitivity-v1",
+  "reference": {
+    "python": "3.13.7",
+    "implementation": "Independent Python ZoneInfo candidates and explicit duration-support arithmetic",
+    "databases": {
+      "America/New_York": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "e9ed07d7bee0c76a9d442d091ef1f01668fee7c4f26014c0a868b19fe6c18a95"
+      },
+      "Australia/Lord_Howe": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "a323c5433991a963eb497b7da4d1d09848bf3ef5f5d64d9c9649f388e4bab9df"
+      },
+      "Pacific/Kwajalein": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "4e667fd1ffb2490fac6810254575747f8f48b709dee755415e7eab59cad6a874"
+      },
+      "Europe/Paris": {
+        "source": "system TZif",
+        "version": "# version 2026f-rearguard",
+        "sha256": "ab77a1488a2dd4667a4f23072236e0d2845fe208405eec1b4834985629ba7af8"
+      }
+    }
+  },
+  "tolerance": 1e-09,
+  "checks": 355,
+  "maximumNumericError": 0,
+  "cases": [
+    {
+      "id": "nonuniform-new-york",
+      "zone": "America/New_York",
+      "rows": [
+        [
+          "2026-11-01T00:55:00",
+          2
+        ],
+        [
+          "2026-11-01T01:00:00",
+          6
+        ],
+        [
+          "2026-11-01T01:07:00",
+          12
+        ],
+        [
+          "2026-11-01T02:02:00",
+          8
+        ]
+      ],
+      "expected": {
+        "normalizedReadings": [
+          {
+            "t": "2026-11-01T04:55:00.000Z",
+            "v": 2
+          },
+          {
+            "t": "2026-11-01T05:00:00.000Z",
+            "v": 6
+          },
+          {
+            "t": "2026-11-01T05:07:00.000Z",
+            "v": 12
+          },
+          {
+            "t": "2026-11-01T07:02:00.000Z",
+            "v": 8
+          }
+        ],
+        "scenarios": [
+          {
+            "policy": "recorded",
+            "status": "computed",
+            "changedReadings": 0,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 4,
+              "meanMmolL": 7.384615384615385,
+              "tirPercent": 53.84615384615385,
+              "cvPercent": 46.77071733467426,
+              "cadenceMinutes": 7.0,
+              "observedMinutes": 26.0,
+              "windowMinutes": 134.0,
+              "coveragePercent": 19.402985074626866,
+              "startUTC": "2026-11-01T04:55:00.000Z",
+              "endUTC": "2026-11-01T07:02:00.000Z"
+            }
+          },
+          {
+            "policy": "all-earlier",
+            "status": "computed",
+            "changedReadings": 0,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 4,
+              "meanMmolL": 7.384615384615385,
+              "tirPercent": 53.84615384615385,
+              "cvPercent": 46.77071733467426,
+              "cadenceMinutes": 7.0,
+              "observedMinutes": 26.0,
+              "windowMinutes": 134.0,
+              "coveragePercent": 19.402985074626866,
+              "startUTC": "2026-11-01T04:55:00.000Z",
+              "endUTC": "2026-11-01T07:02:00.000Z"
+            }
+          },
+          {
+            "policy": "all-later",
+            "status": "computed",
+            "changedReadings": 2,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 4,
+              "meanMmolL": 7.0,
+              "tirPercent": 50.0,
+              "cvPercent": 51.50787536377127,
+              "cadenceMinutes": 7.0,
+              "observedMinutes": 28.0,
+              "windowMinutes": 134.0,
+              "coveragePercent": 20.8955223880597,
+              "startUTC": "2026-11-01T04:55:00.000Z",
+              "endUTC": "2026-11-01T07:02:00.000Z"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "readings": [
+          {
+            "t": "2026-11-01T04:55:00.000Z",
+            "v": 2
+          },
+          {
+            "t": "2026-11-01T05:00:00.000Z",
+            "v": 6
+          },
+          {
+            "t": "2026-11-01T05:07:00.000Z",
+            "v": 12
+          },
+          {
+            "t": "2026-11-01T07:02:00.000Z",
+            "v": 8
+          }
+        ],
+        "sensitivity": {
+          "method": "symphony-cgm-fold-sensitivity-v1",
+          "scope": "Hypothetical assignments of all retained repeated local timestamps to their earlier or later candidate. Conditional on the recorded import zone, current host rules and retained data after import exclusions/deduplication. These two policies are not exhaustive mixed assignments, extrema, confidence intervals or bias correction. Each scenario re-infers cadence and its own first-to-last-plus-cadence window. Colliding assignments are blocked before statistics; no value is dropped, averaged or overwritten. Stored readings and the primary report summary are unchanged.",
+          "recordedImportZone": "America/New_York",
+          "rules": "Host Intl time-zone data at report generation; import-time rule version was not recorded.",
+          "collisionExampleLimit": 20,
+          "collisionSourceRecordLimit": 10,
+          "retainedReadings": 4,
+          "duplicateReplacedInputRecords": 0,
+          "repeatedReadings": 2,
+          "status": "compared",
+          "issues": [],
+          "scenarios": [
+            {
+              "policy": "recorded",
+              "status": "computed",
+              "changedReadings": 0,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 4,
+                "meanMmolL": 7.384615384615385,
+                "tirPercent": 53.84615384615385,
+                "cvPercent": 46.77071733467426,
+                "cadenceMinutes": 7,
+                "observedMinutes": 26,
+                "windowMinutes": 134,
+                "coveragePercent": 19.402985074626866,
+                "startUTC": "2026-11-01T04:55:00.000Z",
+                "endUTC": "2026-11-01T07:02:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            },
+            {
+              "policy": "all-earlier",
+              "status": "computed",
+              "changedReadings": 0,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 4,
+                "meanMmolL": 7.384615384615385,
+                "tirPercent": 53.84615384615385,
+                "cvPercent": 46.77071733467426,
+                "cadenceMinutes": 7,
+                "observedMinutes": 26,
+                "windowMinutes": 134,
+                "coveragePercent": 19.402985074626866,
+                "startUTC": "2026-11-01T04:55:00.000Z",
+                "endUTC": "2026-11-01T07:02:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            },
+            {
+              "policy": "all-later",
+              "status": "computed",
+              "changedReadings": 2,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 4,
+                "meanMmolL": 7,
+                "tirPercent": 50,
+                "cvPercent": 51.50787536377127,
+                "cadenceMinutes": 7,
+                "observedMinutes": 28,
+                "windowMinutes": 134,
+                "coveragePercent": 20.8955223880597,
+                "startUTC": "2026-11-01T04:55:00.000Z",
+                "endUTC": "2026-11-01T07:02:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": -0.384615384615385,
+                "tirPercentagePoints": -3.8461538461538467,
+                "cvPercentagePoints": 4.73715802909701,
+                "cadenceMinutes": 0,
+                "observedMinutes": 2,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 1.492537313432834
+              }
+            }
+          ]
+        },
+        "versions": {
+          "node": "24.7.0",
+          "icu": "77.1",
+          "tz": "2025a"
+        }
+      }
+    },
+    {
+      "id": "later-collision",
+      "zone": "America/New_York",
+      "rows": [
+        [
+          "2026-11-01T01:30:00",
+          6
+        ],
+        [
+          "2026-11-01T01:30:00-05:00",
+          8
+        ]
+      ],
+      "expected": {
+        "normalizedReadings": [
+          {
+            "t": "2026-11-01T05:30:00.000Z",
+            "v": 6
+          },
+          {
+            "t": "2026-11-01T06:30:00.000Z",
+            "v": 8
+          }
+        ],
+        "scenarios": [
+          {
+            "policy": "recorded",
+            "status": "computed",
+            "changedReadings": 0,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 2,
+              "meanMmolL": 7.0,
+              "tirPercent": 100.0,
+              "cvPercent": 14.285714285714285,
+              "cadenceMinutes": 5,
+              "observedMinutes": 10,
+              "windowMinutes": 65.0,
+              "coveragePercent": 15.384615384615385,
+              "startUTC": "2026-11-01T05:30:00.000Z",
+              "endUTC": "2026-11-01T06:30:00.000Z"
+            }
+          },
+          {
+            "policy": "all-earlier",
+            "status": "computed",
+            "changedReadings": 0,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 2,
+              "meanMmolL": 7.0,
+              "tirPercent": 100.0,
+              "cvPercent": 14.285714285714285,
+              "cadenceMinutes": 5,
+              "observedMinutes": 10,
+              "windowMinutes": 65.0,
+              "coveragePercent": 15.384615384615385,
+              "startUTC": "2026-11-01T05:30:00.000Z",
+              "endUTC": "2026-11-01T06:30:00.000Z"
+            }
+          },
+          {
+            "policy": "all-later",
+            "status": "blocked-collision",
+            "changedReadings": 1,
+            "reorderedReadings": 0,
+            "collisionGroups": 1,
+            "collisionReadings": 2,
+            "collisions": [
+              {
+                "instant": "2026-11-01T06:30:00.000Z",
+                "sourceRecords": [
+                  2,
+                  3
+                ],
+                "omittedSourceRecords": 0
+              }
+            ],
+            "metrics": null
+          }
+        ]
+      },
+      "actual": {
+        "readings": [
+          {
+            "t": "2026-11-01T05:30:00.000Z",
+            "v": 6
+          },
+          {
+            "t": "2026-11-01T06:30:00.000Z",
+            "v": 8
+          }
+        ],
+        "sensitivity": {
+          "method": "symphony-cgm-fold-sensitivity-v1",
+          "scope": "Hypothetical assignments of all retained repeated local timestamps to their earlier or later candidate. Conditional on the recorded import zone, current host rules and retained data after import exclusions/deduplication. These two policies are not exhaustive mixed assignments, extrema, confidence intervals or bias correction. Each scenario re-infers cadence and its own first-to-last-plus-cadence window. Colliding assignments are blocked before statistics; no value is dropped, averaged or overwritten. Stored readings and the primary report summary are unchanged.",
+          "recordedImportZone": "America/New_York",
+          "rules": "Host Intl time-zone data at report generation; import-time rule version was not recorded.",
+          "collisionExampleLimit": 20,
+          "collisionSourceRecordLimit": 10,
+          "retainedReadings": 2,
+          "duplicateReplacedInputRecords": 0,
+          "repeatedReadings": 1,
+          "status": "compared",
+          "issues": [],
+          "scenarios": [
+            {
+              "policy": "recorded",
+              "status": "computed",
+              "changedReadings": 0,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 2,
+                "meanMmolL": 7,
+                "tirPercent": 100,
+                "cvPercent": 14.285714285714285,
+                "cadenceMinutes": 5,
+                "observedMinutes": 10,
+                "windowMinutes": 65,
+                "coveragePercent": 15.384615384615385,
+                "startUTC": "2026-11-01T05:30:00.000Z",
+                "endUTC": "2026-11-01T06:30:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            },
+            {
+              "policy": "all-earlier",
+              "status": "computed",
+              "changedReadings": 0,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 2,
+                "meanMmolL": 7,
+                "tirPercent": 100,
+                "cvPercent": 14.285714285714285,
+                "cadenceMinutes": 5,
+                "observedMinutes": 10,
+                "windowMinutes": 65,
+                "coveragePercent": 15.384615384615385,
+                "startUTC": "2026-11-01T05:30:00.000Z",
+                "endUTC": "2026-11-01T06:30:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            },
+            {
+              "policy": "all-later",
+              "status": "blocked-collision",
+              "changedReadings": 1,
+              "reorderedReadings": 0,
+              "collisionGroups": 1,
+              "collisionReadings": 2,
+              "collisions": [
+                {
+                  "instant": "2026-11-01T06:30:00.000Z",
+                  "sourceRecords": [
+                    2,
+                    3
+                  ],
+                  "omittedSourceRecords": 0
+                }
+              ],
+              "omittedCollisionGroups": 0,
+              "metrics": null,
+              "changeFromRecorded": null
+            }
+          ]
+        },
+        "versions": {
+          "node": "24.7.0",
+          "icu": "77.1",
+          "tz": "2025a"
+        }
+      }
+    },
+    {
+      "id": "one-retained-fold",
+      "zone": "America/New_York",
+      "rows": [
+        [
+          "2026-11-01T01:30:00",
+          6
+        ]
+      ],
+      "expected": {
+        "normalizedReadings": [
+          {
+            "t": "2026-11-01T05:30:00.000Z",
+            "v": 6
+          }
+        ],
+        "scenarios": [
+          {
+            "policy": "recorded",
+            "status": "computed",
+            "changedReadings": 0,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 1,
+              "meanMmolL": 6.0,
+              "tirPercent": 100.0,
+              "cvPercent": 0.0,
+              "cadenceMinutes": 5,
+              "observedMinutes": 5,
+              "windowMinutes": 5.0,
+              "coveragePercent": 100,
+              "startUTC": "2026-11-01T05:30:00.000Z",
+              "endUTC": "2026-11-01T05:30:00.000Z"
+            }
+          },
+          {
+            "policy": "all-earlier",
+            "status": "computed",
+            "changedReadings": 0,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 1,
+              "meanMmolL": 6.0,
+              "tirPercent": 100.0,
+              "cvPercent": 0.0,
+              "cadenceMinutes": 5,
+              "observedMinutes": 5,
+              "windowMinutes": 5.0,
+              "coveragePercent": 100,
+              "startUTC": "2026-11-01T05:30:00.000Z",
+              "endUTC": "2026-11-01T05:30:00.000Z"
+            }
+          },
+          {
+            "policy": "all-later",
+            "status": "computed",
+            "changedReadings": 1,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 1,
+              "meanMmolL": 6.0,
+              "tirPercent": 100.0,
+              "cvPercent": 0.0,
+              "cadenceMinutes": 5,
+              "observedMinutes": 5,
+              "windowMinutes": 5.0,
+              "coveragePercent": 100,
+              "startUTC": "2026-11-01T06:30:00.000Z",
+              "endUTC": "2026-11-01T06:30:00.000Z"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "readings": [
+          {
+            "t": "2026-11-01T05:30:00.000Z",
+            "v": 6
+          }
+        ],
+        "sensitivity": {
+          "method": "symphony-cgm-fold-sensitivity-v1",
+          "scope": "Hypothetical assignments of all retained repeated local timestamps to their earlier or later candidate. Conditional on the recorded import zone, current host rules and retained data after import exclusions/deduplication. These two policies are not exhaustive mixed assignments, extrema, confidence intervals or bias correction. Each scenario re-infers cadence and its own first-to-last-plus-cadence window. Colliding assignments are blocked before statistics; no value is dropped, averaged or overwritten. Stored readings and the primary report summary are unchanged.",
+          "recordedImportZone": "America/New_York",
+          "rules": "Host Intl time-zone data at report generation; import-time rule version was not recorded.",
+          "collisionExampleLimit": 20,
+          "collisionSourceRecordLimit": 10,
+          "retainedReadings": 1,
+          "duplicateReplacedInputRecords": 0,
+          "repeatedReadings": 1,
+          "status": "compared",
+          "issues": [],
+          "scenarios": [
+            {
+              "policy": "recorded",
+              "status": "computed",
+              "changedReadings": 0,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 1,
+                "meanMmolL": 6,
+                "tirPercent": 100,
+                "cvPercent": 0,
+                "cadenceMinutes": 5,
+                "observedMinutes": 5,
+                "windowMinutes": 5,
+                "coveragePercent": 100,
+                "startUTC": "2026-11-01T05:30:00.000Z",
+                "endUTC": "2026-11-01T05:30:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            },
+            {
+              "policy": "all-earlier",
+              "status": "computed",
+              "changedReadings": 0,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 1,
+                "meanMmolL": 6,
+                "tirPercent": 100,
+                "cvPercent": 0,
+                "cadenceMinutes": 5,
+                "observedMinutes": 5,
+                "windowMinutes": 5,
+                "coveragePercent": 100,
+                "startUTC": "2026-11-01T05:30:00.000Z",
+                "endUTC": "2026-11-01T05:30:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            },
+            {
+              "policy": "all-later",
+              "status": "computed",
+              "changedReadings": 1,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 1,
+                "meanMmolL": 6,
+                "tirPercent": 100,
+                "cvPercent": 0,
+                "cadenceMinutes": 5,
+                "observedMinutes": 5,
+                "windowMinutes": 5,
+                "coveragePercent": 100,
+                "startUTC": "2026-11-01T06:30:00.000Z",
+                "endUTC": "2026-11-01T06:30:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            }
+          ]
+        },
+        "versions": {
+          "node": "24.7.0",
+          "icu": "77.1",
+          "tz": "2025a"
+        }
+      }
+    },
+    {
+      "id": "half-hour-lord-howe",
+      "zone": "Australia/Lord_Howe",
+      "rows": [
+        [
+          "2026-04-05T01:25:00",
+          3.9
+        ],
+        [
+          "2026-04-05T01:35:00",
+          10
+        ],
+        [
+          "2026-04-05T01:45:00",
+          13.9
+        ],
+        [
+          "2026-04-05T02:05:00",
+          14
+        ]
+      ],
+      "expected": {
+        "normalizedReadings": [
+          {
+            "t": "2026-04-04T14:25:00.000Z",
+            "v": 3.9
+          },
+          {
+            "t": "2026-04-04T14:35:00.000Z",
+            "v": 10
+          },
+          {
+            "t": "2026-04-04T14:45:00.000Z",
+            "v": 13.9
+          },
+          {
+            "t": "2026-04-04T15:35:00.000Z",
+            "v": 14
+          }
+        ],
+        "scenarios": [
+          {
+            "policy": "recorded",
+            "status": "computed",
+            "changedReadings": 0,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 4,
+              "meanMmolL": 10.45,
+              "tirPercent": 50.0,
+              "cvPercent": 39.34224891994587,
+              "cadenceMinutes": 10.0,
+              "observedMinutes": 40.0,
+              "windowMinutes": 80.0,
+              "coveragePercent": 50.0,
+              "startUTC": "2026-04-04T14:25:00.000Z",
+              "endUTC": "2026-04-04T15:35:00.000Z"
+            }
+          },
+          {
+            "policy": "all-earlier",
+            "status": "computed",
+            "changedReadings": 0,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 4,
+              "meanMmolL": 10.45,
+              "tirPercent": 50.0,
+              "cvPercent": 39.34224891994587,
+              "cadenceMinutes": 10.0,
+              "observedMinutes": 40.0,
+              "windowMinutes": 80.0,
+              "coveragePercent": 50.0,
+              "startUTC": "2026-04-04T14:25:00.000Z",
+              "endUTC": "2026-04-04T15:35:00.000Z"
+            }
+          },
+          {
+            "policy": "all-later",
+            "status": "computed",
+            "changedReadings": 2,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 4,
+              "meanMmolL": 10.514285714285714,
+              "tirPercent": 42.857142857142854,
+              "cvPercent": 41.765694388915406,
+              "cadenceMinutes": 20.0,
+              "observedMinutes": 70.0,
+              "windowMinutes": 90.0,
+              "coveragePercent": 77.77777777777779,
+              "startUTC": "2026-04-04T14:25:00.000Z",
+              "endUTC": "2026-04-04T15:35:00.000Z"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "readings": [
+          {
+            "t": "2026-04-04T14:25:00.000Z",
+            "v": 3.9
+          },
+          {
+            "t": "2026-04-04T14:35:00.000Z",
+            "v": 10
+          },
+          {
+            "t": "2026-04-04T14:45:00.000Z",
+            "v": 13.9
+          },
+          {
+            "t": "2026-04-04T15:35:00.000Z",
+            "v": 14
+          }
+        ],
+        "sensitivity": {
+          "method": "symphony-cgm-fold-sensitivity-v1",
+          "scope": "Hypothetical assignments of all retained repeated local timestamps to their earlier or later candidate. Conditional on the recorded import zone, current host rules and retained data after import exclusions/deduplication. These two policies are not exhaustive mixed assignments, extrema, confidence intervals or bias correction. Each scenario re-infers cadence and its own first-to-last-plus-cadence window. Colliding assignments are blocked before statistics; no value is dropped, averaged or overwritten. Stored readings and the primary report summary are unchanged.",
+          "recordedImportZone": "Australia/Lord_Howe",
+          "rules": "Host Intl time-zone data at report generation; import-time rule version was not recorded.",
+          "collisionExampleLimit": 20,
+          "collisionSourceRecordLimit": 10,
+          "retainedReadings": 4,
+          "duplicateReplacedInputRecords": 0,
+          "repeatedReadings": 2,
+          "status": "compared",
+          "issues": [],
+          "scenarios": [
+            {
+              "policy": "recorded",
+              "status": "computed",
+              "changedReadings": 0,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 4,
+                "meanMmolL": 10.45,
+                "tirPercent": 50,
+                "cvPercent": 39.34224891994587,
+                "cadenceMinutes": 10,
+                "observedMinutes": 40,
+                "windowMinutes": 80,
+                "coveragePercent": 50,
+                "startUTC": "2026-04-04T14:25:00.000Z",
+                "endUTC": "2026-04-04T15:35:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            },
+            {
+              "policy": "all-earlier",
+              "status": "computed",
+              "changedReadings": 0,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 4,
+                "meanMmolL": 10.45,
+                "tirPercent": 50,
+                "cvPercent": 39.34224891994587,
+                "cadenceMinutes": 10,
+                "observedMinutes": 40,
+                "windowMinutes": 80,
+                "coveragePercent": 50,
+                "startUTC": "2026-04-04T14:25:00.000Z",
+                "endUTC": "2026-04-04T15:35:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            },
+            {
+              "policy": "all-later",
+              "status": "computed",
+              "changedReadings": 2,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 4,
+                "meanMmolL": 10.514285714285714,
+                "tirPercent": 42.857142857142854,
+                "cvPercent": 41.765694388915406,
+                "cadenceMinutes": 20,
+                "observedMinutes": 70,
+                "windowMinutes": 90,
+                "coveragePercent": 77.77777777777779,
+                "startUTC": "2026-04-04T14:25:00.000Z",
+                "endUTC": "2026-04-04T15:35:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0.06428571428571495,
+                "tirPercentagePoints": -7.142857142857146,
+                "cvPercentagePoints": 2.4234454689695397,
+                "cadenceMinutes": 10,
+                "observedMinutes": 30,
+                "windowMinutes": 10,
+                "coveragePercentagePoints": 27.777777777777786
+              }
+            }
+          ]
+        },
+        "versions": {
+          "node": "24.7.0",
+          "icu": "77.1",
+          "tz": "2025a"
+        }
+      }
+    },
+    {
+      "id": "23-hour-kwajalein",
+      "zone": "Pacific/Kwajalein",
+      "rows": [
+        [
+          "1969-09-30T01:05:00",
+          2
+        ],
+        [
+          "1969-09-30T12:30:00",
+          6
+        ],
+        [
+          "1969-09-30T23:55:00",
+          12
+        ],
+        [
+          "1969-10-01T00:05:00",
+          10
+        ]
+      ],
+      "expected": {
+        "normalizedReadings": [
+          {
+            "t": "1969-09-29T14:05:00.000Z",
+            "v": 2
+          },
+          {
+            "t": "1969-09-30T01:30:00.000Z",
+            "v": 6
+          },
+          {
+            "t": "1969-09-30T12:55:00.000Z",
+            "v": 12
+          },
+          {
+            "t": "1969-10-01T12:05:00.000Z",
+            "v": 10
+          }
+        ],
+        "scenarios": [
+          {
+            "policy": "recorded",
+            "status": "computed",
+            "changedReadings": 0,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 4,
+              "meanMmolL": 7.5,
+              "tirPercent": 50.0,
+              "cvPercent": 51.20763831912405,
+              "cadenceMinutes": 5,
+              "observedMinutes": 20,
+              "windowMinutes": 2765.0,
+              "coveragePercent": 0.7233273056057866,
+              "startUTC": "1969-09-29T14:05:00.000Z",
+              "endUTC": "1969-10-01T12:05:00.000Z"
+            }
+          },
+          {
+            "policy": "all-earlier",
+            "status": "computed",
+            "changedReadings": 0,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 4,
+              "meanMmolL": 7.5,
+              "tirPercent": 50.0,
+              "cvPercent": 51.20763831912405,
+              "cadenceMinutes": 5,
+              "observedMinutes": 20,
+              "windowMinutes": 2765.0,
+              "coveragePercent": 0.7233273056057866,
+              "startUTC": "1969-09-29T14:05:00.000Z",
+              "endUTC": "1969-10-01T12:05:00.000Z"
+            }
+          },
+          {
+            "policy": "all-later",
+            "status": "computed",
+            "changedReadings": 3,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 4,
+              "meanMmolL": 7.5,
+              "tirPercent": 50.0,
+              "cvPercent": 51.20763831912405,
+              "cadenceMinutes": 10.0,
+              "observedMinutes": 40.0,
+              "windowMinutes": 1390.0,
+              "coveragePercent": 2.877697841726619,
+              "startUTC": "1969-09-30T13:05:00.000Z",
+              "endUTC": "1969-10-01T12:05:00.000Z"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "readings": [
+          {
+            "t": "1969-09-29T14:05:00.000Z",
+            "v": 2
+          },
+          {
+            "t": "1969-09-30T01:30:00.000Z",
+            "v": 6
+          },
+          {
+            "t": "1969-09-30T12:55:00.000Z",
+            "v": 12
+          },
+          {
+            "t": "1969-10-01T12:05:00.000Z",
+            "v": 10
+          }
+        ],
+        "sensitivity": {
+          "method": "symphony-cgm-fold-sensitivity-v1",
+          "scope": "Hypothetical assignments of all retained repeated local timestamps to their earlier or later candidate. Conditional on the recorded import zone, current host rules and retained data after import exclusions/deduplication. These two policies are not exhaustive mixed assignments, extrema, confidence intervals or bias correction. Each scenario re-infers cadence and its own first-to-last-plus-cadence window. Colliding assignments are blocked before statistics; no value is dropped, averaged or overwritten. Stored readings and the primary report summary are unchanged.",
+          "recordedImportZone": "Pacific/Kwajalein",
+          "rules": "Host Intl time-zone data at report generation; import-time rule version was not recorded.",
+          "collisionExampleLimit": 20,
+          "collisionSourceRecordLimit": 10,
+          "retainedReadings": 4,
+          "duplicateReplacedInputRecords": 0,
+          "repeatedReadings": 3,
+          "status": "compared",
+          "issues": [],
+          "scenarios": [
+            {
+              "policy": "recorded",
+              "status": "computed",
+              "changedReadings": 0,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 4,
+                "meanMmolL": 7.5,
+                "tirPercent": 50,
+                "cvPercent": 51.20763831912405,
+                "cadenceMinutes": 5,
+                "observedMinutes": 20,
+                "windowMinutes": 2765,
+                "coveragePercent": 0.7233273056057866,
+                "startUTC": "1969-09-29T14:05:00.000Z",
+                "endUTC": "1969-10-01T12:05:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            },
+            {
+              "policy": "all-earlier",
+              "status": "computed",
+              "changedReadings": 0,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 4,
+                "meanMmolL": 7.5,
+                "tirPercent": 50,
+                "cvPercent": 51.20763831912405,
+                "cadenceMinutes": 5,
+                "observedMinutes": 20,
+                "windowMinutes": 2765,
+                "coveragePercent": 0.7233273056057866,
+                "startUTC": "1969-09-29T14:05:00.000Z",
+                "endUTC": "1969-10-01T12:05:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            },
+            {
+              "policy": "all-later",
+              "status": "computed",
+              "changedReadings": 3,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 4,
+                "meanMmolL": 7.5,
+                "tirPercent": 50,
+                "cvPercent": 51.20763831912405,
+                "cadenceMinutes": 10,
+                "observedMinutes": 40,
+                "windowMinutes": 1390,
+                "coveragePercent": 2.877697841726619,
+                "startUTC": "1969-09-30T13:05:00.000Z",
+                "endUTC": "1969-10-01T12:05:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 5,
+                "observedMinutes": 20,
+                "windowMinutes": -1375,
+                "coveragePercentagePoints": 2.1543705361208323
+              }
+            }
+          ]
+        },
+        "versions": {
+          "node": "24.7.0",
+          "icu": "77.1",
+          "tz": "2025a"
+        }
+      }
+    },
+    {
+      "id": "subminute-paris",
+      "zone": "Europe/Paris",
+      "rows": [
+        [
+          "1911-03-10T23:50:30",
+          3
+        ],
+        [
+          "1911-03-10T23:55:30.500",
+          6
+        ],
+        [
+          "1911-03-11T00:01:00",
+          12
+        ]
+      ],
+      "expected": {
+        "normalizedReadings": [
+          {
+            "t": "1911-03-10T23:41:09.000Z",
+            "v": 3
+          },
+          {
+            "t": "1911-03-10T23:46:09.500Z",
+            "v": 6
+          },
+          {
+            "t": "1911-03-11T00:01:00.000Z",
+            "v": 12
+          }
+        ],
+        "scenarios": [
+          {
+            "policy": "recorded",
+            "status": "computed",
+            "changedReadings": 0,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 3,
+              "meanMmolL": 8.133797742012971,
+              "tirPercent": 42.78164785010809,
+              "cvPercent": 42.85010995362526,
+              "cadenceMinutes": 14.841666666666667,
+              "observedMinutes": 34.69166666666667,
+              "windowMinutes": 34.69166666666667,
+              "coveragePercent": 100,
+              "startUTC": "1911-03-10T23:41:09.000Z",
+              "endUTC": "1911-03-11T00:01:00.000Z"
+            }
+          },
+          {
+            "policy": "all-earlier",
+            "status": "computed",
+            "changedReadings": 0,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 3,
+              "meanMmolL": 8.133797742012971,
+              "tirPercent": 42.78164785010809,
+              "cvPercent": 42.85010995362526,
+              "cadenceMinutes": 14.841666666666667,
+              "observedMinutes": 34.69166666666667,
+              "windowMinutes": 34.69166666666667,
+              "coveragePercent": 100,
+              "startUTC": "1911-03-10T23:41:09.000Z",
+              "endUTC": "1911-03-11T00:01:00.000Z"
+            }
+          },
+          {
+            "policy": "all-later",
+            "status": "computed",
+            "changedReadings": 1,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 3,
+              "meanMmolL": 7.2591961023142515,
+              "tirPercent": 16.05359317904994,
+              "cvPercent": 57.30126734019015,
+              "cadenceMinutes": 14.358333333333333,
+              "observedMinutes": 34.20833333333333,
+              "windowMinutes": 34.208333333333336,
+              "coveragePercent": 99.99999999999997,
+              "startUTC": "1911-03-10T23:41:09.000Z",
+              "endUTC": "1911-03-11T00:01:00.000Z"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "readings": [
+          {
+            "t": "1911-03-10T23:41:09.000Z",
+            "v": 3
+          },
+          {
+            "t": "1911-03-10T23:46:09.500Z",
+            "v": 6
+          },
+          {
+            "t": "1911-03-11T00:01:00.000Z",
+            "v": 12
+          }
+        ],
+        "sensitivity": {
+          "method": "symphony-cgm-fold-sensitivity-v1",
+          "scope": "Hypothetical assignments of all retained repeated local timestamps to their earlier or later candidate. Conditional on the recorded import zone, current host rules and retained data after import exclusions/deduplication. These two policies are not exhaustive mixed assignments, extrema, confidence intervals or bias correction. Each scenario re-infers cadence and its own first-to-last-plus-cadence window. Colliding assignments are blocked before statistics; no value is dropped, averaged or overwritten. Stored readings and the primary report summary are unchanged.",
+          "recordedImportZone": "Europe/Paris",
+          "rules": "Host Intl time-zone data at report generation; import-time rule version was not recorded.",
+          "collisionExampleLimit": 20,
+          "collisionSourceRecordLimit": 10,
+          "retainedReadings": 3,
+          "duplicateReplacedInputRecords": 0,
+          "repeatedReadings": 1,
+          "status": "compared",
+          "issues": [],
+          "scenarios": [
+            {
+              "policy": "recorded",
+              "status": "computed",
+              "changedReadings": 0,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 3,
+                "meanMmolL": 8.133797742012971,
+                "tirPercent": 42.78164785010809,
+                "cvPercent": 42.85010995362526,
+                "cadenceMinutes": 14.841666666666667,
+                "observedMinutes": 34.69166666666667,
+                "windowMinutes": 34.69166666666667,
+                "coveragePercent": 100,
+                "startUTC": "1911-03-10T23:41:09.000Z",
+                "endUTC": "1911-03-11T00:01:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            },
+            {
+              "policy": "all-earlier",
+              "status": "computed",
+              "changedReadings": 0,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 3,
+                "meanMmolL": 8.133797742012971,
+                "tirPercent": 42.78164785010809,
+                "cvPercent": 42.85010995362526,
+                "cadenceMinutes": 14.841666666666667,
+                "observedMinutes": 34.69166666666667,
+                "windowMinutes": 34.69166666666667,
+                "coveragePercent": 100,
+                "startUTC": "1911-03-10T23:41:09.000Z",
+                "endUTC": "1911-03-11T00:01:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            },
+            {
+              "policy": "all-later",
+              "status": "computed",
+              "changedReadings": 1,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 3,
+                "meanMmolL": 7.2591961023142515,
+                "tirPercent": 16.05359317904994,
+                "cvPercent": 57.30126734019015,
+                "cadenceMinutes": 14.358333333333333,
+                "observedMinutes": 34.20833333333333,
+                "windowMinutes": 34.208333333333336,
+                "coveragePercent": 99.99999999999997,
+                "startUTC": "1911-03-10T23:41:09.000Z",
+                "endUTC": "1911-03-11T00:01:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": -0.87460163969872,
+                "tirPercentagePoints": -26.728054671058146,
+                "cvPercentagePoints": 14.451157386564894,
+                "cadenceMinutes": -0.4833333333333343,
+                "observedMinutes": -0.4833333333333414,
+                "windowMinutes": -0.4833333333333343,
+                "coveragePercentagePoints": -2.842170943040401e-14
+              }
+            }
+          ]
+        },
+        "versions": {
+          "node": "24.7.0",
+          "icu": "77.1",
+          "tz": "2025a"
+        }
+      }
+    },
+    {
+      "id": "mixed-assignment-counterexample",
+      "zone": "America/New_York",
+      "rows": [
+        [
+          "2026-11-01T01:00:00",
+          2
+        ],
+        [
+          "2026-11-01T01:07:00",
+          2
+        ],
+        [
+          "2026-11-01T04:55:00Z",
+          2
+        ],
+        [
+          "2026-11-01T05:04:00Z",
+          6
+        ]
+      ],
+      "expected": {
+        "normalizedReadings": [
+          {
+            "t": "2026-11-01T04:55:00.000Z",
+            "v": 2
+          },
+          {
+            "t": "2026-11-01T05:00:00.000Z",
+            "v": 2
+          },
+          {
+            "t": "2026-11-01T05:04:00.000Z",
+            "v": 6
+          },
+          {
+            "t": "2026-11-01T05:07:00.000Z",
+            "v": 2
+          }
+        ],
+        "scenarios": [
+          {
+            "policy": "recorded",
+            "status": "computed",
+            "changedReadings": 0,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 4,
+              "meanMmolL": 2.8,
+              "tirPercent": 20.0,
+              "cvPercent": 57.14285714285715,
+              "cadenceMinutes": 4.0,
+              "observedMinutes": 15.0,
+              "windowMinutes": 16.0,
+              "coveragePercent": 93.75,
+              "startUTC": "2026-11-01T04:55:00.000Z",
+              "endUTC": "2026-11-01T05:07:00.000Z"
+            }
+          },
+          {
+            "policy": "all-earlier",
+            "status": "computed",
+            "changedReadings": 0,
+            "reorderedReadings": 0,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 4,
+              "meanMmolL": 2.8,
+              "tirPercent": 20.0,
+              "cvPercent": 57.14285714285715,
+              "cadenceMinutes": 4.0,
+              "observedMinutes": 15.0,
+              "windowMinutes": 16.0,
+              "coveragePercent": 93.75,
+              "startUTC": "2026-11-01T04:55:00.000Z",
+              "endUTC": "2026-11-01T05:07:00.000Z"
+            }
+          },
+          {
+            "policy": "all-later",
+            "status": "computed",
+            "changedReadings": 2,
+            "reorderedReadings": 2,
+            "collisionGroups": 0,
+            "collisionReadings": 0,
+            "collisions": [],
+            "metrics": {
+              "count": 4,
+              "meanMmolL": 3.0588235294117645,
+              "tirPercent": 26.47058823529412,
+              "cvPercent": 57.6923076923077,
+              "cadenceMinutes": 9.0,
+              "observedMinutes": 34.0,
+              "windowMinutes": 81.0,
+              "coveragePercent": 41.9753086419753,
+              "startUTC": "2026-11-01T04:55:00.000Z",
+              "endUTC": "2026-11-01T06:07:00.000Z"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "readings": [
+          {
+            "t": "2026-11-01T04:55:00.000Z",
+            "v": 2
+          },
+          {
+            "t": "2026-11-01T05:00:00.000Z",
+            "v": 2
+          },
+          {
+            "t": "2026-11-01T05:04:00.000Z",
+            "v": 6
+          },
+          {
+            "t": "2026-11-01T05:07:00.000Z",
+            "v": 2
+          }
+        ],
+        "sensitivity": {
+          "method": "symphony-cgm-fold-sensitivity-v1",
+          "scope": "Hypothetical assignments of all retained repeated local timestamps to their earlier or later candidate. Conditional on the recorded import zone, current host rules and retained data after import exclusions/deduplication. These two policies are not exhaustive mixed assignments, extrema, confidence intervals or bias correction. Each scenario re-infers cadence and its own first-to-last-plus-cadence window. Colliding assignments are blocked before statistics; no value is dropped, averaged or overwritten. Stored readings and the primary report summary are unchanged.",
+          "recordedImportZone": "America/New_York",
+          "rules": "Host Intl time-zone data at report generation; import-time rule version was not recorded.",
+          "collisionExampleLimit": 20,
+          "collisionSourceRecordLimit": 10,
+          "retainedReadings": 4,
+          "duplicateReplacedInputRecords": 0,
+          "repeatedReadings": 2,
+          "status": "compared",
+          "issues": [],
+          "scenarios": [
+            {
+              "policy": "recorded",
+              "status": "computed",
+              "changedReadings": 0,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 4,
+                "meanMmolL": 2.8,
+                "tirPercent": 20,
+                "cvPercent": 57.14285714285715,
+                "cadenceMinutes": 4,
+                "observedMinutes": 15,
+                "windowMinutes": 16,
+                "coveragePercent": 93.75,
+                "startUTC": "2026-11-01T04:55:00.000Z",
+                "endUTC": "2026-11-01T05:07:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            },
+            {
+              "policy": "all-earlier",
+              "status": "computed",
+              "changedReadings": 0,
+              "reorderedReadings": 0,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 4,
+                "meanMmolL": 2.8,
+                "tirPercent": 20,
+                "cvPercent": 57.14285714285715,
+                "cadenceMinutes": 4,
+                "observedMinutes": 15,
+                "windowMinutes": 16,
+                "coveragePercent": 93.75,
+                "startUTC": "2026-11-01T04:55:00.000Z",
+                "endUTC": "2026-11-01T05:07:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0,
+                "tirPercentagePoints": 0,
+                "cvPercentagePoints": 0,
+                "cadenceMinutes": 0,
+                "observedMinutes": 0,
+                "windowMinutes": 0,
+                "coveragePercentagePoints": 0
+              }
+            },
+            {
+              "policy": "all-later",
+              "status": "computed",
+              "changedReadings": 2,
+              "reorderedReadings": 2,
+              "collisionGroups": 0,
+              "collisionReadings": 0,
+              "collisions": [],
+              "omittedCollisionGroups": 0,
+              "metrics": {
+                "count": 4,
+                "meanMmolL": 3.0588235294117645,
+                "tirPercent": 26.47058823529412,
+                "cvPercent": 57.6923076923077,
+                "cadenceMinutes": 9,
+                "observedMinutes": 34,
+                "windowMinutes": 81,
+                "coveragePercent": 41.9753086419753,
+                "startUTC": "2026-11-01T04:55:00.000Z",
+                "endUTC": "2026-11-01T06:07:00.000Z"
+              },
+              "changeFromRecorded": {
+                "meanMmolL": 0.2588235294117647,
+                "tirPercentagePoints": 6.4705882352941195,
+                "cvPercentagePoints": 0.5494505494505475,
+                "cadenceMinutes": 5,
+                "observedMinutes": 19,
+                "windowMinutes": 65,
+                "coveragePercentagePoints": -51.7746913580247
+              }
+            }
+          ]
+        },
+        "versions": {
+          "node": "24.7.0",
+          "icu": "77.1",
+          "tz": "2025a"
+        }
+      }
+    }
+  ],
+  "mixedAssignmentCounterexample": [
+    {
+      "choice": [
+        0,
+        0
+      ],
+      "tirPercent": 20.0
+    },
+    {
+      "choice": [
+        0,
+        1
+      ],
+      "tirPercent": 26.31578947368421
+    },
+    {
+      "choice": [
+        1,
+        0
+      ],
+      "tirPercent": 10.0
+    },
+    {
+      "choice": [
+        1,
+        1
+      ],
+      "tirPercent": 26.47058823529412
+    }
+  ],
+  "limits": "Selected recipe/scenario validation, not a published-estimator reproduction, all-zone proof, clinical validation or exhaustive assignment uncertainty."
+}

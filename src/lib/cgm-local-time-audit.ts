@@ -80,6 +80,10 @@ const SCOPE =
 export function auditCgmLocalTimes(
   source: CgmStored,
   timestampAudit = auditCgmTimestamps(source),
+  onRepeated?: (
+    readingIndex: number,
+    candidates: readonly [string, string],
+  ) => void,
 ) {
   const base = {
     method: CGM_LOCAL_TIME_AUDIT,
@@ -161,6 +165,7 @@ export function auditCgmLocalTimes(
       } else if (candidates.length === 2) {
         counts.repeatedLocalReadings++;
         classification = "repeated";
+        onRepeated?.(i, [candidates[0], candidates[1]]);
       } else {
         counts.ordinaryLocalReadings++;
         classification = match < 0 ? "ordinary-mismatch" : null;
