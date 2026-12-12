@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-12",
+  "method": "symphony-cgm-fold-sensitivity-v1",
+  "syntheticOnly": true,
+  "recipe": {
+    "readings": 8640,
+    "wallStart": "2026-11-01T00:00:00",
+    "wallSpacingMinutes": 5,
+    "repeatingGlucoseMmolL": [
+      3,
+      6,
+      12
+    ],
+    "importZone": "America/New_York",
+    "csvSha256": "7e179a1380e2086be40e4c08f899a924bad913756fd34ecfdffef0988b6a03d0"
+  },
+  "runtime": {
+    "node": "24.7.0",
+    "icu": "77.1",
+    "tz": "2025a",
+    "reportZone": "UTC"
+  },
+  "results": {
+    "sourceUnchanged": true,
+    "primarySummaryUnchanged": true,
+    "repeatedReadings": 12,
+    "scenarios": [
+      {
+        "policy": "recorded",
+        "status": "computed",
+        "changedReadings": 0,
+        "reorderedReadings": 0,
+        "collisionGroups": 0,
+        "collisionReadings": 0,
+        "collisions": [],
+        "omittedCollisionGroups": 0,
+        "metrics": {
+          "count": 8640,
+          "meanMmolL": 7,
+          "tirPercent": 33.33333333333333,
+          "cvPercent": 53.45224838248488,
+          "cadenceMinutes": 5,
+          "observedMinutes": 43200,
+          "windowMinutes": 43260,
+          "coveragePercent": 99.86130374479889,
+          "startUTC": "2026-11-01T04:00:00.000Z",
+          "endUTC": "2026-12-01T04:55:00.000Z"
+        },
+        "changeFromRecorded": {
+          "meanMmolL": 0,
+          "tirPercentagePoints": 0,
+          "cvPercentagePoints": 0,
+          "cadenceMinutes": 0,
+          "observedMinutes": 0,
+          "windowMinutes": 0,
+          "coveragePercentagePoints": 0
+        }
+      },
+      {
+        "policy": "all-earlier",
+        "status": "computed",
+        "changedReadings": 0,
+        "reorderedReadings": 0,
+        "collisionGroups": 0,
+        "collisionReadings": 0,
+        "collisions": [],
+        "omittedCollisionGroups": 0,
+        "metrics": {
+          "count": 8640,
+          "meanMmolL": 7,
+          "tirPercent": 33.33333333333333,
+          "cvPercent": 53.45224838248488,
+          "cadenceMinutes": 5,
+          "observedMinutes": 43200,
+          "windowMinutes": 43260,
+          "coveragePercent": 99.86130374479889,
+          "startUTC": "2026-11-01T04:00:00.000Z",
+          "endUTC": "2026-12-01T04:55:00.000Z"
+        },
+        "changeFromRecorded": {
+          "meanMmolL": 0,
+          "tirPercentagePoints": 0,
+          "cvPercentagePoints": 0,
+          "cadenceMinutes": 0,
+          "observedMinutes": 0,
+          "windowMinutes": 0,
+          "coveragePercentagePoints": 0
+        }
+      },
+      {
+        "policy": "all-later",
+        "status": "computed",
+        "changedReadings": 12,
+        "reorderedReadings": 0,
+        "collisionGroups": 0,
+        "collisionReadings": 0,
+        "collisions": [],
+        "omittedCollisionGroups": 0,
+        "metrics": {
+          "count": 8640,
+          "meanMmolL": 7,
+          "tirPercent": 33.33333333333333,
+          "cvPercent": 53.45224838248488,
+          "cadenceMinutes": 5,
+          "observedMinutes": 43200,
+          "windowMinutes": 43260,
+          "coveragePercent": 99.86130374479889,
+          "startUTC": "2026-11-01T04:00:00.000Z",
+          "endUTC": "2026-12-01T04:55:00.000Z"
+        },
+        "changeFromRecorded": {
+          "meanMmolL": 0,
+          "tirPercentagePoints": 0,
+          "cvPercentagePoints": 0,
+          "cadenceMinutes": 0,
+          "observedMinutes": 0,
+          "windowMinutes": 0,
+          "coveragePercentagePoints": 0
+        }
+      }
+    ]
+  },
+  "descriptiveTimingMilliseconds": {
+    "auditAndSensitivity": 171.63820899999996,
+    "wholeReport": 263.74483399999997
+  },
+  "foldSensitivityUtf8Bytes": 2795,
+  "limits": [
+    "One synthetic local execution; no browser latency, memory/quota or clinical validation guarantee.",
+    "Equal metrics in this regular recipe do not imply folds are harmless in irregular series.",
+    "Uniform earlier/later assignments are not exhaustive uncertainty bounds; collision-free retained readings and current host rules are assumed."
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-12",
+  "product": "Symphony AI",
+  "method": "symphony-cgm-fold-sensitivity-v1",
+  "baseCommit": "1084f0f25083f95270268d2c698c015564103e9c",
+  "branch": "codex/cgm-fold-sensitivity",
+  "syntheticOnly": true,
+  "change": "Personal report v2 adds retained-data recorded/all-earlier/all-later timestamp assignment comparisons with collision gates, explicit support denominators and changes from recorded metrics. Baseline import/data/statistics remain unchanged.",
+  "automated": {
+    "tests": {
+      "passed": 247,
+      "failed": 0,
+      "newTests": 18,
+      "baseMainTests": 229
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "independentPythonDatasets": 7,
+    "scenariosChecked": 21,
+    "computedReferenceScenarios": 20,
+    "blockedReferenceScenarios": 1,
+    "referenceChecks": 355,
+    "maximumNumericError": 0,
+    "numericTolerance": 1e-09,
+    "priorCandidateCasesReplayed": 35,
+    "priorParserCasesReplayed": 29,
+    "coverage": [
+      "metrics and denominator agreement with independent Python recipe",
+      "complete assignments beyond 100 local-audit examples",
+      "equal-valued collisions and later-recorded claims",
+      "complete collision counts beyond 20 examples",
+      "missing/inconsistent provenance and unknown/mismatched zone gates",
+      "ordinary/explicit-only not-needed states",
+      "cross-report-zone invariance",
+      "input/primary-summary/prior-local-audit preservation",
+      "mixed-assignment counterexample and prior duplicate disclosure"
+    ]
+  },
+  "independentReference": "cgm-fold-reference-2026-12-12.json",
+  "performanceRecipe": "cgm-fold-performance-2026-12-12.json",
+  "syntheticReport": "cgm-fold-example-2026-12-12.json",
+  "mixedAssignmentCounterexample": [
+    {
+      "choice": [
+        0,
+        0
+      ],
+      "tirPercent": 20.0
+    },
+    {
+      "choice": [
+        0,
+        1
+      ],
+      "tirPercent": 26.31578947368421
+    },
+    {
+      "choice": [
+        1,
+        0
+      ],
+      "tirPercent": 10.0
+    },
+    {
+      "choice": [
+        1,
+        1
+      ],
+      "tirPercent": 26.47058823529412
+    }
+  ],
+  "descriptiveTimingMilliseconds": {
+    "auditAndSensitivity": 171.63820899999996,
+    "wholeReport": 263.74483399999997
+  },
+  "addedSensitivityUtf8Bytes": 2795,
+  "browser": {
+    "actionsPerformed": false,
+    "reason": "No rendered markup or styles changed. Original PR #12 manual takeover and file-save/open gate remain pending."
+  },
+  "preservation": {
+    "originalCheckout": "codex/cgm-cadence-review at c032dcc075e6759c6174e283421bfa3f4963703e",
+    "privateDataReadOrUploaded": false,
+    "savedDataRewritten": false,
+    "primaryEstimatorChanged": false,
+    "newDependencies": false,
+    "reportVersion": "symphony-report-v2; additive cgm.foldSensitivity"
+  },
+  "limits": [
+    "Conditional on retained data, recorded import zone and current host rules; not source-clock authentication.",
+    "Uniform earlier/later policies are not exhaustive mixed-assignment extrema, confidence bounds or bias correction.",
+    "Cadence and first-to-last-plus-cadence windows are re-inferred separately per scenario.",
+    "Previously rejected and duplicate-replaced records cannot be reconstructed.",
+    "Colliding scenarios have null metrics; no deduplication/averaging is allowed.",
+    "Report JSON currently has no dedicated scenario GUI controls.",
+    "No browser latency guarantee, new visual acceptance, clinical validation or file-download success is claimed."
+  ],
+  "next": "Preserve PR #12 manual gate. After control returns, integrate all audits/sensitivity and shared imports, keep declared cadence distinct, rerun combined checks and propose source/analysis-zone plus repeated-time review UI."
+}
