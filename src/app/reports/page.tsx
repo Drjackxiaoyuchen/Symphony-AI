@@ -10,6 +10,7 @@ import {
   FileText,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { CgmSourceReview } from "@/components/cgm-source-review";
 import { KEYS, type GenomeStored } from "@/lib/user-data";
 import type { CgmStored } from "@/lib/cgm";
 import type { BloodworkStored } from "@/lib/bloodwork";
@@ -166,6 +167,7 @@ export default function ReportsPage() {
           share them intentionally.
         </p>
       </Card>
+      <CgmSourceReview data={report.cgm} />
       <div className="grid lg:grid-cols-3 gap-4">
         <Card className="print-card">
           <div className="flex gap-2 items-center mb-3">

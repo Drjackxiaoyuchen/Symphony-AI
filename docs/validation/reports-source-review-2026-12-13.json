@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-13",
+  "product": "Symphony AI",
+  "change": "Reports now presents source status, retained/excluded counts, clock candidates and fold comparisons using existing audits. The copper/ivory scheme is preserved.",
+  "baseCommit": "ed4459761cacd86cd4398becc13d3137607489bf",
+  "branch": "codex/reports-source-review",
+  "syntheticOnly": true,
+  "automated": {
+    "tests": {
+      "passed": 254,
+      "failed": 0,
+      "newStatusGateTests": 7,
+      "baseTests": 247
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "algorithmChanges": false
+  },
+  "browser": {
+    "productionOrigin": "http://127.0.0.1:3131",
+    "componentFixtureOrigin": "http://127.0.0.1:3132",
+    "productionVerified": [
+      "Reports empty state shows no personal glucose data",
+      "Demo values omitted",
+      "Source CTA navigates to Import",
+      "Rebuilt production page loads after reload"
+    ],
+    "fixtureVerified": [
+      "Repeated/collision summary counts: 3 retained, 3 excluded, 2 repeated, 1 blocked comparison",
+      "Three excluded records and corresponding reason/text fields",
+      "UTC candidate pairs and stored earlier labels",
+      "Comparison table values and collision-blocked row",
+      "Native details opens with Enter",
+      "Table caption and scoped row/column headers",
+      "Focused table responds to ArrowRight with horizontal scroll",
+      "Legacy and inconsistent states use Not recorded/Not assessed",
+      "Critical status and explanation remain visible outside disclosures"
+    ],
+    "viewportObservations": [
+      {
+        "viewportWidth": 1728,
+        "pageWidth": 1723
+      },
+      {
+        "viewportWidth": 390,
+        "pageWidth": 385,
+        "tableVisibleWidth": 301,
+        "tableScrollWidth": 680
+      },
+      {
+        "viewportWidth": 320,
+        "pageWidth": 320
+      }
+    ],
+    "fixAfterInspection": "Moved the scenario denominator/precision explanation above the horizontal table scroller and recaptured final mobile previews.",
+    "viewportOverrideReset": true,
+    "limitations": [
+      "Populated screenshots are a static render of the actual component with production CSS and invented report data, not a populated full-app import session.",
+      "File chooser event timed out; the visible upload-control attempt did not yield a usable chooser. No end-to-end import/save or file-download pass is claimed.",
+      "Later browser calls intermittently timed out.",
+      "No full screen-reader/print evaluation or new browser-permission changes."
+    ]
+  },
+  "screenshots": {
+    "symphony-source-review-mobile-2026-12-13.jpg": {
+      "bytes": 81609,
+      "sha256": "243b207cc317b6ecd729ad4c9539e0cf0c04538890d32797dd33fcff1e5185f0"
+    },
+    "symphony-source-review-desktop-2026-12-13.jpg": {
+      "bytes": 112794,
+      "sha256": "fe13d74fe644d9371133213455d2812734472f75385cf8738f9b6bdbed5efd36"
+    },
+    "symphony-source-review-320-2026-12-13.jpg": {
+      "bytes": 79190,
+      "sha256": "e431c361037d08a0519d750ddc9806c440c4e18e7302c5eb844a7943266018b9"
+    }
+  },
+  "visualAcceptance": "pending explicit user feedback",
+  "preservation": {
+    "originalCheckout": "codex/cgm-cadence-review at c032dcc075e6759c6174e283421bfa3f4963703e; unchanged",
+    "privateHealthDataReadOrUploaded": false,
+    "storedDataOrScientificAlgorithmsChanged": false,
+    "newDependencies": false
+  },
+  "next": "User review of the incremental UI proposal; explicit source/analysis-zone policy flow and pending PR #12 file-save/open plus combined checks."
+}
