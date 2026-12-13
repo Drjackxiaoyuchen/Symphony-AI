@@ -229,3 +229,9 @@ All 229 tests, typecheck and production build pass, including 35 independent Pyt
 Personal report JSON now compares recorded/all-earlier/all-later assignments for eligible retained readings. It reports changes in mean, observed TIR, CV, cadence, duration and coverage; colliding scenarios are blocked without dropping measurements. These are hypothetical policies, not confidence bounds, source corrections or accepted clock choices. Stored data and primary statistics remain unchanged.
 
 All 247 tests, typecheck and production build pass. See [methods and references](docs/methods/cgm-fold-sensitivity-v1.md), [independent Python comparison](docs/validation/cgm-fold-reference-2026-12-12.json) and [actual invented report](docs/validation/cgm-fold-example-2026-12-12.json). The established visual scheme and PR #12's pending manual handoff are preserved.
+
+## Reports source review — 2026-12-13
+
+Reports now shows glucose source checks, exclusions, repeated-time candidates and hypothetical comparisons in the existing visual scheme. Missing/inconsistent audits and collision-blocked comparisons stay explicit; no source policy or stored readings are changed.
+
+All 254 tests, typecheck and production build pass. See [method, references and browser-test scope](docs/methods/reports-source-review-v1.md) and the [desktop UI proposal](docs/screenshots/symphony-source-review-desktop-2026-12-13.jpg). Populated screenshots use invented component fixtures; production file-import/download completion and user visual acceptance remain unverified.
