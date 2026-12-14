@@ -23,6 +23,13 @@ const schema = z.object({
   method: z.literal(CGM_TIMESTAMP_PROVENANCE),
   inputRepresentation: z.enum(["delimited-text", "worksheet-projection"]),
   deviceTimeZone: z.string().min(1).max(100).nullable(),
+  localTimeInterpretation: z
+    .object({
+      origin: z.literal("user-declared"),
+      timeZone: z.string().min(1).max(100),
+      repeatedTimePolicy: z.enum(["reject", "earlier", "later"]),
+    })
+    .optional(),
   headerRecord: z.number().int().positive().safe(),
   counts: z.object({
     inputRecords: count,
@@ -91,7 +98,7 @@ export function timestampReceipt(
 }
 
 const SCOPE =
-  "Internal timestamp/count consistency only; not a signature, original-file hash, source-zone authentication or verification of device clock accuracy. Local fold choice remains legacy earlier-compatible.";
+  "Internal timestamp/count consistency only; not a signature, original-file hash, source-zone authentication or verification of device clock accuracy. Local times use a recorded user-declared interpretation when present; older imports retain their captured device-zone interpretation. Policy claims are not authenticated.";
 
 // Reproduce recorded instants from timestamp text + captured effective offset,
 // without reinterpreting naive timestamps in the current report device zone.

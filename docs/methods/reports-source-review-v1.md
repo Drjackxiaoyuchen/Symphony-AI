@@ -1,5 +1,7 @@
 # Reports source-review interface v1
 
+2026-12-14 follow-up: [declared source-clock import](cgm-source-zone-v1.md) adds captured source zone/policy context to this panel. The real production pasted-input preview/save/report/reload flow has now been inspected with synthetic data. Native file-chooser/download checks and visual acceptance remain pending; historical checks below describe the 2026-12-13 release.
+
 Research/access date: 2026-12-13. Visual proposal within Symphony AI's existing copper/ivory scheme; user acceptance is **not recorded**.
 
 Reports now places **Glucose source review** before the summary cards. Previously, exclusion reasons, local-time candidates and hypothetical comparisons appeared only in JSON. The panel displays the recorded source file/import zone, report display zone, retained/excluded counts, repeated-time count and blocked-comparison count. Native disclosures reveal five exclusion examples, five clock examples and the three existing assignment policies. A link returns to the import workspace.

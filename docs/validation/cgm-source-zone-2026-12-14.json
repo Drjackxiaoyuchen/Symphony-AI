@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-14",
+  "product": "Symphony AI",
+  "syntheticOnly": true,
+  "baseCommit": "e27e171018fbfaba8df347df1ba9075dfef5e144",
+  "branch": "codex/cgm-source-zone-review",
+  "change": "Optional declared source zone and repeated-time policy for CGM import, pasted CSV review continued from draft PR #12, and captured zone/policy report context within the existing visual scheme.",
+  "automated": {
+    "tests": {
+      "passed": 264,
+      "failed": 0,
+      "prior": 254,
+      "newTests": 10
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "independentReference": {
+      "candidateSets": 35,
+      "sourceZones": 15,
+      "devices": [
+        "Asia/Shanghai",
+        "America/New_York"
+      ],
+      "policyOutcomes": 210,
+      "passed": 210,
+      "acceptedPerDevice": 69,
+      "heldPerDevice": 36,
+      "artifact": "cgm-source-zone-reference-2026-12-14.json"
+    },
+    "descriptivePerformance": "cgm-source-zone-performance-2026-12-14.json"
+  },
+  "browser": {
+    "productionOrigin": "http://127.0.0.1:3133",
+    "browser": "Connected native Chrome; synthetic input through real UI, no state injection",
+    "verified": [
+      "Declared New York defaults to excluding repeats; the two repeated rows plus one skipped row give no valid readings and no save preview",
+      "Later policy retains 06:30Z and 06:35Z, excluding the skipped spring row; mean 7 mmol/L",
+      "Policy, unit and pasted-text edits remove the pending CGM save button",
+      "Source-zone edit clears pending CGM preview and resets policy to reject",
+      "Invalid named zone displays an actionable error without a save preview",
+      "Reviewed save then Reports shows declared New York/later separately from Asia/Shanghai report display zone",
+      "Saved receipt survives reload after client hydration",
+      "Native disclosures reveal skipped row, both candidate pairs, and three retained-reading comparison scenarios",
+      "Final production build reloaded; zone-reset/help association and saved report context inspected",
+      "Viewport override reset; synthetic saved report left open for review"
+    ],
+    "layout": [
+      {
+        "viewportWidth": 1728,
+        "documentClientWidth": 1723,
+        "documentScrollWidth": 1723,
+        "pageOverflow": false
+      },
+      {
+        "viewportWidth": 390,
+        "documentClientWidth": 385,
+        "documentScrollWidth": 385,
+        "pageOverflow": false
+      },
+      {
+        "viewportWidth": 320,
+        "documentClientWidth": 315,
+        "documentScrollWidth": 315,
+        "pageOverflow": false,
+        "previewTable": {
+          "containerClientWidth": 231,
+          "containerScrollWidth": 352,
+          "overflowX": "auto"
+        }
+      }
+    ],
+    "notVerified": [
+      "Native file-chooser import",
+      "Native JSON/CSV save and opening exported files",
+      "Full screen-reader coverage",
+      "Print/PDF output",
+      "User visual acceptance"
+    ]
+  },
+  "screenshots": {
+    "symphony-source-clock-desktop-2026-12-14.jpg": {
+      "bytes": 96492,
+      "sha256": "a5c38518f68f0011dc2b0a3946abdfda1d4c830c132cf17cf1bc037b8d3e1871"
+    },
+    "symphony-source-clock-mobile-2026-12-14.jpg": {
+      "bytes": 44604,
+      "sha256": "4547a4e50537a35fcd961244178aa2d91525fc6918bdf6ca163f2be08826f736"
+    },
+    "symphony-source-clock-report-320-2026-12-14.jpg": {
+      "bytes": 387164,
+      "sha256": "ea86161451ca06ff4a60c2305f5b02451c4e6300ed4a286c849cbe0d80c60fca"
+    },
+    "symphony-source-clock-report-desktop-2026-12-14.jpg": {
+      "bytes": 101406,
+      "sha256": "1cf05ded860c15341df22d4ed2dc57900bd6c0db3076a98ed628e3a052d8c538"
+    }
+  },
+  "visualAcceptance": "pending explicit user feedback",
+  "preservation": {
+    "originalCheckout": "codex/cgm-cadence-review at c032dcc075e6759c6174e283421bfa3f4963703e; unchanged",
+    "draftInputWork": "Pasted CSV flow extracted and integrated through cgmImportData; original PR #12 is not merged or modified",
+    "existingStoredReadingsChanged": false,
+    "estimatorRecipeChanged": false,
+    "privateHealthDataReadOrUploaded": false,
+    "newDependencies": false
+  },
+  "limitations": [
+    "Zone/policy are user-declared assumptions, not source-clock authentication",
+    "Host Intl rules are not bundled; import-time tzdb version remains unrecorded",
+    "Selected Python cases do not establish exhaustive engine conformance or clinical validity",
+    "No model was evaluated or integrated; screened forecasting claims were not reproduced",
+    "One source zone per import; coverage/scenarios describe retained readings and do not correct selection bias",
+    "PR #12 native file-save/open and combined validation gates remain pending"
+  ],
+  "next": "Separate explicit analysis/display-zone choice; incremental UI feedback; reconcile PR #12 without dropping source receipts or its native file-save/open gate."
+}

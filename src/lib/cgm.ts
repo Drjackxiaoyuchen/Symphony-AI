@@ -19,6 +19,7 @@ import {
   type CgmRowDiagnostics,
   type CgmRowIssueCode,
 } from "./cgm-row-diagnostics";
+import { createWallTimeResolver } from "./wall-time";
 
 export type GlucoseUnit = "mmol/L" | "mg/dL";
 export type CgmReading = { t: string; v: number };
@@ -44,12 +45,53 @@ export type ParseResult =
   | { ok: false; error: string; rowDiagnostics?: CgmRowDiagnostics };
 export const CGM_METHOD = "symphony-cgm-v1";
 export const CGM_RANGE = { low: 3.9, high: 10, veryHigh: 13.9 };
+export type CgmTimeOptions = {
+  timeZone?: string;
+  repeatedTimePolicy?: "reject" | "earlier" | "later";
+};
 
 export function parseCgmCsv(
   text: string,
   selectedUnit?: GlucoseUnit,
+  timeOptions: CgmTimeOptions = {},
 ): ParseResult {
   try {
+    const zone = timeOptions.timeZone?.trim();
+    const repeatedTimePolicy = timeOptions.repeatedTimePolicy ?? "reject";
+    if (!zone && timeOptions.repeatedTimePolicy !== undefined)
+      return {
+        ok: false,
+        error:
+          "Declare a source timezone before choosing a repeated-time policy.",
+      };
+    if (zone && /^[+-]/.test(zone))
+      return {
+        ok: false,
+        error:
+          "Use a named source timezone such as Asia/Shanghai or UTC, not a numeric offset. Explicit offsets in timestamps remain supported.",
+      };
+    if (!["reject", "earlier", "later"].includes(repeatedTimePolicy))
+      return {
+        ok: false,
+        error: "Choose reject, earlier or later for repeated clock times.",
+      };
+    if (zone && zone.length > 100)
+      return {
+        ok: false,
+        error: "Use a supported timezone name of at most 100 characters.",
+      };
+    let resolver: ReturnType<typeof createWallTimeResolver> | undefined;
+    if (zone) {
+      try {
+        resolver = createWallTimeResolver(zone);
+      } catch {
+        return {
+          ok: false,
+          error:
+            "Unsupported source timezone. Use a name such as America/New_York or UTC.",
+        };
+      }
+    }
     const rows = parseTable(text);
     const hi = rows.findIndex(
       (row) =>
@@ -114,9 +156,37 @@ export function parseCgmCsv(
     for (const [index, row] of dataRows.entries()) {
       // A collection date alone does not locate a CGM observation in time.
       const timestamp = row[ti];
-      const inspected = /^\d{4}-\d{2}-\d{2}$/.test(timestamp || "")
+      let inspected:
+        | { ok: true; date: Date }
+        | { ok: false; reason: CgmRowIssueCode } = /^\d{4}-\d{2}-\d{2}$/.test(
+        timestamp || "",
+      )
         ? { ok: false as const, reason: "timestamp-clock-required" as const }
         : inspectTimestamp(timestamp);
+      if (
+        resolver &&
+        timestamp &&
+        !/(Z|[+-]\d{2}:?\d{2})$/.test(timestamp) &&
+        !/^\d{4}-\d{2}-\d{2}$/.test(timestamp)
+      ) {
+        // Validate wall fields independently of the current device zone.
+        inspected = inspectTimestamp(timestamp + "Z");
+        if (inspected.ok) {
+          const candidates = resolver.candidates(timestamp);
+          inspected = !candidates.length
+            ? { ok: false, reason: "timestamp-local-gap" }
+            : candidates.length === 2 && repeatedTimePolicy === "reject"
+              ? { ok: false, reason: "timestamp-local-repeated" }
+              : {
+                  ok: true,
+                  date: new Date(
+                    candidates[
+                      repeatedTimePolicy === "later" ? candidates.length - 1 : 0
+                    ],
+                  ),
+                };
+        }
+      }
       const raw = finiteNumber(row[gi]);
       const value = raw === null ? NaN : unit === "mg/dL" ? raw / 18.0182 : raw;
       const glucoseIssue: CgmRowIssueCode | null = !row[gi]
@@ -152,8 +222,9 @@ export function parseCgmCsv(
       return {
         ok: false,
         rowDiagnostics,
-        error:
-          "No valid readings. Use unambiguous ISO dates and numeric glucose values (1–40 mmol/L or equivalent).",
+        error: rowDiagnostics.reasonCounts["timestamp-local-repeated"]
+          ? `No valid readings. ${rowDiagnostics.reasonCounts["timestamp-local-repeated"]} repeated clock-time records excluded by the selected policy. Use earlier/later only with source evidence, then preview again.`
+          : "No valid readings. Use unambiguous ISO dates and numeric glucose values (1–40 mmol/L or equivalent).",
       };
     const normalizedReadings = [...readings.values()].sort((a, b) =>
       a.t.localeCompare(b.t),
@@ -169,6 +240,15 @@ export function parseCgmCsv(
         inputRepresentation: "delimited-text",
         deviceTimeZone:
           Intl.DateTimeFormat().resolvedOptions().timeZone || null,
+        ...(zone
+          ? {
+              localTimeInterpretation: {
+                origin: "user-declared" as const,
+                timeZone: zone,
+                repeatedTimePolicy,
+              },
+            }
+          : {}),
         headerRecord: hi + 1,
         counts: {
           inputRecords: dataRows.length,
@@ -196,7 +276,9 @@ export function parseCgmCsv(
               `${duplicates} duplicate timestamps replaced by the last value in the file.`,
             ]
           : []),
-        "Times display in this device's time zone; offset-free timestamps are interpreted in that zone.",
+        zone
+          ? `Offset-free timestamps use declared zone ${zone}; repeated times: ${repeatedTimePolicy}. Skipped times are excluded. Explicit offsets remain fixed. This is a source assumption, not clock verification.`
+          : "Times display in this device's time zone; offset-free timestamps are interpreted in that zone.",
       ],
     };
   } catch (e) {
@@ -210,6 +292,7 @@ export function parseCgmCsv(
 export async function parseCgmXlsx(
   file: File,
   unit?: GlucoseUnit,
+  timeOptions: CgmTimeOptions = {},
 ): Promise<ParseResult> {
   const XLSX = await import("xlsx");
   const wb = XLSX.read(await file.arrayBuffer(), {
@@ -221,6 +304,7 @@ export async function parseCgmXlsx(
   const parsed = parseCgmCsv(
     XLSX.utils.sheet_to_csv(sheet, { dateNF: "yyyy-mm-dd hh:mm:ss" }),
     unit,
+    timeOptions,
   );
   return parsed.ok
     ? {

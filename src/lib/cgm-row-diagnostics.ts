@@ -20,7 +20,9 @@ export const CGM_ROW_REASONS = {
   "timestamp-unparseable":
     "The runtime cannot construct a finite date from this input.",
   "timestamp-local-gap":
-    "Offset-free wall time fails the import device's local round-trip guard (a skipped time).",
+    "Offset-free wall time is skipped in the interpreted import zone.",
+  "timestamp-local-repeated":
+    "Local clock time has two possible instants and the selected policy excludes repeated times.",
   "glucose-missing": "Glucose field is empty or absent.",
   "glucose-not-numeric": "Glucose does not parse as a finite number.",
   "glucose-out-of-bounds":
@@ -53,6 +55,7 @@ const schema = z.object({
         typeof count
       >,
     )
+    .extend({ "timestamp-local-repeated": count.default(0) })
     .strict(),
   omittedRecords: count,
   sample: z

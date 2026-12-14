@@ -29,6 +29,7 @@ import {
   computeStats,
   type CgmStored,
   type GlucoseUnit,
+  type CgmTimeOptions,
 } from "@/lib/cgm";
 import {
   parseBloodworkCsv,
@@ -53,12 +54,24 @@ export default function ImportPage() {
   const genome = useLocalData<GenomeStored>(KEYS.genome);
   const bloodwork = useLocalData<BloodworkStored>(KEYS.bloodwork);
   const [unit, setUnit] = useState<GlucoseUnit | "">("");
+  const [cgmText, setCgmText] = useState("");
+  const [sourceZone, setSourceZone] = useState("");
+  const [repeatedPolicy, setRepeatedPolicy] = useState<
+    "reject" | "earlier" | "later"
+  >("reject");
   const [pending, setPending] = useState<Pending | null>(null);
   const [busy, setBusy] = useState<Kind | null>(null);
   const [message, setMessage] = useState<{
     error: boolean;
     text: string;
   } | null>(null);
+  const timeOptions: CgmTimeOptions = sourceZone.trim()
+    ? { timeZone: sourceZone.trim(), repeatedTimePolicy: repeatedPolicy }
+    : {};
+  function invalidateCgmReview() {
+    setPending((current) => (current?.kind === "cgm" ? null : current));
+    setMessage(null);
+  }
 
   async function preview(kind: Kind, file: File) {
     setMessage(null);
@@ -72,8 +85,8 @@ export default function ImportPage() {
       const uploadedAt = new Date().toISOString();
       if (kind === "cgm") {
         const parsed = /\.xlsx?$/i.test(file.name)
-          ? await parseCgmXlsx(file, unit || undefined)
-          : parseCgmCsv(await file.text(), unit || undefined);
+          ? await parseCgmXlsx(file, unit || undefined, timeOptions)
+          : parseCgmCsv(await file.text(), unit || undefined, timeOptions);
         if (!parsed.ok) throw new Error(parsed.error);
         setPending({
           kind,
@@ -206,9 +219,11 @@ export default function ImportPage() {
             <select
               aria-label="File glucose unit"
               value={unit}
-              onChange={(event) =>
-                setUnit(event.target.value as GlucoseUnit | "")
-              }
+              disabled={busy !== null}
+              onChange={(event) => {
+                setUnit(event.target.value as GlucoseUnit | "");
+                invalidateCgmReview();
+              }}
               className="mt-1 w-full rounded-lg border-cream-300 text-caption"
             >
               <option value="">Read from column header</option>
@@ -270,6 +285,123 @@ export default function ImportPage() {
         </ImportCard>
       </div>
 
+      <Card>
+        <p className="text-micro uppercase tracking-widest text-copper-700">
+          Glucose / Clock interpretation
+        </p>
+        <h3 className="font-serif text-title mt-1">Review the source clock</h3>
+        <p className="text-caption text-stone-600 mt-2 max-w-3xl">
+          For timestamps without an offset, declare the timezone used by the
+          source export. Explicit Z or numeric offsets remain fixed. This
+          assumption does not verify a source clock.
+        </p>
+        <div className="grid md:grid-cols-2 gap-4 mt-4">
+          <label className="block text-caption text-stone-600">
+            Source timezone (optional)
+            <input
+              aria-describedby="source-zone-help"
+              className="mt-1 w-full rounded-xl border-cream-300 text-caption"
+              placeholder="e.g. America/New_York"
+              value={sourceZone}
+              disabled={busy !== null}
+              onChange={(e) => {
+                setSourceZone(e.target.value);
+                setRepeatedPolicy("reject");
+                invalidateCgmReview();
+              }}
+            />
+          </label>
+          <label className="block text-caption text-stone-600">
+            Repeated clock times
+            <select
+              aria-describedby="source-zone-help"
+              className="mt-1 w-full rounded-xl border-cream-300 text-caption"
+              disabled={busy !== null || !sourceZone.trim()}
+              value={sourceZone.trim() ? repeatedPolicy : "device"}
+              onChange={(e) => {
+                setRepeatedPolicy(
+                  e.target.value as "reject" | "earlier" | "later",
+                );
+                invalidateCgmReview();
+              }}
+            >
+              {!sourceZone.trim() && (
+                <option value="device">Device behavior: earlier instant</option>
+              )}
+              <option value="reject">
+                Exclude repeated times (default for declared zones)
+              </option>
+              <option value="earlier">Use the earlier instant</option>
+              <option value="later">Use the later instant</option>
+            </select>
+          </label>
+        </div>
+        <p id="source-zone-help" className="text-micro text-stone-600 mt-3">
+          Leave the zone blank to keep this device's existing interpretation,
+          including its earlier-instant choice for repeated times. In a declared
+          zone, skipped times are always excluded. Use earlier/later only when
+          supported by the source export. Changes to these controls clear the
+          pending CGM preview.
+        </p>
+      </Card>
+
+      <Card>
+        <h3 className="font-serif text-title">Paste a CGM CSV export</h3>
+        <p className="text-caption text-stone-600 mt-2">
+          Uses the same unit and clock settings as file imports. Preview before
+          saving. The source is labelled pasted-cgm.csv; keep the original
+          export.
+        </p>
+        <label className="block text-caption text-stone-600 mt-4">
+          CGM CSV text
+          <textarea
+            rows={5}
+            disabled={busy !== null}
+            value={cgmText}
+            className="mt-1 w-full rounded-xl border-cream-300 font-mono text-micro"
+            placeholder="timestamp,glucose_mmol_l…"
+            onChange={(e) => {
+              setCgmText(e.target.value);
+              invalidateCgmReview();
+            }}
+          />
+        </label>
+        <button
+          className={`${button} mt-3 disabled:opacity-40`}
+          disabled={busy !== null || !cgmText.trim()}
+          onClick={() => {
+            setPending(null);
+            setMessage(null);
+            try {
+              if (
+                new TextEncoder().encode(cgmText).byteLength >
+                30 * 1024 * 1024
+              )
+                throw Error("Use CSV text under 30 MB.");
+              const parsed = parseCgmCsv(
+                cgmText,
+                unit || undefined,
+                timeOptions,
+              );
+              if (!parsed.ok) throw Error(parsed.error);
+              setPending({
+                kind: "cgm",
+                data: cgmImportData(parsed, "pasted-cgm.csv"),
+                warnings: parsed.warnings,
+              });
+            } catch (e) {
+              setMessage({
+                error: true,
+                text:
+                  e instanceof Error ? e.message : "Unable to parse CSV text.",
+              });
+            }
+          }}
+        >
+          Preview pasted CGM
+        </button>
+      </Card>
+
       {busy && (
         <p role="status" className="text-body text-stone-500">
           Reading {busy} file…
@@ -282,6 +414,14 @@ export default function ImportPage() {
             {pending.data.sourceFile} · replaces your existing {pending.kind}{" "}
             dataset
           </p>
+          {pending.kind === "cgm" && (
+            <p className="text-caption text-copper-700 mt-3">
+              Clock interpretation:{" "}
+              {pending.data.timestampProvenance?.localTimeInterpretation
+                ? `${pending.data.timestampProvenance.localTimeInterpretation.timeZone} · repeated times: ${pending.data.timestampProvenance.localTimeInterpretation.repeatedTimePolicy}`
+                : "Import device zone · legacy earlier-instant behavior"}
+            </p>
+          )}
           <ul className="my-4 space-y-1 text-caption text-stone-600 list-disc pl-5">
             {pending.warnings.map((warning) => (
               <li key={warning}>{warning}</li>
