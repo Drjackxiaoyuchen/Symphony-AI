@@ -1,5 +1,7 @@
 # CGM rejected-record diagnostics v1
 
+2026-12-14 additive extension: `timestamp-local-repeated` records exclusions under a declared zone's default reject policy. Old metadata missing only this newly introduced count reads as zero without modifying storage. See [source-clock method](cgm-source-zone-v1.md); historical validation below describes the original release.
+
 Access/research date: 2026-12-10. Method: `symphony-cgm-row-diagnostics-v1`.
 
 New CGM imports explain excluded records in personal report JSON. The CSV/TSV parser, Excel projection, shared reviewed-import constructor, local storage object and `createReport` all carry the same diagnostic data. The existing Import interface still shows its aggregate warning/error; this revision does not introduce a row-inspection GUI. It does not rewrite existing stored data.

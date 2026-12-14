@@ -99,12 +99,22 @@ export function CgmSourceReview({ data }: { data: CgmReport | null }) {
               <Context label="Source file" value={data.source.filename} />
               <Context
                 label="Recorded import zone"
-                value={p?.deviceTimeZone || "Not recorded"}
+                value={
+                  p?.localTimeInterpretation?.timeZone ||
+                  p?.deviceTimeZone ||
+                  "Not recorded"
+                }
               />
               <Context
                 label="Report display zone"
                 value={Intl.DateTimeFormat().resolvedOptions().timeZone}
               />
+              {p?.localTimeInterpretation && (
+                <Context
+                  label="Declared repeated-time policy"
+                  value={p.localTimeInterpretation.repeatedTimePolicy}
+                />
+              )}
             </dl>
             <dl className="mt-5 grid !grid-cols-2 gap-3 lg:!grid-cols-4">
               <Count

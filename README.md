@@ -8,7 +8,15 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI glucose workspace — proposed UI with synthetic data](docs/screenshots/symphony-glucose-overview-2026-11-19.jpg)
 
-## Latest revision for UI review — 2026-12-01
+## Latest revision for UI review — 2026-12-14
+
+**CGM import now lets you review the source clock.** Declare an optional source timezone, exclude repeated clock times by default, or explicitly choose an earlier/later occurrence with source evidence. Paste a CSV, preview the interpreted UTC readings, then save. Reports preserves the declared zone/policy separately from the display zone and exposes rejected rows and hypothetical comparisons. The existing copper/ivory scheme is retained.
+
+![Symphony AI source review — proposed UI with invented readings](docs/screenshots/symphony-source-clock-report-desktop-2026-12-14.jpg)
+
+Open **Import Data → Review the source clock → Paste a CGM CSV export**. See [methods, references and limits](docs/methods/cgm-source-zone-v1.md), [independent Python reference outcomes](docs/validation/cgm-source-zone-reference-2026-12-14.json) and [mobile source controls](docs/screenshots/symphony-source-clock-mobile-2026-12-14.jpg). All 264 tests, typecheck and production build pass; 210 policy outcomes agree with independent Python/ZoneInfo. This records a source assumption, not clock verification. Existing stored readings remain unchanged. **UI acceptance remains with the user; PR #12's native file-save/open gate remains pending.**
+
+## Patient-namespace revision — 2026-12-01
 
 **Person notebooks now explain cross-import Patient identity compatibility.** A source preview compares the complete incoming URI with saved structured sources, showing the declared service base and logical ID. Reused short IDs across bases, different local IDs and distinct opaque identifiers remain held. Valid parsed reports can be inspected while held, and a local identity-only JSON audit preserves the method, exact comparison inputs and their SHA-256 fingerprint.
 

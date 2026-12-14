@@ -1,5 +1,7 @@
 # CGM local-time candidate audit v1
 
+2026-12-14 extension: the audit uses a captured user-declared source zone when present, otherwise the captured import-device zone. The candidate resolver is shared with declared-zone import; see [source-clock method](cgm-source-zone-v1.md). Historical device-only validation below remains scoped to its original release.
+
 Research/access date: 2026-12-11. Method: `symphony-cgm-local-time-audit-v1`.
 
 Personal report v2 now adds `cgm.localTimeAudit`. It identifies retained offset-free readings whose wall-clock text maps to two possible instants in the **recorded import device zone**, or whose stored instant does not match that zone's current rules. The source zone remains an unverified assumption. No stored readings, import choices, estimators or rendered interface are changed. This is a timestamp-quality audit; it does not resolve folds or introduce an analysis-zone selector.

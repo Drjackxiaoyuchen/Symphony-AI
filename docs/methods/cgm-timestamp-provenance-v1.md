@@ -1,5 +1,7 @@
 # CGM timestamp provenance v1
 
+2026-12-14 additive extension: new imports may capture `localTimeInterpretation` for a declared source zone/policy while retaining the actual `deviceTimeZone`. See [source-clock method and compatibility limits](cgm-source-zone-v1.md). The historical implementation/validation below describes the original device-only release.
+
 Implemented and checked 2026-12-09 from main `475539a42fbf13541f7792c15b5b748a317b97f0`. This extends the [timestamp validity gates](timestamp-validation-v1.md) with local import receipts and a reproducible report audit. It does not change the glucose estimator or resolve the pending PR #12 browser handoff.
 
 ## Recorded inputs and interpretation

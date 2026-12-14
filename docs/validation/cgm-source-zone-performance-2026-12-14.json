@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-14",
+  "syntheticOnly": true,
+  "runtime": {
+    "node": "24.7.0",
+    "icu": "77.1",
+    "tz": "2025a",
+    "deviceZone": "Asia/Shanghai"
+  },
+  "recipe": {
+    "inputRecords": 8640,
+    "spacingMinutes": 5,
+    "wallStart": "2026-11-01T00:00:00",
+    "glucoseMmolL": 6,
+    "declaredSourceZone": "America/New_York",
+    "csvSha256": "79eddb0e7d798b9ce679c6133de0717e712179446198953ae962f34556e7ef09"
+  },
+  "runs": [
+    {
+      "policy": "reject",
+      "retained": 8628,
+      "repeatedHeld": 12,
+      "storedSourceUnchanged": true,
+      "summaryMatchesExistingEstimator": true,
+      "summary": {
+        "avg": 6,
+        "tir": 100,
+        "low": 0,
+        "veryLow": 0,
+        "high": 0,
+        "veryHigh": 0,
+        "min": 6,
+        "max": 6,
+        "cv": 0,
+        "coverage": 99.72260748959778,
+        "observedMinutes": 43140,
+        "elapsedMinutes": 43260,
+        "cadence": 5,
+        "count": 8628,
+        "days": 31,
+        "start": "2026-11-01T04:00:00.000Z",
+        "end": "2026-12-01T04:55:00.000Z",
+        "gmi": 5.895972064
+      },
+      "descriptiveTimingMilliseconds": {
+        "parse": 102.571417,
+        "report": 355.962042
+      }
+    },
+    {
+      "policy": "earlier",
+      "retained": 8640,
+      "repeatedHeld": 0,
+      "storedSourceUnchanged": true,
+      "summaryMatchesExistingEstimator": true,
+      "summary": {
+        "avg": 6,
+        "tir": 100,
+        "low": 0,
+        "veryLow": 0,
+        "high": 0,
+        "veryHigh": 0,
+        "min": 6,
+        "max": 6,
+        "cv": 0,
+        "coverage": 99.86130374479889,
+        "observedMinutes": 43200,
+        "elapsedMinutes": 43260,
+        "cadence": 5,
+        "count": 8640,
+        "days": 31,
+        "start": "2026-11-01T04:00:00.000Z",
+        "end": "2026-12-01T04:55:00.000Z",
+        "gmi": 5.895972064
+      },
+      "descriptiveTimingMilliseconds": {
+        "parse": 144.330334,
+        "report": 351.83212500000013
+      }
+    },
+    {
+      "policy": "later",
+      "retained": 8640,
+      "repeatedHeld": 0,
+      "storedSourceUnchanged": true,
+      "summaryMatchesExistingEstimator": true,
+      "summary": {
+        "avg": 6,
+        "tir": 100,
+        "low": 0,
+        "veryLow": 0,
+        "high": 0,
+        "veryHigh": 0,
+        "min": 6,
+        "max": 6,
+        "cv": 0,
+        "coverage": 99.86130374479889,
+        "observedMinutes": 43200,
+        "elapsedMinutes": 43260,
+        "cadence": 5,
+        "count": 8640,
+        "days": 31,
+        "start": "2026-11-01T04:00:00.000Z",
+        "end": "2026-12-01T04:55:00.000Z",
+        "gmi": 5.895972064
+      },
+      "descriptiveTimingMilliseconds": {
+        "parse": 185.44783400000006,
+        "report": 266.259
+      }
+    }
+  ],
+  "limits": "One descriptive local run; not a browser latency, memory or storage-quota guarantee, or an independent estimator validation."
+}
