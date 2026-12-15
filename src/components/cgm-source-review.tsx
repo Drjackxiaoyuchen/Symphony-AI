@@ -106,8 +106,8 @@ export function CgmSourceReview({ data }: { data: CgmReport | null }) {
                 }
               />
               <Context
-                label="Report display zone"
-                value={Intl.DateTimeFormat().resolvedOptions().timeZone}
+                label="CGM report zone"
+                value={data.analysisContext.timeZone}
               />
               {p?.localTimeInterpretation && (
                 <Context

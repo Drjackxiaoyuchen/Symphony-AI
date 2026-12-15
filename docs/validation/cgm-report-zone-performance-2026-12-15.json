@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-15",
+  "syntheticOnly": true,
+  "runtime": {
+    "node": "24.7.0",
+    "icu": "77.1",
+    "tz": "2025a",
+    "deviceZone": "Asia/Shanghai"
+  },
+  "recipe": {
+    "readings": 8640,
+    "spacingMinutes": 5,
+    "startUtc": "2026-11-01T00:00:00.000Z",
+    "csvSha256": "c761fb4836a8d24c0a08eb1c2f6fca54abcfd40e4f486469fb0ca15170542716"
+  },
+  "timings": [
+    {
+      "zone": "America/New_York",
+      "milliseconds": 247.094917,
+      "readings": 8640,
+      "representedDays": 31,
+      "mean": 7.5,
+      "tir": 75
+    },
+    {
+      "zone": "UTC",
+      "milliseconds": 234.67762499999998,
+      "readings": 8640,
+      "representedDays": 30,
+      "mean": 7.5,
+      "tir": 75
+    }
+  ],
+  "limits": "One descriptive Node run, not a browser latency, memory, storage quota or clinical performance guarantee."
+}

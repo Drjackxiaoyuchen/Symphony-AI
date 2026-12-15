@@ -186,7 +186,7 @@ export default function GlucoseQuality({
                             setSelected({ day: row.day, hour: hour.hour });
                             onSelectDay(row.day);
                           }}
-                        className={`relative h-8 w-full min-w-[22px] rounded-md border transition-colors ${selectedCell ? "border-copper-700 ring-2 ring-copper-700 ring-offset-1" : "border-transparent"} ${missing ? "audit-missing" : ""}`}
+                          className={`relative h-8 w-full min-w-[22px] rounded-md border transition-colors ${selectedCell ? "border-copper-700 ring-2 ring-copper-700 ring-offset-1" : "border-transparent"} ${missing ? "audit-missing" : ""}`}
                           style={
                             missing
                               ? {}
@@ -201,7 +201,9 @@ export default function GlucoseQuality({
                     );
                   })}
                   <td className="pl-3 text-right tabular-nums font-medium text-stone-600">
-                    {row.calendarCoverage.toFixed(0)}%
+                    {row.calendarCoverage === null
+                      ? "Not applicable"
+                      : `${row.calendarCoverage.toFixed(0)}%`}
                   </td>
                 </tr>
               ))}

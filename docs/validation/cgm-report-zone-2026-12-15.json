@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-15",
+  "product": "Symphony AI",
+  "syntheticOnly": true,
+  "baseCommit": "8171c4dcd72cebf6e2ca397c92fe0135a7d58319",
+  "branch": "codex/cgm-report-zone",
+  "change": "Reviewed report-scoped named CGM timezone, hourly sample preview, named-zone support calendar and explicit JSON/CSV context within the existing visual scheme.",
+  "automated": {
+    "tests": {
+      "passed": 272,
+      "failed": 0,
+      "prior": 264,
+      "new": 8
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "independentReference": {
+      "cases": 10,
+      "sourceZones": 8,
+      "deviceZones": 2,
+      "checks": 20,
+      "passed": 20,
+      "artifact": "cgm-report-zone-reference-2026-12-15.json"
+    },
+    "performance": "cgm-report-zone-performance-2026-12-15.json"
+  },
+  "browser": {
+    "origin": "http://127.0.0.1:3134",
+    "browser": "Connected native Chrome",
+    "input": "Four invented explicit-UTC rows pasted, previewed and saved through actual Import UI",
+    "verified": [
+      "New York report combines two 01:00 samples; UTC separates them",
+      "New York shows one represented date, UTC two",
+      "Mean 8 mmol/L and TIR 75% are unchanged",
+      "Source New York/reject receipt and four retained observations stay fixed",
+      "Pending/invalid timezone edits disable full JSON, print and both CGM CSV buttons",
+      "Invalid named zone shows an error; device reset and reload keep saved data and restore device calendar",
+      "Final build reloaded after mobile field correction",
+      "Native disclosure, keyboard table focus and ArrowRight movement to 40 px observed"
+    ],
+    "layout": [
+      {
+        "viewport": 1728,
+        "clientWidth": 1723,
+        "scrollWidth": 1723
+      },
+      {
+        "viewport": 390,
+        "clientWidth": 385,
+        "scrollWidth": 385,
+        "fieldWidth": 303,
+        "tableClient": 301,
+        "tableScroll": 480
+      },
+      {
+        "viewport": 320,
+        "clientWidth": 315,
+        "scrollWidth": 315,
+        "fieldWidth": 233
+      }
+    ],
+    "notVerified": [
+      "Native export file save and opening",
+      "Full screen-reader coverage",
+      "Print/PDF output",
+      "Browser file-chooser import",
+      "User visual acceptance"
+    ],
+    "viewportReset": true
+  },
+  "screenshots": {
+    "symphony-report-zone-320-2026-12-15.jpg": {
+      "bytes": 33971,
+      "sha256": "dca904e21bee1d3a4c21a4b801c4f359653cd449c4d98db69d232e2b92049e49"
+    },
+    "symphony-report-zone-desktop-2026-12-15.jpg": {
+      "bytes": 108463,
+      "sha256": "651997abb432f1b82167ba71d2c0954182ed9a7f06fb715d0e8281aeef0cd6da"
+    },
+    "symphony-report-zone-mobile-2026-12-15.jpg": {
+      "bytes": 43994,
+      "sha256": "a39e5346ba38aed20406bf5bee0992075ab19662982ed994cb3b3e104b2890b5"
+    }
+  },
+  "visualAcceptance": "pending explicit user feedback",
+  "preserved": {
+    "originalCheckout": "codex/cgm-cadence-review at c032dcc075e6759c6174e283421bfa3f4963703e",
+    "storedRecordsChanged": false,
+    "sourceInterpretationChanged": false,
+    "absoluteDurationEstimatorChanged": false,
+    "newDependencies": false,
+    "privateHealthDataReadOrUploaded": false
+  },
+  "limits": [
+    "CGM Reports visit only; reload/navigation resets to device default",
+    "Host Intl rules; no bundled/import-time tzdb version",
+    "Named-zone transition probes assume at most one offset change per absolute hour; equal-endpoint excursions are undetectable",
+    "Selected second-grid references are not exhaustive zone conformance or clinical validation",
+    "Hourly percentiles are unweighted observed samples, not missing-data correction or iglu estimator reproduction",
+    "PR #12 native file-save/open and combined cadence validation remain pending"
+  ],
+  "next": "Reviewed zone propagation through Glucose day selection, charts, meal anchors and scoped outputs; retain PR #12 manual export gate."
+}

@@ -42,3 +42,6 @@ Example: W=120 min, O=60 min, I=30 min gives observed TIR 50% and full-window bo
 `tests/cgm-quality.test.ts` checks exact algebraic endpoints and all integer-minute completions, conservation against the summary support model, range thresholds, fully missing dates, midnight splitting, an independent minute-grid oracle for irregular/gapped sampling, New York's 23/25-hour days, Lord Howe's 23.5/24.5-hour days, detail truncation, null preservation, CSV and JSON provenance.
 
 The browser review uses a deterministic **synthetic** 14-day fixture, desktop/mobile layouts and keyboard-operable inspection. These checks validate implementation properties, not clinical performance or equivalence to iglu. Independent package comparison, user-confirmed cadence and a report-level time-zone selector remain next work. No forecasting model is installed.
+
+
+2026-12-15 extension: explicit named-zone report analysis uses a separately tagged calendar partition and nullable ratios for skipped civil dates. The original default-device method above is preserved. See [CGM report calendar](cgm-report-zone-v1.md) for the new scope and independent reference validation.

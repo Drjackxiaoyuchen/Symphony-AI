@@ -1,3 +1,4 @@
+import { createZonedClock } from "./zoned-calendar";
 import {
   CGM_METHOD,
   buildAgp,
@@ -91,7 +92,13 @@ export function createReport(
     assignments?: Ledger<RecordAssignment> | null;
   },
   generatedAt = new Date().toISOString(),
+  options: { cgmTimeZone?: string } = {},
 ) {
+  const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const zone =
+    options.cgmTimeZone === undefined
+      ? deviceZone
+      : createZonedClock(options.cgmTimeZone).timeZone;
   const cgm = data.cgm?.readings?.length ? data.cgm : null;
   const timestampAudit = cgm ? auditCgmTimestamps(cgm) : null;
   const foldReview = cgm
@@ -126,6 +133,18 @@ export function createReport(
             originalUnit: cgm.unit,
           },
           normalizedUnit: "mmol/L",
+          analysisContext: {
+            method: "symphony-cgm-report-zone-v1",
+            timeZone: zone,
+            requestedTimeZone: options.cgmTimeZone ?? null,
+            deviceTimeZone: deviceZone,
+            selection:
+              options.cgmTimeZone === undefined
+                ? "device-default"
+                : "report-choice",
+            scope:
+              "CGM report calendar grouping and display only; source instants, source audits, absolute-duration summaries, and other workspace views are unchanged. Host Intl rules; no bundled/import-time tzdb version.",
+          },
           timestampAudit: timestampAudit!,
           rowDiagnostics: auditCgmRowDiagnostics(cgm, timestampAudit!),
           localTimeAudit: foldReview!.localTimeAudit,
@@ -136,13 +155,13 @@ export function createReport(
             "Coverage denominator: first reading to last reading plus one sensor interval; longer gaps are missing.",
             "Ranges (mmol/L): <3; 3–<3.9; 3.9–10; >10–13.9; >13.9.",
             "GMI reported only with ≥14 elapsed days and ≥70% observed coverage; not a laboratory HbA1c result.",
-            "Hourly profile: unweighted sample percentiles in the report's device time zone; no interpolation.",
+            `Hourly profile: unweighted sample percentiles in CGM report zone ${zone}; no interpolation.`,
             "Quality audit: actual civil-day/hour durations, including missing days and daylight-saving transitions; hourly detail limited to the latest 366 calendar days.",
             "Missing-time TIR bounds: [I/W, (I+W-O)/W] × 100, conditional on declared sensor support; not confidence intervals or bias correction.",
           ],
-          summary: computeStats(cgm.readings),
-          hourlyProfile: buildAgp(cgm.readings),
-          qualityAudit: buildCgmQuality(cgm.readings),
+          summary: computeStats(cgm.readings, options.cgmTimeZone),
+          hourlyProfile: buildAgp(cgm.readings, options.cgmTimeZone),
+          qualityAudit: buildCgmQuality(cgm.readings, options.cgmTimeZone),
           warnings: cgm.warnings || [],
           readings: validReadings(cgm.readings),
         }
@@ -308,4 +327,35 @@ export function createReport(
       })),
     },
   };
+}
+
+export function cgmHourlyCsvRows(
+  cgm: NonNullable<ReturnType<typeof createReport>["cgm"]>,
+): unknown[][] {
+  return [
+    [
+      "hour",
+      "readings",
+      "days",
+      "p05",
+      "p25",
+      "median",
+      "p75",
+      "p95",
+      "time_zone",
+      "calendar_method",
+    ],
+    ...cgm.hourlyProfile.map((r) => [
+      r.hour,
+      r.n,
+      r.days,
+      r.p05,
+      r.p25,
+      r.median,
+      r.p75,
+      r.p95,
+      cgm.analysisContext.timeZone,
+      cgm.qualityAudit?.method ?? null,
+    ]),
+  ];
 }

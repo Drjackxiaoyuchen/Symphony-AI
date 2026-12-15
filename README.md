@@ -8,7 +8,15 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI glucose workspace — proposed UI with synthetic data](docs/screenshots/symphony-glucose-overview-2026-11-19.jpg)
 
-## Latest revision for UI review — 2026-12-14
+## Latest revision for UI review — 2026-12-15
+
+**Reports now lets you choose the CGM calendar timezone.** Apply a named zone, preview hourly sample groups and preserve the choice in JSON/hourly CSV. Calendar dates and hourly memberships change; saved instants and duration-weighted mean/TIR stay fixed. Invalid or pending edits hold export buttons. The existing visual scheme is retained, with a full-width mobile field and a scrollable sample table.
+
+![Symphony AI report calendar — proposed UI with invented readings](docs/screenshots/symphony-report-zone-desktop-2026-12-15.jpg)
+
+Open **Reports & Export → Choose the report timezone**. See [methods, references and limits](docs/methods/cgm-report-zone-v1.md), [independent Python references](docs/validation/cgm-report-zone-reference-2026-12-15.json) and [mobile preview](docs/screenshots/symphony-report-zone-mobile-2026-12-15.jpg). All 272 tests, typecheck and production build pass. This choice applies to the current Reports visit; other workspace calendars retain their existing behavior. **UI acceptance and PR #12's native file-save/open check remain pending.**
+
+## Source-clock revision — 2026-12-14
 
 **CGM import now lets you review the source clock.** Declare an optional source timezone, exclude repeated clock times by default, or explicitly choose an earlier/later occurrence with source evidence. Paste a CSV, preview the interpreted UTC readings, then save. Reports preserves the declared zone/policy separately from the display zone and exposes rejected rows and hypothetical comparisons. The existing copper/ivory scheme is retained.
 

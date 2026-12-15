@@ -1,3 +1,4 @@
+import { zonedHourSlices, ZONED_CALENDAR_METHOD } from "./zoned-calendar";
 import { cgmExposure, CGM_RANGE, type CgmReading } from "./cgm";
 import { localDay } from "./tabular";
 
@@ -20,7 +21,7 @@ export type CoverageCell = {
 };
 export type CoverageDay = Omit<CoverageCell, "hour" | "start" | "end"> & {
   day: string;
-  calendarCoverage: number;
+  calendarCoverage: number | null;
   hours: CoverageCell[];
 };
 
@@ -86,7 +87,7 @@ function finish<
  * a column with their actual duration; skipped hours have zero duration.
  * No interpolation, gap filling, sample-count coverage, or treatment inference.
  */
-export function buildCgmQuality(input: CgmReading[]) {
+export function buildCgmQuality(input: CgmReading[], timeZone?: string) {
   const exposure = cgmExposure(input);
   if (!exposure) return null;
   const { readings, cadence, weights, cadenceInferred } = exposure;
@@ -111,45 +112,78 @@ export function buildCgmQuality(input: CgmReading[]) {
 
   const days: CoverageDay[] = [];
   const slices: { start: number; end: number; cell: CoverageCell }[] = [];
-  for (let date = new Date(detailStart); date <= last; ) {
-    const nextDay = new Date(date);
-    nextDay.setDate(nextDay.getDate() + 1);
-    const day: CoverageDay = {
-      day: localDay(date),
-      calendarCoverage: 0,
-      calendarMinutes: 0,
-      windowMinutes: 0,
-      observedMinutes: 0,
-      inRangeMinutes: 0,
-      glucoseMinutes: 0,
-      mean: null,
-      tir: null,
-      coverage: null,
-      hours: Array.from({ length: 24 }, (_, hour) => emptyCell(hour)),
-    };
-    // At most one absolute hour per step also handles a repeated civil hour.
-    for (let cursor = date.getTime(); cursor < nextDay.getTime(); ) {
-      const wallEnd = new Date(cursor);
-      wallEnd.setMinutes(60, 0, 0);
-      const stop = Math.min(
-        wallEnd.getTime(),
-        cursor + 60 * MINUTE,
-        nextDay.getTime(),
-      );
-      const cell = day.hours[new Date(cursor).getHours()];
-      cell.calendarMinutes += (stop - cursor) / MINUTE;
-      const a = Math.max(cursor, start),
-        b = Math.min(stop, end);
-      if (b > a) {
-        cell.windowMinutes += (b - a) / MINUTE;
-        cell.start ??= new Date(a).toISOString();
-        cell.end = new Date(b).toISOString();
-        slices.push({ start: a, end: b, cell });
-      }
-      cursor = stop;
+  const named = timeZone
+    ? zonedHourSlices(start, end, timeZone, MAX_AUDIT_DAYS)
+    : null;
+  if (named) {
+    for (const row of named.days) {
+      const hours = row.hours.map((h) => {
+        const cell = emptyCell(h.hour);
+        cell.calendarMinutes = h.calendarMinutes;
+        for (const slice of h.slices) {
+          cell.windowMinutes += (slice.end - slice.start) / MINUTE;
+          cell.start ??= new Date(slice.start).toISOString();
+          cell.end = new Date(slice.end).toISOString();
+          slices.push({ ...slice, cell });
+        }
+        return cell;
+      });
+      days.push({
+        day: row.day,
+        calendarCoverage: null,
+        calendarMinutes: 0,
+        windowMinutes: 0,
+        observedMinutes: 0,
+        inRangeMinutes: 0,
+        glucoseMinutes: 0,
+        mean: null,
+        tir: null,
+        coverage: null,
+        hours,
+      });
     }
-    days.push(day);
-    date = nextDay;
+    slices.sort((a, b) => a.start - b.start);
+  } else {
+    for (let date = new Date(detailStart); date <= last; ) {
+      const nextDay = new Date(date);
+      nextDay.setDate(nextDay.getDate() + 1);
+      const day: CoverageDay = {
+        day: localDay(date),
+        calendarCoverage: 0,
+        calendarMinutes: 0,
+        windowMinutes: 0,
+        observedMinutes: 0,
+        inRangeMinutes: 0,
+        glucoseMinutes: 0,
+        mean: null,
+        tir: null,
+        coverage: null,
+        hours: Array.from({ length: 24 }, (_, hour) => emptyCell(hour)),
+      };
+      // At most one absolute hour per step also handles a repeated civil hour.
+      for (let cursor = date.getTime(); cursor < nextDay.getTime(); ) {
+        const wallEnd = new Date(cursor);
+        wallEnd.setMinutes(60, 0, 0);
+        const stop = Math.min(
+          wallEnd.getTime(),
+          cursor + 60 * MINUTE,
+          nextDay.getTime(),
+        );
+        const cell = day.hours[new Date(cursor).getHours()];
+        cell.calendarMinutes += (stop - cursor) / MINUTE;
+        const a = Math.max(cursor, start),
+          b = Math.min(stop, end);
+        if (b > a) {
+          cell.windowMinutes += (b - a) / MINUTE;
+          cell.start ??= new Date(a).toISOString();
+          cell.end = new Date(b).toISOString();
+          slices.push({ start: a, end: b, cell });
+        }
+        cursor = stop;
+      }
+      days.push(day);
+      date = nextDay;
+    }
   }
 
   let sliceIndex = 0;
@@ -177,12 +211,15 @@ export function buildCgmQuality(input: CgmReading[]) {
       day.inRangeMinutes += cell.inRangeMinutes;
       day.glucoseMinutes += cell.glucoseMinutes;
     }
-    day.calendarCoverage = (100 * day.observedMinutes) / day.calendarMinutes;
+    day.calendarCoverage = day.calendarMinutes
+      ? (100 * day.observedMinutes) / day.calendarMinutes
+      : null;
     return finish(day);
   });
   return {
-    method: CGM_QUALITY_METHOD,
-    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    method: named ? ZONED_CALENDAR_METHOD : CGM_QUALITY_METHOD,
+    timeZone:
+      named?.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
     cadenceMinutes: cadence,
     cadenceInferred,
     start: new Date(start).toISOString(),
@@ -192,7 +229,7 @@ export function buildCgmQuality(input: CgmReading[]) {
     inRangeMinutes,
     bounds: rangeBounds(inRangeMinutes, observedMinutes, windowMinutes)!,
     detailStart: detailDays[0].day,
-    detailTruncated: detailStart > first,
+    detailTruncated: named?.detailTruncated ?? detailStart > first,
     maxDetailDays: MAX_AUDIT_DAYS,
     days: detailDays,
   };
