@@ -58,7 +58,7 @@ test("hourly exposure reconciles with the full-upload support model and threshol
   );
   close(q.days[0].hours[0].mean!, stats.avg);
   close(q.days[0].hours[0].tir!, stats.tir);
-  close(q.days[0].calendarCoverage, (100 * 30) / 1440);
+  close(q.days[0].calendarCoverage!, (100 * 30) / 1440);
   assert.equal(q.days[0].hours[1].coverage, null); // outside the record window
 });
 
@@ -187,7 +187,7 @@ test("DST skipped/repeated hours use true minutes, including half-hour transitio
     assert.equal(q.days.length, 1, example.tz);
     close(q.days[0].calendarMinutes, example.duration);
     close(q.days[0].observedMinutes, example.duration);
-    close(q.days[0].calendarCoverage, 100);
+    close(q.days[0].calendarCoverage!, 100);
     close(q.days[0].hours[example.hour].calendarMinutes, example.hourMinutes);
     close(q.days[0].hours[example.hour].observedMinutes, example.hourMinutes);
   }

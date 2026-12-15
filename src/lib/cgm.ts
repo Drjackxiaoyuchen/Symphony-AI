@@ -1,3 +1,4 @@
+import { createZonedClock } from "./zoned-calendar";
 import {
   finiteNumber,
   headerKey,
@@ -365,10 +366,12 @@ export function validReadings(readings: CgmReading[]): CgmReading[] {
 
 export function dailyReadings(
   readings: CgmReading[],
+  timeZone?: string,
 ): Map<string, CgmReading[]> {
   const groups = new Map<string, CgmReading[]>();
+  const clock = timeZone ? createZonedClock(timeZone) : null;
   for (const r of validReadings(readings)) {
-    const key = localDay(new Date(r.t));
+    const key = clock ? clock.at(Date.parse(r.t)).day : localDay(new Date(r.t));
     groups.set(key, [...(groups.get(key) || []), r]);
   }
   return groups;
@@ -413,7 +416,7 @@ export function cgmExposure(input: CgmReading[]) {
   return { readings, cadence, weights, cadenceInferred: intervals.length > 0 };
 }
 
-export function computeStats(input: CgmReading[]) {
+export function computeStats(input: CgmReading[], timeZone?: string) {
   const exposure = cgmExposure(input);
   if (!exposure) return null;
   const { readings, cadence, weights } = exposure;
@@ -447,7 +450,7 @@ export function computeStats(input: CgmReading[]) {
     elapsedMinutes,
     cadence,
     count: readings.length,
-    days: dailyReadings(readings).size,
+    days: dailyReadings(readings, timeZone).size,
     start: readings[0].t,
     end: readings.at(-1)!.t,
     gmi:
@@ -457,14 +460,15 @@ export function computeStats(input: CgmReading[]) {
   };
 }
 
-export function buildAgp(readings: CgmReading[]) {
+export function buildAgp(readings: CgmReading[], timeZone?: string) {
+  const clock = timeZone ? createZonedClock(timeZone) : null;
   const bins = new Map<number, { values: number[]; days: Set<string> }>();
   for (const r of validReadings(readings)) {
     const date = new Date(r.t),
-      hour = date.getHours();
+      hour = clock ? clock.at(date.getTime()).hour : date.getHours();
     const bin = bins.get(hour) || { values: [], days: new Set<string>() };
     bin.values.push(r.v);
-    bin.days.add(localDay(date));
+    bin.days.add(clock ? clock.at(date.getTime()).day : localDay(date));
     bins.set(hour, bin);
   }
   return Array.from({ length: 24 }, (_, hour) => {

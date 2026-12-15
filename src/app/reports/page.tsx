@@ -1,6 +1,7 @@
 "use client";
+import { createZonedClock } from "@/lib/zoned-calendar";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Download,
   Printer,
@@ -17,7 +18,12 @@ import type { BloodworkStored } from "@/lib/bloodwork";
 import { useLocalData } from "@/lib/use-local-data";
 import { downloadFile } from "@/lib/download";
 import { toCsv } from "@/lib/tabular";
-import { createReport, labCsvRows, REPORT_VERSION } from "@/lib/report";
+import {
+  createReport,
+  cgmHourlyCsvRows,
+  labCsvRows,
+  REPORT_VERSION,
+} from "@/lib/report";
 import { useLedger } from "@/lib/use-ledger";
 import {
   genomeEvidenceSchema,
@@ -44,6 +50,10 @@ export default function ReportsPage() {
     genome = useLocalData<GenomeStored>(KEYS.genome),
     bloodwork = useLocalData<BloodworkStored>(KEYS.bloodwork);
   const [generatedAt, setGeneratedAt] = useState("");
+  const [zoneText, setZoneText] = useState("");
+  const [selectedZone, setSelectedZone] = useState<string | undefined>();
+  const [zoneError, setZoneError] = useState("");
+  const zonePending = zoneText.trim() !== (selectedZone ?? "");
   const records = useLedger(
     KEYS.records,
     "medical-records",
@@ -82,24 +92,49 @@ export default function ReportsPage() {
     meals = useLedger(KEYS.meals, "meals", mealSchema),
     workouts = useLedger(KEYS.workouts, "workouts", workoutSchema);
   useEffect(() => setGeneratedAt(new Date().toISOString()), []);
-  const report = createReport(
-    {
+  const report = useMemo(
+    () =>
+      createReport(
+        {
+          cgm,
+          genome,
+          bloodwork,
+          supplements: supplements.stored,
+          meals: meals.stored,
+          workouts: workouts.stored,
+          records:
+            records.error || !assignments.ready || assignments.error
+              ? null
+              : records.stored,
+          evidence: evidence.error ? null : evidence.stored,
+          medications: medications.error ? null : medications.stored,
+          family: family.error ? null : family.stored,
+          assignments: assignments.error ? null : assignments.stored,
+        },
+        generatedAt,
+        { cgmTimeZone: selectedZone },
+      ),
+    [
       cgm,
       genome,
       bloodwork,
-      supplements: supplements.stored,
-      meals: meals.stored,
-      workouts: workouts.stored,
-      records:
-        records.error || !assignments.ready || assignments.error
-          ? null
-          : records.stored,
-      evidence: evidence.error ? null : evidence.stored,
-      medications: medications.error ? null : medications.stored,
-      family: family.error ? null : family.stored,
-      assignments: assignments.error ? null : assignments.stored,
-    },
-    generatedAt,
+      generatedAt,
+      selectedZone,
+      supplements.stored,
+      meals.stored,
+      workouts.stored,
+      records.error,
+      records.stored,
+      assignments.ready,
+      assignments.error,
+      assignments.stored,
+      evidence.error,
+      evidence.stored,
+      medications.error,
+      medications.stored,
+      family.error,
+      family.stored,
+    ],
   );
   const button =
     "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 border border-cream-300 bg-white text-caption text-stone-700 disabled:opacity-40 disabled:cursor-not-allowed";
@@ -132,6 +167,7 @@ export default function ReportsPage() {
           <button
             className={`${button} !bg-copper !text-white`}
             disabled={
+              zonePending ||
               !assignments.ready ||
               !!assignments.error ||
               !records.ready ||
@@ -154,7 +190,11 @@ export default function ReportsPage() {
             <Download size={14} />
             Download full JSON report
           </button>
-          <button className={button} onClick={() => window.print()}>
+          <button
+            className={button}
+            disabled={zonePending}
+            onClick={() => window.print()}
+          >
             <Printer size={14} />
             Print / save as PDF
           </button>
@@ -166,6 +206,144 @@ export default function ReportsPage() {
           Downloads include personal health data from this browser. Save or
           share them intentionally.
         </p>
+      </Card>
+      <Card>
+        <p className="text-micro uppercase tracking-widest text-copper-700">
+          Glucose / Report calendar
+        </p>
+        <h3 className="font-serif text-title mt-1">
+          Choose the report timezone
+        </h3>
+        <p className="mt-2 text-caption text-stone-600 max-w-3xl">
+          Group CGM dates, hourly percentiles and coverage by a named timezone.
+          Saved instants and source-clock choices stay fixed. This choice
+          applies to this Reports visit; other workspace views and non-CGM
+          records keep their existing calendars.
+        </p>
+        <div className="mt-4 flex flex-wrap items-end gap-3">
+          <label className="text-caption text-stone-600 block min-w-0 w-full sm:flex-1 max-w-md">
+            CGM report timezone
+            <input
+              className="mt-1 w-full rounded-xl border-cream-300 text-caption"
+              value={zoneText}
+              placeholder="Device default, or e.g. America/New_York"
+              aria-describedby="report-zone-help"
+              onChange={(e) => {
+                setZoneText(e.target.value);
+                setZoneError("");
+              }}
+            />
+          </label>
+          <button
+            className={button}
+            onClick={() => {
+              try {
+                const next = zoneText.trim();
+                if (next) createZonedClock(next);
+                setSelectedZone(next || undefined);
+                setZoneError("");
+              } catch (e) {
+                setZoneError(
+                  e instanceof Error
+                    ? e.message
+                    : "Unable to use this timezone.",
+                );
+              }
+            }}
+          >
+            Apply report timezone
+          </button>
+          <button
+            className={button}
+            onClick={() => {
+              setZoneText("");
+              setSelectedZone(undefined);
+              setZoneError("");
+            }}
+          >
+            Use device default
+          </button>
+        </div>
+        <p id="report-zone-help" className="mt-3 text-micro text-stone-600">
+          Applied CGM zone:{" "}
+          <strong>
+            {report.cgm?.analysisContext.timeZone ?? report.timeZone}
+          </strong>{" "}
+          · {selectedZone ? "Explicit report choice" : "Device default"}.
+          Repeated hours share one column with their actual duration; skipped
+          hours contribute no duration. Overall mean and duration-weighted TIR
+          do not change.
+        </p>
+        {zonePending && (
+          <p role="status" className="mt-3 text-caption text-copper-700">
+            Timezone edit pending. The report still uses the applied zone; apply
+            a valid choice or reset before exporting.
+          </p>
+        )}
+        {report.cgm && (
+          <details className="mt-4 border-t border-cream-300 pt-2">
+            <summary className="cursor-pointer py-2 text-caption font-medium text-copper-700">
+              Preview hourly groups
+            </summary>
+            <p className="text-micro text-stone-600 my-3">
+              Sample percentiles in {report.cgm.analysisContext.timeZone}; no
+              interpolation or missing-data correction. Repeated hours are
+              combined. Empty hours are omitted here; all 24 bins remain in
+              JSON/CSV.
+            </p>
+            <div
+              role="region"
+              aria-label="CGM hourly groups"
+              tabIndex={0}
+              className="overflow-x-auto rounded-xl border border-cream-300 focus-visible:outline-offset-2"
+            >
+              <table className="w-full min-w-[480px] text-caption text-left">
+                <caption className="sr-only">
+                  CGM hourly sample groups in the applied report timezone
+                </caption>
+                <thead className="bg-cream-100">
+                  <tr>
+                    {[
+                      "Hour",
+                      "Readings",
+                      "Days",
+                      "Median (mmol/L)",
+                      "P05–P95",
+                    ].map((h) => (
+                      <th scope="col" key={h} className="px-3 py-2 font-medium">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {report.cgm.hourlyProfile
+                    .filter((r) => r.n > 0)
+                    .map((r) => (
+                      <tr key={r.hour} className="border-t border-cream-300">
+                        <th scope="row" className="px-3 py-2 font-medium">
+                          {r.hour}
+                        </th>
+                        <td className="px-3 py-2">{r.n}</td>
+                        <td className="px-3 py-2">{r.days}</td>
+                        <td className="px-3 py-2">
+                          {r.median?.toFixed(2) ?? "Not recorded"}
+                        </td>
+                        <td className="px-3 py-2">
+                          {r.p05?.toFixed(2)}–{r.p95?.toFixed(2)}
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        )}
+        {zoneError && (
+          <p role="alert" className="mt-3 text-caption text-red-700">
+            {zoneError}
+          </p>
+        )}
       </Card>
       <CgmSourceReview data={report.cgm} />
       <div className="grid lg:grid-cols-3 gap-4">
@@ -214,11 +392,17 @@ export default function ReportsPage() {
                 />
               </dl>
               <p className="text-micro text-stone-400 mt-4">
-                {new Date(report.cgm.summary.start).toLocaleString()} →{" "}
-                {new Date(report.cgm.summary.end).toLocaleString()}
+                {new Date(report.cgm.summary.start).toLocaleString(undefined, {
+                  timeZone: report.cgm.analysisContext.timeZone,
+                })}{" "}
+                →{" "}
+                {new Date(report.cgm.summary.end).toLocaleString(undefined, {
+                  timeZone: report.cgm.analysisContext.timeZone,
+                })}
               </p>
               <button
                 className={`${button} mt-4 no-print`}
+                disabled={zonePending}
                 onClick={() =>
                   downloadFile(
                     "symphony-cgm.csv",
@@ -235,31 +419,11 @@ export default function ReportsPage() {
               </button>
               <button
                 className={`${button} mt-2 no-print`}
+                disabled={zonePending}
                 onClick={() =>
                   downloadFile(
                     "symphony-hourly-profile.csv",
-                    toCsv([
-                      [
-                        "hour",
-                        "readings",
-                        "days",
-                        "p05",
-                        "p25",
-                        "median",
-                        "p75",
-                        "p95",
-                      ],
-                      ...report.cgm!.hourlyProfile.map((row) => [
-                        row.hour,
-                        row.n,
-                        row.days,
-                        row.p05,
-                        row.p25,
-                        row.median,
-                        row.p75,
-                        row.p95,
-                      ]),
-                    ]),
+                    toCsv(cgmHourlyCsvRows(report.cgm!)),
                     "text/csv",
                   )
                 }
