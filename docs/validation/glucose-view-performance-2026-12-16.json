@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-16",
+  "syntheticOnly": true,
+  "runtime": {
+    "node": "24.7.0",
+    "icu": "77.1",
+    "tz": "2025a",
+    "deviceZone": "Asia/Shanghai"
+  },
+  "recipe": {
+    "readings": 8640,
+    "spacingMinutes": 5,
+    "start": "2026-11-01T00:00:00Z",
+    "zone": "America/New_York"
+  },
+  "results": {
+    "datasetMs": 226.651125,
+    "selection100Ms": 15.058541999999989,
+    "sourceUnchanged": true,
+    "globalAnalysisReused": true
+  },
+  "limits": "One local descriptive Node run; not browser latency, memory or clinical validation."
+}

@@ -8,7 +8,15 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI glucose workspace — proposed UI with synthetic data](docs/screenshots/symphony-glucose-overview-2026-11-19.jpg)
 
-## Latest revision for UI review — 2026-12-15
+## Latest revision for UI review — 2026-12-16
+
+**Glucose now keeps dates, chart labels, meal markers and coverage on one applied viewing clock.** Choose a timezone, inspect repeated-hour offsets, and export a day with its UTC/local/source context. Numbered meal markers link to full dated cards. The existing visual scheme is retained, with refinements to mobile tooltips, date controls and navigation anchors.
+
+![Symphony AI Glucose clock — proposed UI with invented records](docs/screenshots/symphony-glucose-view-desktop-2026-12-16.jpg)
+
+All 281 tests, typecheck and production build pass; 16 fresh Python zone/device cases agree. Production import/meal restore and viewing interactions were inspected, including desktop/mobile layouts. See [method, references and validation scope](docs/methods/glucose-view-v1.md) and [mobile preview](docs/screenshots/symphony-glucose-view-mobile-2026-12-16.jpg). Choices apply to this Glucose visit; saved instants and full-record duration statistics remain unchanged. **UI acceptance remains with the user. Native file saving/opening remains unverified: the browser canceled the new CSV attempt, and PR #12's original JSON gate is still pending.**
+
+## Report-calendar revision — 2026-12-15
 
 **Reports now lets you choose the CGM calendar timezone.** Apply a named zone, preview hourly sample groups and preserve the choice in JSON/hourly CSV. Calendar dates and hourly memberships change; saved instants and duration-weighted mean/TIR stay fixed. Invalid or pending edits hold export buttons. The existing visual scheme is retained, with a full-width mobile field and a scrollable sample table.
 

@@ -1,0 +1,513 @@
+{
+  "date": "2026-12-16",
+  "syntheticOnly": true,
+  "reference": "Python datetime/ZoneInfo observation and meal calendar labels; no TypeScript-defined expected values",
+  "python": "3.13.7",
+  "databases": {
+    "America/New_York": {
+      "source": "system TZif",
+      "version": "# version 2026f-rearguard",
+      "sha256": "e9ed07d7bee0c76a9d442d091ef1f01668fee7c4f26014c0a868b19fe6c18a95"
+    },
+    "UTC": {
+      "source": "system TZif",
+      "version": "# version 2026f-rearguard",
+      "sha256": "8b85846791ab2c8a5463c83a5be3c043e2570d7448434d41398969ed47e3e6f2"
+    },
+    "Asia/Shanghai": {
+      "source": "system TZif",
+      "version": "# version 2026f-rearguard",
+      "sha256": "64ffc2e43a94435a043c040d1d3af7e92d031adc78e7737af1861baa4eeef3e6"
+    },
+    "Asia/Kathmandu": {
+      "source": "system TZif",
+      "version": "# version 2026f-rearguard",
+      "sha256": "fd1b1f79259b0abf24338611262ed7bfa8401221d6d7820586c5ec7e16cf8e83"
+    },
+    "Australia/Lord_Howe": {
+      "source": "system TZif",
+      "version": "# version 2026f-rearguard",
+      "sha256": "a323c5433991a963eb497b7da4d1d09848bf3ef5f5d64d9c9649f388e4bab9df"
+    },
+    "Pacific/Apia": {
+      "source": "system TZif",
+      "version": "# version 2026f-rearguard",
+      "sha256": "33740ab29ef943b1f55f769e13ff59a90962f5a12434209072d650e6c10abb4d"
+    },
+    "Europe/Paris": {
+      "source": "system TZif",
+      "version": "# version 2026f-rearguard",
+      "sha256": "ab77a1488a2dd4667a4f23072236e0d2845fe208405eec1b4834985629ba7af8"
+    }
+  },
+  "cases": [
+    {
+      "zone": "America/New_York",
+      "day": "2026-11-01",
+      "readings": [
+        {
+          "t": "2026-11-01T05:30:00.123Z",
+          "v": 6
+        },
+        {
+          "t": "2026-11-01T06:30:00.123Z",
+          "v": 7
+        },
+        {
+          "t": "2026-11-01T23:55:00Z",
+          "v": 8
+        },
+        {
+          "t": "2026-11-02T00:05:00Z",
+          "v": 9
+        }
+      ],
+      "meals": [
+        {
+          "id": "first-fold",
+          "at": "2026-11-01T05:30:00.123Z",
+          "status": "eaten"
+        },
+        {
+          "id": "second-fold",
+          "at": "2026-11-01T06:30:00.123Z",
+          "status": "eaten"
+        },
+        {
+          "id": "late",
+          "at": "2026-11-02T00:00:00Z",
+          "status": "eaten"
+        },
+        {
+          "id": "after-span",
+          "at": "2026-11-02T01:00:00Z",
+          "status": "eaten"
+        },
+        {
+          "id": "planned",
+          "at": "2026-11-01T06:00:00Z",
+          "status": "planned"
+        }
+      ],
+      "expected": {
+        "selectedUtc": [
+          "2026-11-01T05:30:00.123Z",
+          "2026-11-01T06:30:00.123Z",
+          "2026-11-01T23:55:00.000Z",
+          "2026-11-02T00:05:00.000Z"
+        ],
+        "selectedLocal": [
+          "2026-11-01T01:30:00.123-04:00",
+          "2026-11-01T01:30:00.123-05:00",
+          "2026-11-01T18:55:00.000-05:00",
+          "2026-11-01T19:05:00.000-05:00"
+        ],
+        "allLocal": [
+          "2026-11-01T01:30:00.123-04:00",
+          "2026-11-01T01:30:00.123-05:00",
+          "2026-11-01T18:55:00.000-05:00",
+          "2026-11-01T19:05:00.000-05:00"
+        ],
+        "representedDates": [
+          "2026-11-01"
+        ],
+        "datedMealIds": [
+          "first-fold",
+          "second-fold",
+          "late",
+          "after-span"
+        ],
+        "markerIds": [
+          "first-fold",
+          "second-fold",
+          "late"
+        ]
+      }
+    },
+    {
+      "zone": "UTC",
+      "day": "2026-11-02",
+      "readings": [
+        {
+          "t": "2026-11-01T05:30:00.123Z",
+          "v": 6
+        },
+        {
+          "t": "2026-11-01T06:30:00.123Z",
+          "v": 7
+        },
+        {
+          "t": "2026-11-01T23:55:00Z",
+          "v": 8
+        },
+        {
+          "t": "2026-11-02T00:05:00Z",
+          "v": 9
+        }
+      ],
+      "meals": [
+        {
+          "id": "first-fold",
+          "at": "2026-11-01T05:30:00.123Z",
+          "status": "eaten"
+        },
+        {
+          "id": "second-fold",
+          "at": "2026-11-01T06:30:00.123Z",
+          "status": "eaten"
+        },
+        {
+          "id": "late",
+          "at": "2026-11-02T00:00:00Z",
+          "status": "eaten"
+        },
+        {
+          "id": "after-span",
+          "at": "2026-11-02T01:00:00Z",
+          "status": "eaten"
+        },
+        {
+          "id": "planned",
+          "at": "2026-11-01T06:00:00Z",
+          "status": "planned"
+        }
+      ],
+      "expected": {
+        "selectedUtc": [
+          "2026-11-02T00:05:00.000Z"
+        ],
+        "selectedLocal": [
+          "2026-11-02T00:05:00.000+00:00"
+        ],
+        "allLocal": [
+          "2026-11-01T05:30:00.123+00:00",
+          "2026-11-01T06:30:00.123+00:00",
+          "2026-11-01T23:55:00.000+00:00",
+          "2026-11-02T00:05:00.000+00:00"
+        ],
+        "representedDates": [
+          "2026-11-01",
+          "2026-11-02"
+        ],
+        "datedMealIds": [
+          "late",
+          "after-span"
+        ],
+        "markerIds": []
+      }
+    },
+    {
+      "zone": "Asia/Shanghai",
+      "day": "2026-11-02",
+      "readings": [
+        {
+          "t": "2026-11-01T05:30:00.123Z",
+          "v": 6
+        },
+        {
+          "t": "2026-11-01T06:30:00.123Z",
+          "v": 7
+        },
+        {
+          "t": "2026-11-01T23:55:00Z",
+          "v": 8
+        },
+        {
+          "t": "2026-11-02T00:05:00Z",
+          "v": 9
+        }
+      ],
+      "meals": [
+        {
+          "id": "first-fold",
+          "at": "2026-11-01T05:30:00.123Z",
+          "status": "eaten"
+        },
+        {
+          "id": "second-fold",
+          "at": "2026-11-01T06:30:00.123Z",
+          "status": "eaten"
+        },
+        {
+          "id": "late",
+          "at": "2026-11-02T00:00:00Z",
+          "status": "eaten"
+        },
+        {
+          "id": "after-span",
+          "at": "2026-11-02T01:00:00Z",
+          "status": "eaten"
+        },
+        {
+          "id": "planned",
+          "at": "2026-11-01T06:00:00Z",
+          "status": "planned"
+        }
+      ],
+      "expected": {
+        "selectedUtc": [
+          "2026-11-01T23:55:00.000Z",
+          "2026-11-02T00:05:00.000Z"
+        ],
+        "selectedLocal": [
+          "2026-11-02T07:55:00.000+08:00",
+          "2026-11-02T08:05:00.000+08:00"
+        ],
+        "allLocal": [
+          "2026-11-01T13:30:00.123+08:00",
+          "2026-11-01T14:30:00.123+08:00",
+          "2026-11-02T07:55:00.000+08:00",
+          "2026-11-02T08:05:00.000+08:00"
+        ],
+        "representedDates": [
+          "2026-11-01",
+          "2026-11-02"
+        ],
+        "datedMealIds": [
+          "late",
+          "after-span"
+        ],
+        "markerIds": [
+          "late"
+        ]
+      }
+    },
+    {
+      "zone": "Asia/Kathmandu",
+      "day": "2026-11-02",
+      "readings": [
+        {
+          "t": "2026-11-01T05:30:00.123Z",
+          "v": 6
+        },
+        {
+          "t": "2026-11-01T06:30:00.123Z",
+          "v": 7
+        },
+        {
+          "t": "2026-11-01T23:55:00Z",
+          "v": 8
+        },
+        {
+          "t": "2026-11-02T00:05:00Z",
+          "v": 9
+        }
+      ],
+      "meals": [
+        {
+          "id": "first-fold",
+          "at": "2026-11-01T05:30:00.123Z",
+          "status": "eaten"
+        },
+        {
+          "id": "second-fold",
+          "at": "2026-11-01T06:30:00.123Z",
+          "status": "eaten"
+        },
+        {
+          "id": "late",
+          "at": "2026-11-02T00:00:00Z",
+          "status": "eaten"
+        },
+        {
+          "id": "after-span",
+          "at": "2026-11-02T01:00:00Z",
+          "status": "eaten"
+        },
+        {
+          "id": "planned",
+          "at": "2026-11-01T06:00:00Z",
+          "status": "planned"
+        }
+      ],
+      "expected": {
+        "selectedUtc": [
+          "2026-11-01T23:55:00.000Z",
+          "2026-11-02T00:05:00.000Z"
+        ],
+        "selectedLocal": [
+          "2026-11-02T05:40:00.000+05:45",
+          "2026-11-02T05:50:00.000+05:45"
+        ],
+        "allLocal": [
+          "2026-11-01T11:15:00.123+05:45",
+          "2026-11-01T12:15:00.123+05:45",
+          "2026-11-02T05:40:00.000+05:45",
+          "2026-11-02T05:50:00.000+05:45"
+        ],
+        "representedDates": [
+          "2026-11-01",
+          "2026-11-02"
+        ],
+        "datedMealIds": [
+          "late",
+          "after-span"
+        ],
+        "markerIds": [
+          "late"
+        ]
+      }
+    },
+    {
+      "zone": "Australia/Lord_Howe",
+      "day": "2026-04-05",
+      "readings": [
+        {
+          "t": "2026-04-04T14:45:00Z",
+          "v": 6
+        },
+        {
+          "t": "2026-04-04T15:15:00Z",
+          "v": 7
+        },
+        {
+          "t": "2026-04-04T15:30:00Z",
+          "v": 8
+        }
+      ],
+      "meals": [],
+      "expected": {
+        "selectedUtc": [
+          "2026-04-04T14:45:00.000Z",
+          "2026-04-04T15:15:00.000Z",
+          "2026-04-04T15:30:00.000Z"
+        ],
+        "selectedLocal": [
+          "2026-04-05T01:45:00.000+11:00",
+          "2026-04-05T01:45:00.000+10:30",
+          "2026-04-05T02:00:00.000+10:30"
+        ],
+        "allLocal": [
+          "2026-04-05T01:45:00.000+11:00",
+          "2026-04-05T01:45:00.000+10:30",
+          "2026-04-05T02:00:00.000+10:30"
+        ],
+        "representedDates": [
+          "2026-04-05"
+        ],
+        "datedMealIds": [],
+        "markerIds": []
+      }
+    },
+    {
+      "zone": "Pacific/Apia",
+      "day": "2011-12-30",
+      "readings": [
+        {
+          "t": "2011-12-30T09:55:00Z",
+          "v": 6
+        },
+        {
+          "t": "2011-12-30T10:05:00Z",
+          "v": 7
+        }
+      ],
+      "meals": [],
+      "expected": {
+        "selectedUtc": [],
+        "selectedLocal": [],
+        "allLocal": [
+          "2011-12-29T23:55:00.000-10:00",
+          "2011-12-31T00:05:00.000+14:00"
+        ],
+        "representedDates": [
+          "2011-12-29",
+          "2011-12-31"
+        ],
+        "datedMealIds": [],
+        "markerIds": []
+      }
+    },
+    {
+      "zone": "Europe/Paris",
+      "day": "1910-01-01",
+      "readings": [
+        {
+          "t": "1909-12-31T23:55:00.123Z",
+          "v": 6
+        },
+        {
+          "t": "1910-01-01T00:05:00.123Z",
+          "v": 7
+        }
+      ],
+      "meals": [],
+      "expected": {
+        "selectedUtc": [
+          "1909-12-31T23:55:00.123Z",
+          "1910-01-01T00:05:00.123Z"
+        ],
+        "selectedLocal": [
+          "1910-01-01T00:04:21.123+00:09:21",
+          "1910-01-01T00:14:21.123+00:09:21"
+        ],
+        "allLocal": [
+          "1910-01-01T00:04:21.123+00:09:21",
+          "1910-01-01T00:14:21.123+00:09:21"
+        ],
+        "representedDates": [
+          "1910-01-01"
+        ],
+        "datedMealIds": [],
+        "markerIds": []
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "day": "2026-03-08",
+      "readings": [
+        {
+          "t": "2026-03-08T06:55:00Z",
+          "v": 6
+        },
+        {
+          "t": "2026-03-08T07:05:00Z",
+          "v": 7
+        }
+      ],
+      "meals": [],
+      "expected": {
+        "selectedUtc": [
+          "2026-03-08T06:55:00.000Z",
+          "2026-03-08T07:05:00.000Z"
+        ],
+        "selectedLocal": [
+          "2026-03-08T01:55:00.000-05:00",
+          "2026-03-08T03:05:00.000-04:00"
+        ],
+        "allLocal": [
+          "2026-03-08T01:55:00.000-05:00",
+          "2026-03-08T03:05:00.000-04:00"
+        ],
+        "representedDates": [
+          "2026-03-08"
+        ],
+        "datedMealIds": [],
+        "markerIds": []
+      }
+    }
+  ],
+  "runs": [
+    {
+      "deviceZone": "Asia/Shanghai",
+      "runtime": {
+        "node": "24.7.0",
+        "icu": "77.1",
+        "tz": "2025a"
+      },
+      "passedCases": 8
+    },
+    {
+      "deviceZone": "America/New_York",
+      "runtime": {
+        "node": "24.7.0",
+        "icu": "77.1",
+        "tz": "2025a"
+      },
+      "passedCases": 8
+    }
+  ],
+  "checks": 16,
+  "passed": 16,
+  "limits": "Selected day membership, UTC-offset formatting and marker placement; not source-clock validation, all-zone conformance, meal-time inference or clinical validation."
+}

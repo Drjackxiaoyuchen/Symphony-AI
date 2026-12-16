@@ -1,0 +1,795 @@
+{
+  "date": "2026-12-16",
+  "syntheticOnly": true,
+  "views": [
+    {
+      "options": {
+        "timeZone": "America/New_York",
+        "selectedDay": "2026-11-01"
+      },
+      "timeZone": "America/New_York",
+      "day": "2026-11-01",
+      "readings": [
+        {
+          "t": "2026-11-01T05:30:00.123Z",
+          "v": 6
+        },
+        {
+          "t": "2026-11-01T06:30:00.123Z",
+          "v": 7
+        },
+        {
+          "t": "2026-11-01T23:55:00.000Z",
+          "v": 8
+        },
+        {
+          "t": "2026-11-02T00:05:00.000Z",
+          "v": 9
+        }
+      ],
+      "localTimes": [
+        "2026-11-01T01:30:00.123-04:00",
+        "2026-11-01T01:30:00.123-05:00",
+        "2026-11-01T18:55:00.000-05:00",
+        "2026-11-01T19:05:00.000-05:00"
+      ],
+      "mealIds": [
+        "first-fold",
+        "second-fold",
+        "late",
+        "after-span"
+      ],
+      "markerIds": [
+        "first-fold",
+        "second-fold",
+        "late"
+      ],
+      "trace": [
+        {
+          "time": 1793511000123,
+          "v": 6
+        },
+        {
+          "time": 1793511600123,
+          "v": null
+        },
+        {
+          "time": 1793514600123,
+          "v": 7
+        },
+        {
+          "time": 1793515200123,
+          "v": null
+        },
+        {
+          "time": 1793577300000,
+          "v": 8
+        },
+        {
+          "time": 1793577900000,
+          "v": 9
+        }
+      ],
+      "fullUploadSummary": {
+        "avg": 7.5,
+        "tir": 100,
+        "low": 0,
+        "veryLow": 0,
+        "high": 0,
+        "veryHigh": 0,
+        "min": 6,
+        "max": 9,
+        "cv": 14.9071198499986,
+        "coverage": 3.5555620345797077,
+        "observedMinutes": 40,
+        "elapsedMinutes": 1124.99795,
+        "cadence": 10,
+        "count": 4,
+        "days": 1,
+        "start": "2026-11-01T05:30:00.123Z",
+        "end": "2026-11-02T00:05:00.000Z",
+        "gmi": null
+      },
+      "selectedDayAudit": {
+        "day": "2026-11-01",
+        "calendarCoverage": 2.6666666666666665,
+        "calendarMinutes": 1500,
+        "windowMinutes": 1124.99795,
+        "observedMinutes": 40,
+        "inRangeMinutes": 40,
+        "glucoseMinutes": 300,
+        "mean": 7.5,
+        "tir": 100,
+        "coverage": 3.5555620345797077,
+        "hours": [
+          {
+            "hour": 0,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 1,
+            "calendarMinutes": 120,
+            "windowMinutes": 89.99795,
+            "observedMinutes": 20,
+            "inRangeMinutes": 20,
+            "glucoseMinutes": 130,
+            "mean": 6.5,
+            "tir": 100,
+            "coverage": 22.222728406591482,
+            "start": "2026-11-01T05:30:00.123Z",
+            "end": "2026-11-01T07:00:00.000Z"
+          },
+          {
+            "hour": 2,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T07:00:00.000Z",
+            "end": "2026-11-01T08:00:00.000Z"
+          },
+          {
+            "hour": 3,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T08:00:00.000Z",
+            "end": "2026-11-01T09:00:00.000Z"
+          },
+          {
+            "hour": 4,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T09:00:00.000Z",
+            "end": "2026-11-01T10:00:00.000Z"
+          },
+          {
+            "hour": 5,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T10:00:00.000Z",
+            "end": "2026-11-01T11:00:00.000Z"
+          },
+          {
+            "hour": 6,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T11:00:00.000Z",
+            "end": "2026-11-01T12:00:00.000Z"
+          },
+          {
+            "hour": 7,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T12:00:00.000Z",
+            "end": "2026-11-01T13:00:00.000Z"
+          },
+          {
+            "hour": 8,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T13:00:00.000Z",
+            "end": "2026-11-01T14:00:00.000Z"
+          },
+          {
+            "hour": 9,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T14:00:00.000Z",
+            "end": "2026-11-01T15:00:00.000Z"
+          },
+          {
+            "hour": 10,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T15:00:00.000Z",
+            "end": "2026-11-01T16:00:00.000Z"
+          },
+          {
+            "hour": 11,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T16:00:00.000Z",
+            "end": "2026-11-01T17:00:00.000Z"
+          },
+          {
+            "hour": 12,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T17:00:00.000Z",
+            "end": "2026-11-01T18:00:00.000Z"
+          },
+          {
+            "hour": 13,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T18:00:00.000Z",
+            "end": "2026-11-01T19:00:00.000Z"
+          },
+          {
+            "hour": 14,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T19:00:00.000Z",
+            "end": "2026-11-01T20:00:00.000Z"
+          },
+          {
+            "hour": 15,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T20:00:00.000Z",
+            "end": "2026-11-01T21:00:00.000Z"
+          },
+          {
+            "hour": 16,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T21:00:00.000Z",
+            "end": "2026-11-01T22:00:00.000Z"
+          },
+          {
+            "hour": 17,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": 0,
+            "start": "2026-11-01T22:00:00.000Z",
+            "end": "2026-11-01T23:00:00.000Z"
+          },
+          {
+            "hour": 18,
+            "calendarMinutes": 60,
+            "windowMinutes": 60,
+            "observedMinutes": 5,
+            "inRangeMinutes": 5,
+            "glucoseMinutes": 40,
+            "mean": 8,
+            "tir": 100,
+            "coverage": 8.333333333333334,
+            "start": "2026-11-01T23:00:00.000Z",
+            "end": "2026-11-02T00:00:00.000Z"
+          },
+          {
+            "hour": 19,
+            "calendarMinutes": 60,
+            "windowMinutes": 15,
+            "observedMinutes": 15,
+            "inRangeMinutes": 15,
+            "glucoseMinutes": 130,
+            "mean": 8.666666666666666,
+            "tir": 100,
+            "coverage": 100,
+            "start": "2026-11-02T00:00:00.000Z",
+            "end": "2026-11-02T00:15:00.000Z"
+          },
+          {
+            "hour": 20,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 21,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 22,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 23,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    },
+    {
+      "options": {
+        "timeZone": "UTC",
+        "selectedDay": "2026-11-02"
+      },
+      "timeZone": "UTC",
+      "day": "2026-11-02",
+      "readings": [
+        {
+          "t": "2026-11-02T00:05:00.000Z",
+          "v": 9
+        }
+      ],
+      "localTimes": [
+        "2026-11-02T00:05:00.000+00:00"
+      ],
+      "mealIds": [
+        "late",
+        "after-span"
+      ],
+      "markerIds": [],
+      "trace": [
+        {
+          "time": 1793577900000,
+          "v": 9
+        }
+      ],
+      "fullUploadSummary": {
+        "avg": 7.5,
+        "tir": 100,
+        "low": 0,
+        "veryLow": 0,
+        "high": 0,
+        "veryHigh": 0,
+        "min": 6,
+        "max": 9,
+        "cv": 14.9071198499986,
+        "coverage": 3.5555620345797077,
+        "observedMinutes": 40,
+        "elapsedMinutes": 1124.99795,
+        "cadence": 10,
+        "count": 4,
+        "days": 2,
+        "start": "2026-11-01T05:30:00.123Z",
+        "end": "2026-11-02T00:05:00.000Z",
+        "gmi": null
+      },
+      "selectedDayAudit": {
+        "day": "2026-11-02",
+        "calendarCoverage": 1.0416666666666667,
+        "calendarMinutes": 1440,
+        "windowMinutes": 15,
+        "observedMinutes": 15,
+        "inRangeMinutes": 15,
+        "glucoseMinutes": 130,
+        "mean": 8.666666666666666,
+        "tir": 100,
+        "coverage": 100,
+        "hours": [
+          {
+            "hour": 0,
+            "calendarMinutes": 60,
+            "windowMinutes": 15,
+            "observedMinutes": 15,
+            "inRangeMinutes": 15,
+            "glucoseMinutes": 130,
+            "mean": 8.666666666666666,
+            "tir": 100,
+            "coverage": 100,
+            "start": "2026-11-02T00:00:00.000Z",
+            "end": "2026-11-02T00:15:00.000Z"
+          },
+          {
+            "hour": 1,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 2,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 3,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 4,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 5,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 6,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 7,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 8,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 9,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 10,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 11,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 12,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 13,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 14,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 15,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 16,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 17,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 18,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 19,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 20,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 21,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 22,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          },
+          {
+            "hour": 23,
+            "calendarMinutes": 60,
+            "windowMinutes": 0,
+            "observedMinutes": 0,
+            "inRangeMinutes": 0,
+            "glucoseMinutes": 0,
+            "mean": null,
+            "tir": null,
+            "coverage": null,
+            "start": null,
+            "end": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -33,7 +33,9 @@ export default function GlucoseQuality({
   day,
   onSelectDay,
   source,
+  exportDisabled = false,
 }: {
+  exportDisabled?: boolean;
   quality: Quality;
   day: string;
   onSelectDay: (day: string) => void;
@@ -56,7 +58,10 @@ export default function GlucoseQuality({
     `${v.toLocaleString(undefined, { maximumFractionDigits: 1 })} min`;
 
   return (
-    <section id="data-quality" className="scroll-mt-28 space-y-5">
+    <section
+      id="data-quality"
+      className="scroll-mt-52 md:scroll-mt-28 space-y-5"
+    >
       <Card>
         <SectionTitle
           icon={Grid2X2}
@@ -65,6 +70,7 @@ export default function GlucoseQuality({
           action={
             <button
               className="symphony-button-secondary no-print"
+              disabled={exportDisabled}
               onClick={() =>
                 downloadFile(
                   "symphony-glucose-hourly-audit.csv",
@@ -212,7 +218,7 @@ export default function GlucoseQuality({
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-micro text-stone-500">
           <p>00–23 local hours · Day = observed / full calendar day</p>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="inline-block h-3 w-3 rounded-sm audit-missing border border-cream-300" />
             No observations<span className="ml-2">Lower</span>
             <span
