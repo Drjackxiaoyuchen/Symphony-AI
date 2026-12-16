@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-16",
+  "branch": "codex/glucose-calendar-zone",
+  "base": "82fcf248d30d7e477f519a430996b6dc93cdc5e2",
+  "method": "symphony-glucose-view-v1",
+  "syntheticOnly": true,
+  "checks": {
+    "tests": {
+      "passed": 281,
+      "failed": 0,
+      "new": 9
+    },
+    "typecheck": "pass",
+    "productionBuild": "pass",
+    "independentPython": {
+      "passed": 16,
+      "failed": 0,
+      "cases": 8,
+      "viewZones": 7,
+      "deviceZones": [
+        "Asia/Shanghai",
+        "America/New_York"
+      ],
+      "artifact": "glucose-view-reference-2026-12-16.json"
+    },
+    "sourcePreservation": "UTC instants and values unchanged; source interpretation and full-record duration estimates unchanged; calendar counts can change",
+    "mealContext": "Existing analyzer uses full upload and all meal records; midnight baseline and overlap regression pass",
+    "serialization": "Shared full/day CSV serializer exercised; header-only skipped-day output and source/origin/scope fields tested"
+  },
+  "browser": {
+    "runtime": "Chrome extension, production Next.js build, isolated 127.0.0.1:3135",
+    "input": "Invented public CGM CSV pasted through Import preview/save and five invented meals restored through reviewed Diet JSON backup UI",
+    "observed": [
+      "New York date groups four readings and repeated 01:30 meals with GMT-4/GMT-5 labels",
+      "UTC 2026-11-02 groups one reading and two eaten-meal cards without out-of-span markers",
+      "Planned meals omitted; in-span markers numbered and linked to cards",
+      "Invalid timezone retains last applied view; pending/invalid edits disable all three exports",
+      "Repeated-hour audit: 20 observed / 90 window minutes; 120 civil minutes",
+      "First-point tooltip preserves milliseconds and explicit -04:00 offset",
+      "Reload resets applied viewing choice to device default while saved records remain"
+    ],
+    "finalLayout": [
+      {
+        "viewportWidth": 320,
+        "clientWidth": 315,
+        "scrollWidth": 315,
+        "traceTop": 207.8671875,
+        "headerBottom": 186.3984375
+      },
+      {
+        "viewportWidth": 390,
+        "clientWidth": 385,
+        "scrollWidth": 385,
+        "traceTop": 208.0703125
+      },
+      {
+        "clientWidth": 1723,
+        "scrollWidth": 1723,
+        "traceTop": 111.7890625,
+        "headerBottom": 79.3984375
+      }
+    ],
+    "viewportOverride": "reset after inspection",
+    "nativeSelectedDayCsv": "Browser canceled the download. No saved/opened file was verified; serializer checks are not a native-download pass.",
+    "existingPr12ManualJsonGate": "Unchanged and still pending",
+    "visualAcceptance": "Proposal only; requires explicit user feedback",
+    "notPerformed": [
+      "Full screen-reader audit",
+      "Print layout inspection",
+      "Exhaustive timezone conformance",
+      "Clinical validation"
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "docs/screenshots/symphony-glucose-view-320-2026-12-16.jpg",
+      "bytes": 23452,
+      "sha256": "4c2e679c0f09e58aa53dc1c1f93ba2c22869da6f027cc422972e2a992390d0b7"
+    },
+    {
+      "path": "docs/screenshots/symphony-glucose-view-desktop-2026-12-16.jpg",
+      "bytes": 91852,
+      "sha256": "bbfab9ea845573ef3b7ba71dbe6f938614e9a0808d1aa4c80ecd8432cee970d0"
+    },
+    {
+      "path": "docs/screenshots/symphony-glucose-view-mobile-2026-12-16.jpg",
+      "bytes": 32853,
+      "sha256": "21b713d0d9774078266613973c2f5de9c307511ea5eb41a93963d23d7f198297"
+    }
+  ],
+  "research": {
+    "accessDate": "2026-12-16",
+    "tidepoolViz": {
+      "commit": "4e28269e0fc8843ad329d4a3ee7b2054e14f76da",
+      "license": "BSD-2-Clause",
+      "adoption": "Separate UTC event instants from viewing calendars; no copied code/assets"
+    },
+    "arxiv": {
+      "id": "2604.13141v1",
+      "status": "preprint",
+      "license": "CC-BY-4.0",
+      "adoption": "Retain absolute meal-relative windows and explicit scope; no findings reproduced or estimator changed"
+    },
+    "huggingFace": {
+      "model": "amazon/chronos-bolt-small",
+      "license": "Apache-2.0",
+      "decision": "Card screened; no weights, inference or performance claims adopted"
+    },
+    "biorxiv": "No verified directly applicable method adopted"
+  },
+  "limits": [
+    "Host Intl timezone database; prior zoned-calendar transition-probe assumptions retained",
+    "Descriptive local performance run, not browser latency guarantee",
+    "Glucose and Reports choices are separate and page-local",
+    "CSV source filename is not a content hash or source authentication",
+    "Historical offset seconds are descriptive; current input parser uses UTC machine anchor"
+  ],
+  "next": "Genome Tracker adapter validation against a pinned public ClinVar release; preserve PR12 manual file gate"
+}

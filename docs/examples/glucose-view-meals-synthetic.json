@@ -1,0 +1,112 @@
+{
+  "format": "symphony-ledger-v1",
+  "kind": "meals",
+  "updatedAt": "2026-12-16T00:00:00Z",
+  "entries": [
+    {
+      "id": "first-fold",
+      "name": "Synthetic first-fold",
+      "at": "2026-11-01T05:30:00.123Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Synthetic food",
+          "grams": 150,
+          "portionBasis": "weighed",
+          "kcal100": 200,
+          "protein100": 10,
+          "carbs100": 20,
+          "fat100": 8,
+          "fiber100": null,
+          "source": "Synthetic nutrient label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Invented clock-alignment fixture only."
+    },
+    {
+      "id": "second-fold",
+      "name": "Synthetic second-fold",
+      "at": "2026-11-01T06:30:00.123Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Synthetic food",
+          "grams": 150,
+          "portionBasis": "weighed",
+          "kcal100": 200,
+          "protein100": 10,
+          "carbs100": 20,
+          "fat100": 8,
+          "fiber100": null,
+          "source": "Synthetic nutrient label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Invented clock-alignment fixture only."
+    },
+    {
+      "id": "late",
+      "name": "Synthetic late",
+      "at": "2026-11-02T00:00:00Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Synthetic food",
+          "grams": 150,
+          "portionBasis": "weighed",
+          "kcal100": 200,
+          "protein100": 10,
+          "carbs100": 20,
+          "fat100": 8,
+          "fiber100": null,
+          "source": "Synthetic nutrient label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Invented clock-alignment fixture only."
+    },
+    {
+      "id": "after-span",
+      "name": "Synthetic after-span",
+      "at": "2026-11-02T01:00:00Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Synthetic food",
+          "grams": 150,
+          "portionBasis": "weighed",
+          "kcal100": 200,
+          "protein100": 10,
+          "carbs100": 20,
+          "fat100": 8,
+          "fiber100": null,
+          "source": "Synthetic nutrient label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Invented clock-alignment fixture only."
+    },
+    {
+      "id": "planned",
+      "name": "Synthetic planned",
+      "at": "2026-11-01T06:00:00Z",
+      "status": "planned",
+      "foods": [
+        {
+          "name": "Synthetic food",
+          "grams": 150,
+          "portionBasis": "weighed",
+          "kcal100": 200,
+          "protein100": 10,
+          "carbs100": 20,
+          "fat100": 8,
+          "fiber100": null,
+          "source": "Synthetic nutrient label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Invented clock-alignment fixture only."
+    }
+  ]
+}

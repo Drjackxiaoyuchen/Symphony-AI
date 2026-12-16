@@ -1,0 +1,5 @@
+"timestamp_utc","glucose_mmol_l","timestamp_local_with_offset","view_time_zone","selected_date","scope","data_origin","source_file","uploaded_at","view_method","analysis_method"
+"2026-11-01T05:30:00.123Z","6","2026-11-01T01:30:00.123-04:00","America/New_York","2026-11-01","selected-day","personal-import","pasted-cgm.csv","2026-12-16T00:00:00Z","symphony-glucose-view-v1","symphony-cgm-v1"
+"2026-11-01T06:30:00.123Z","7","2026-11-01T01:30:00.123-05:00","America/New_York","2026-11-01","selected-day","personal-import","pasted-cgm.csv","2026-12-16T00:00:00Z","symphony-glucose-view-v1","symphony-cgm-v1"
+"2026-11-01T23:55:00.000Z","8","2026-11-01T18:55:00.000-05:00","America/New_York","2026-11-01","selected-day","personal-import","pasted-cgm.csv","2026-12-16T00:00:00Z","symphony-glucose-view-v1","symphony-cgm-v1"
+"2026-11-02T00:05:00.000Z","9","2026-11-01T19:05:00.000-05:00","America/New_York","2026-11-01","selected-day","personal-import","pasted-cgm.csv","2026-12-16T00:00:00Z","symphony-glucose-view-v1","symphony-cgm-v1"

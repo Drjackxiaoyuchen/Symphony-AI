@@ -28,20 +28,19 @@ import { Card } from "@/components/ui/card";
 import { SectionTitle } from "@/components/ui/section-title";
 import { CGM_TODAY, MEAL_LOG } from "@/data/glucose";
 import { KEYS } from "@/lib/user-data";
+import { CGM_METHOD, type CgmStored } from "@/lib/cgm";
 import {
-  CGM_METHOD,
-  computeStats,
-  buildAgp,
-  dailyReadings,
-  type CgmStored,
-} from "@/lib/cgm";
+  createGlucoseDataset,
+  selectGlucoseDay,
+  glucoseViewCsvRows,
+} from "@/lib/glucose-view";
+import { createZonedClock } from "@/lib/zoned-calendar";
 import { useLocalData } from "@/lib/use-local-data";
 import { downloadFile } from "@/lib/download";
-import { toCsv, localDay } from "@/lib/tabular";
+import { toCsv } from "@/lib/tabular";
 import { useLedger } from "@/lib/use-ledger";
 import { mealSchema } from "@/lib/personal-ledgers";
 import { createMealContextAnalyzer } from "@/lib/meal-context";
-import { buildCgmQuality } from "@/lib/cgm-quality";
 import GlucoseQuality from "@/components/glucose-quality";
 
 const DEMO: CgmStored = {
@@ -66,34 +65,33 @@ export default function GlucosePage() {
   const stored = uploaded?.readings?.length ? uploaded : DEMO;
   const personal = stored !== DEMO;
   const [selected, setSelected] = useState("");
-  const groups = useMemo(() => dailyReadings(stored.readings), [stored]);
-  const quality = useMemo(() => buildCgmQuality(stored.readings), [stored]);
-  const dates = quality?.days.map((row) => row.day) || [...groups.keys()];
-  const day = dates.includes(selected)
-    ? selected
-    : [...groups.keys()].at(-1) || "";
-  const rows = groups.get(day) || [];
-  const datedMeals = personal
-    ? meals.entries
-        .filter(
-          (meal) =>
-            meal.status === "eaten" && localDay(new Date(meal.at)) === day,
-        )
-        .sort((a, b) => a.at.localeCompare(b.at))
-    : [];
-  const stats = useMemo(() => computeStats(stored.readings), [stored]);
-  const dayAudit = quality?.days.find((row) => row.day === day);
-  const daily = quality?.days || [];
-  const agp = useMemo(
-    () =>
-      buildAgp(stored.readings).map((bin) => ({
-        ...bin,
-        outer: bin.p05 === null ? null : [bin.p05, bin.p95],
-        inner: bin.p25 === null ? null : [bin.p25, bin.p75],
-      })),
-    [stored],
+  const [zoneText, setZoneText] = useState("");
+  const [appliedZone, setAppliedZone] = useState<string | undefined>();
+  const [zoneError, setZoneError] = useState("");
+  const pendingZone = zoneText.trim() !== (appliedZone ?? "");
+  const dataset = useMemo(
+    () => createGlucoseDataset(stored.readings, { timeZone: appliedZone }),
+    [stored, appliedZone],
   );
-  // Calendar grouping belongs to the browser's time zone, never the build host.
+  const view = useMemo(
+    () =>
+      selectGlucoseDay(
+        dataset,
+        personal && !meals.error ? meals.entries : [],
+        selected,
+      ),
+    [dataset, personal, meals.stored, meals.error, selected],
+  );
+  const { quality, stats, day, rows, dates, datedMeals, display, trace } = view;
+  const dayAudit = view.dayAudit,
+    daily = quality?.days ?? [];
+  const agp = view.profile.map((bin) => ({
+    ...bin,
+    outer: bin.p05 === null ? null : [bin.p05, bin.p95],
+    inner: bin.p25 === null ? null : [bin.p25, bin.p75],
+  }));
+  const markerNumbers = new Map(view.markers.map((m, i) => [m.id, i + 1]));
+  // Calendar choices are resolved in the browser; stored instants stay fixed.
   if (!ready)
     return (
       <Card>
@@ -111,15 +109,6 @@ export default function GlucosePage() {
         </Link>
       </Card>
     );
-  const trace: { time: number; v: number | null }[] = [];
-  rows.forEach((r, index) => {
-    trace.push({ time: Date.parse(r.t), v: r.v });
-    if (
-      index + 1 < rows.length &&
-      Date.parse(rows[index + 1].t) - Date.parse(r.t) > stats.cadence * 60000
-    )
-      trace.push({ time: Date.parse(r.t) + stats.cadence * 60000, v: null });
-  });
   const zones = [
     {
       label: "Very low",
@@ -170,7 +159,81 @@ export default function GlucosePage() {
           </a>
         ))}
       </nav>
-      <section id="overview" className="scroll-mt-28">
+      <Card>
+        <p className="text-micro uppercase tracking-widest text-copper-700">
+          Glucose / Viewing calendar
+        </p>
+        <h3 className="font-serif text-title mt-1">
+          Keep your signals on one clock
+        </h3>
+        <p className="mt-2 text-caption text-stone-600 max-w-3xl">
+          Choose the calendar for this Glucose visit. Dates, chart labels,
+          hourly patterns and eaten-meal markers follow the applied zone. Saved
+          UTC instants stay fixed. Reports has its own separate choice.
+        </p>
+        <div className="mt-4 flex flex-wrap items-end gap-3">
+          <label className="block min-w-0 w-full sm:flex-1 max-w-md text-caption text-stone-600">
+            Glucose view timezone
+            <input
+              className="mt-1 w-full rounded-xl border-cream-300 text-caption"
+              placeholder="Device default, or e.g. America/New_York"
+              aria-describedby="glucose-zone-help"
+              value={zoneText}
+              onChange={(e) => {
+                setZoneText(e.target.value);
+                setZoneError("");
+              }}
+            />
+          </label>
+          <button
+            className="symphony-button-secondary"
+            onClick={() => {
+              try {
+                const z = zoneText.trim();
+                if (z) createZonedClock(z);
+                setAppliedZone(z || undefined);
+                setSelected("");
+                setZoneError("");
+              } catch (e) {
+                setZoneError(
+                  e instanceof Error ? e.message : "Unable to apply timezone.",
+                );
+              }
+            }}
+          >
+            Apply view timezone
+          </button>
+          <button
+            className="symphony-button-secondary"
+            onClick={() => {
+              setZoneText("");
+              setAppliedZone(undefined);
+              setSelected("");
+              setZoneError("");
+            }}
+          >
+            Use device default
+          </button>
+        </div>
+        <p id="glucose-zone-help" className="mt-3 text-micro text-stone-600">
+          Applied zone: <strong>{view.timeZone}</strong> ·{" "}
+          {appliedZone ? "Explicit view choice" : "Device default"}. Time labels
+          include UTC offsets to distinguish repeated hours. This choice resets
+          on reload.
+        </p>
+        {pendingZone && (
+          <p role="status" className="mt-3 text-caption text-copper-700">
+            Timezone edit pending. The view uses the last applied zone; apply a
+            valid choice or reset before exporting.
+          </p>
+        )}
+        {zoneError && (
+          <p role="alert" className="mt-3 text-caption text-red-700">
+            {zoneError}
+          </p>
+        )}
+      </Card>
+      <section id="overview" className="scroll-mt-52 md:scroll-mt-28">
         <Card>
           <div className="flex flex-wrap justify-between gap-4">
             <div>
@@ -186,19 +249,27 @@ export default function GlucosePage() {
                 observations
               </p>
               <p className="text-micro text-stone-400 mt-1">
-                {new Date(stats.start).toLocaleString()} →{" "}
-                {new Date(stats.end).toLocaleString()} · {quality.timeZone}
+                {display.localIso(stats.start)} → {display.localIso(stats.end)}{" "}
+                · {quality.timeZone}
               </p>
             </div>
             <button
               className="no-print inline-flex items-center self-start gap-2 px-4 py-2.5 rounded-xl bg-copper text-white text-caption font-medium"
+              disabled={pendingZone}
               onClick={() =>
                 downloadFile(
                   "symphony-glucose-readings.csv",
-                  toCsv([
-                    ["timestamp", "glucose_mmol_l"],
-                    ...stored.readings.map((r) => [r.t, r.v]),
-                  ]),
+                  toCsv(
+                    glucoseViewCsvRows(
+                      view,
+                      {
+                        filename: stored.sourceFile || "Previous upload",
+                        uploadedAt: stored.uploadedAt,
+                        personal,
+                      },
+                      "full-upload",
+                    ),
+                  ),
                   "text/csv",
                 )
               }
@@ -264,14 +335,14 @@ export default function GlucosePage() {
         </Card>
       </section>
 
-      <section id="daily-trace" className="scroll-mt-28">
+      <section id="daily-trace" className="scroll-mt-52 md:scroll-mt-28">
         <Card>
           <SectionTitle
             icon={Activity}
             title="Daily glucose trace"
-            subtitle="Missing intervals remain visible; values are in mmol/L"
+            subtitle={`Missing intervals remain visible · mmol/L · ${view.timeZone}`}
             action={
-              <label className="flex gap-2 items-center text-caption">
+              <label className="flex w-full sm:w-auto gap-2 items-center text-caption">
                 <Calendar size={14} />
                 <select
                   aria-label="Glucose trace date"
@@ -308,20 +379,18 @@ export default function GlucosePage() {
                     dataKey="time"
                     type="number"
                     domain={["dataMin", "dataMax"]}
-                    tickFormatter={(time) =>
-                      new Date(time).toLocaleTimeString([], {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })
-                    }
+                    tickFormatter={(time) => display.time(Number(time))}
                     tick={axis}
                   />
                   <YAxis domain={[0, "auto"]} tick={axis} width={45} />
                   <Tooltip
-                    contentStyle={tooltip}
-                    labelFormatter={(time) =>
-                      new Date(Number(time)).toLocaleString()
-                    }
+                    contentStyle={{
+                      ...tooltip,
+                      maxWidth: "min(300px, calc(100vw - 100px))",
+                      whiteSpace: "normal",
+                      overflowWrap: "anywhere",
+                    }}
+                    labelFormatter={(time) => display.dateTime(Number(time))}
                     formatter={(value: number) => [
                       value.toFixed(2) + " mmol/L",
                       "Glucose",
@@ -338,17 +407,31 @@ export default function GlucosePage() {
                     connectNulls={false}
                     dot={rows.length < 10}
                   />
-                  {datedMeals.map((meal) => (
+                  {view.markers.map((meal, markerIndex) => (
                     <ReferenceLine
                       key={meal.id}
                       x={Date.parse(meal.at)}
                       stroke="#9A7458"
                       strokeDasharray="3 3"
-                      label={{
-                        value: meal.name.slice(0, 18),
-                        position: "insideTopRight",
-                        fontSize: 10,
-                        fill: "#9A7458",
+                      label={({ viewBox }: any) => {
+                        if (!viewBox) return <g />;
+                        const nearEnd =
+                          Date.parse(meal.at) >
+                          Date.parse(rows.at(-1)!.t) -
+                            (Date.parse(rows.at(-1)!.t) -
+                              Date.parse(rows[0].t)) *
+                              0.1;
+                        return (
+                          <text
+                            x={viewBox.x + (nearEnd ? -4 : 4)}
+                            y={viewBox.y + 12 + (markerIndex % 2) * 12}
+                            textAnchor={nearEnd ? "end" : "start"}
+                            fontSize={10}
+                            fill="#9A7458"
+                          >
+                            M{markerIndex + 1}
+                          </text>
+                        );
                       }}
                     />
                   ))}
@@ -360,25 +443,61 @@ export default function GlucosePage() {
               No readings timestamped on {day}.{" "}
               {dayAudit?.observedMinutes
                 ? "The audit includes support allocated from the previous day's final reading."
-                : "This day remains missing in the audit and analysis."}
+                : dayAudit?.calendarMinutes === 0
+                  ? "This civil date is skipped in the applied timezone and has zero duration."
+                  : "This day remains missing in the audit and analysis."}
             </div>
           )}
           <div className="flex flex-wrap justify-between gap-2 text-micro text-stone-500 mt-3">
             <span>
               {rows.length} readings ·{" "}
-              {(dayAudit?.calendarCoverage || 0).toFixed(1)}% of this calendar
-              day observed
+              {dayAudit?.calendarCoverage === null
+                ? "Calendar coverage not applicable (skipped date)"
+                : `${(dayAudit?.calendarCoverage ?? 0).toFixed(1)}% of this calendar day observed`}
             </span>
             <span>
               {last
-                ? `Last on this day: ${new Date(last.t).toLocaleTimeString()} · ${last.v.toFixed(2)} mmol/L`
+                ? `Last on this day: ${display.time(last.t)} · ${last.v.toFixed(2)} mmol/L`
                 : "Missing values stay missing"}
             </span>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <button
+              className="symphony-button-secondary disabled:opacity-40"
+              disabled={pendingZone || !rows.length}
+              onClick={() =>
+                downloadFile(
+                  `symphony-glucose-${day}.csv`,
+                  toCsv(
+                    glucoseViewCsvRows(
+                      view,
+                      {
+                        filename: stored.sourceFile || "Previous upload",
+                        uploadedAt: stored.uploadedAt,
+                        personal,
+                      },
+                      "selected-day",
+                    ),
+                  ),
+                  "text/csv",
+                )
+              }
+            >
+              Export selected day
+            </button>
+            <p className="text-micro text-stone-500 max-w-2xl">
+              Day CSV includes readings timestamped on {day} in {view.timeZone}.
+              The audit can also include support crossing midnight from a
+              previous reading. Meal markers appear only inside the shown
+              reading span.
+            </p>
           </div>
         </Card>
       </section>
 
       <GlucoseQuality
+        key={view.timeZone}
+        exportDisabled={pendingZone}
         quality={quality}
         day={day}
         onSelectDay={setSelected}
@@ -438,7 +557,7 @@ export default function GlucosePage() {
             title="Daily range summary"
             subtitle="TIR uses observed duration; completeness uses the full calendar day"
           />
-          <div className="h-[220px]">
+          <div className="h-[220px] overflow-hidden">
             <ResponsiveContainer>
               <BarChart data={daily}>
                 <CartesianGrid
@@ -486,14 +605,14 @@ export default function GlucosePage() {
         </Card>
       </div>
 
-      <section id="hourly-profile" className="scroll-mt-28">
+      <section id="hourly-profile" className="scroll-mt-52 md:scroll-mt-28">
         <Card>
           <SectionTitle
             icon={Activity}
             title="Hourly glucose profile"
             subtitle="AGP-style exploratory view · median with 25–75% and 5–95% bands"
           />
-          <div className="h-[280px]">
+          <div className="h-[280px] overflow-hidden">
             <ResponsiveContainer>
               <ComposedChart data={agp} margin={{ left: -15, right: 10 }}>
                 <CartesianGrid
@@ -552,9 +671,9 @@ export default function GlucosePage() {
             </ResponsiveContainer>
           </div>
           <p className="text-micro text-stone-500 mt-3">
-            Hourly bins use the device time zone and unweighted sample
-            percentiles without interpolation. Uneven sampling can influence the
-            bands; hover to check readings and days.{" "}
+            Hourly bins use {view.timeZone} and unweighted sample percentiles
+            without interpolation. Uneven sampling can influence the bands;
+            hover to check readings and days.{" "}
             {stats.days < 14
               ? "This short record is exploratory; repeated-day patterns need more data."
               : "These bands describe this record, not a prediction."}
@@ -577,7 +696,7 @@ export default function GlucosePage() {
         </Card>
       </section>
 
-      <section id="meal-context" className="scroll-mt-28">
+      <section id="meal-context" className="scroll-mt-52 md:scroll-mt-28">
         <Card>
           <SectionTitle
             icon={Utensils}
@@ -612,11 +731,10 @@ export default function GlucosePage() {
                     className="rounded-xl border border-cream-300 bg-cream-100 p-4"
                   >
                     <p className="text-caption font-medium text-stone-700">
-                      {meal.name} ·{" "}
-                      {new Date(meal.at).toLocaleTimeString([], {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
+                      {markerNumbers.has(meal.id)
+                        ? `M${markerNumbers.get(meal.id)} · `
+                        : ""}
+                      {meal.name} · {display.time(meal.at)}
                     </p>
                     {result.status === "available" && (
                       <p className="text-caption text-stone-600 mt-1">
