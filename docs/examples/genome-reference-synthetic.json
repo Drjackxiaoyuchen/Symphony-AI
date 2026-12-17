@@ -1,0 +1,99 @@
+{
+  "format": "symphony-ledger-v1",
+  "kind": "genome-evidence",
+  "updatedAt": "2026-12-17T00:00:00Z",
+  "entries": [
+    {
+      "id": "reference-qa-0",
+      "name": "Invented REF match",
+      "variant": {
+        "assembly": "GRCh38",
+        "chromosome": "6",
+        "position": 107634825,
+        "ref": "C",
+        "alt": "T"
+      },
+      "rsid": "",
+      "conditionId": "MedGen:C0000001",
+      "condition": "Synthetic condition A",
+      "accession": "RCV999999990.1",
+      "classification": "Uncertain significance",
+      "reviewStatus": "criteria provided, single submitter",
+      "evaluatedOn": null,
+      "capturedAt": "2026-12-17T00:00:00Z",
+      "citationPmids": [],
+      "notes": "Invented QA transcription on public sequence coordinates; not a ClinVar assertion or personal finding.",
+      "origin": "manual source transcription",
+      "assertionType": "germline"
+    },
+    {
+      "id": "reference-qa-1",
+      "name": "Invented REF mismatch",
+      "variant": {
+        "assembly": "GRCh38",
+        "chromosome": "6",
+        "position": 107634825,
+        "ref": "A",
+        "alt": "T"
+      },
+      "rsid": "",
+      "conditionId": "MedGen:C0000001",
+      "condition": "Synthetic condition A",
+      "accession": "RCV999999991.1",
+      "classification": "Uncertain significance",
+      "reviewStatus": "criteria provided, single submitter",
+      "evaluatedOn": null,
+      "capturedAt": "2026-12-17T00:00:00Z",
+      "citationPmids": [],
+      "notes": "Invented QA transcription on public sequence coordinates; not a ClinVar assertion or personal finding.",
+      "origin": "manual source transcription",
+      "assertionType": "germline"
+    },
+    {
+      "id": "reference-qa-2",
+      "name": "Invented outside-window record",
+      "variant": {
+        "assembly": "GRCh38",
+        "chromosome": "6",
+        "position": 107634900,
+        "ref": "C",
+        "alt": "T"
+      },
+      "rsid": "",
+      "conditionId": "MedGen:C0000001",
+      "condition": "Synthetic condition A",
+      "accession": "RCV999999992.1",
+      "classification": "Uncertain significance",
+      "reviewStatus": "criteria provided, single submitter",
+      "evaluatedOn": null,
+      "capturedAt": "2026-12-17T00:00:00Z",
+      "citationPmids": [],
+      "notes": "Invented QA transcription on public sequence coordinates; not a ClinVar assertion or personal finding.",
+      "origin": "manual source transcription",
+      "assertionType": "germline"
+    },
+    {
+      "id": "reference-qa-3",
+      "name": "Invented different-assembly record",
+      "variant": {
+        "assembly": "GRCh37",
+        "chromosome": "6",
+        "position": 107956029,
+        "ref": "C",
+        "alt": "T"
+      },
+      "rsid": "",
+      "conditionId": "MedGen:C0000001",
+      "condition": "Synthetic condition A",
+      "accession": "RCV999999993.1",
+      "classification": "Uncertain significance",
+      "reviewStatus": "criteria provided, single submitter",
+      "evaluatedOn": null,
+      "capturedAt": "2026-12-17T00:00:00Z",
+      "citationPmids": [],
+      "notes": "Invented QA transcription on public sequence coordinates; not a ClinVar assertion or personal finding.",
+      "origin": "manual source transcription",
+      "assertionType": "germline"
+    }
+  ]
+}

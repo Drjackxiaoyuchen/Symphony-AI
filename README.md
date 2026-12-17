@@ -8,7 +8,15 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI glucose workspace — proposed UI with synthetic data](docs/screenshots/symphony-glucose-overview-2026-11-19.jpg)
 
-## Latest revision for UI review — 2026-12-16
+## Latest revision for UI review — 2026-12-17
+
+**Genome Tracker now checks saved SNV reference alleles against a versioned FASTA window.** Choose an assembly, paste one forward RefSeq window, and inspect matches, mismatches and explicitly unassessed snapshots. Mobile cards keep both bases and the reason visible; the copper/ivory scheme is retained as a proposal for your acceptance.
+
+![Genome reference check — invented transcriptions and public reference sequence](docs/screenshots/symphony-genome-reference-desktop-2026-12-17.jpg)
+
+All 291 tests, typecheck and production build pass. Independent Python source indexing supplies 84 equality cases; 50 primary chromosome accession/length mappings are checked against pinned NCBI reports. See [method, sources and validation limits](docs/methods/genome-reference-v1.md) and [mobile results](docs/screenshots/symphony-genome-reference-mobile-2026-12-17.jpg). This checks equality with supplied bases, **not source authenticity, personal carriage or ClinVar classification**. Results are page-local; native export file saving remains unverified. The pinned condition-specific ClinVar release adapter remains next.
+
+## Glucose viewing-clock revision — 2026-12-16
 
 **Glucose now keeps dates, chart labels, meal markers and coverage on one applied viewing clock.** Choose a timezone, inspect repeated-hour offsets, and export a day with its UTC/local/source context. Numbered meal markers link to full dated cards. The existing visual scheme is retained, with refinements to mobile tooltips, date controls and navigation anchors.
 

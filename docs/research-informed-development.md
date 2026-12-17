@@ -721,3 +721,5 @@ Boundary: Our fixed-window observed summaries and quality gates are an explorato
 5. Validate a pinned ClinVar release adapter with merged accession, condition-alias and reference-allele checks; then evaluate external pipeline reports with explicit build, allele and cohort context.
 
 A normal app session does not perform background research or refresh external evidence. These are documented next steps, not completed capabilities.
+
+- 2026-12-17: Genome Tracker adds an optional local [reference equality check](methods/genome-reference-v1.md), a prerequisite to a pinned ClinVar adapter. Pinned NCBI assembly reports/windows and deprecated MacArthur parser methods informed exact build/version/range/REF gates. The HF summary card was screened and deferred for missing release pins and insufficient RCV scope. Public-reference indexing and synthetic negatives were reproduced (84 cases, 50 molecule mappings); no ClinVar classification or model performance was reproduced. Responsive cards retain the same scheme, pending user acceptance.

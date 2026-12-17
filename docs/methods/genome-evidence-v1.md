@@ -49,3 +49,7 @@ Accessed 2026-11-21; no third-party code, weights or database content copied.
 These tests establish the declared bookkeeping/reference behavior on synthetic data. They do not independently validate a ClinVar record, clinical classifications, identity mapping or model accuracy. The next annotation milestone requires a pinned public release adapter plus independently checked records (including negative and merged-record cases), reference sequence checks, and explicit coverage/failure accounting before any automatic annotation claim.
 
 Desktop/mobile browser evidence and screenshots are in `docs/validation/genome-evidence-ui-2026-11-21.json` and `docs/screenshots/symphony-genome-evidence-*`. UI acceptance remains pending user feedback.
+
+## 2026-12-17 optional reference prerequisite
+
+The separate [Genome reference equality check](genome-reference-v1.md) can now compare saved REF alleles against a supplied versioned FASTA window. The original ledger stays a manual transcription register; the check does not authenticate sources, change entries or validate condition-specific ClinVar assertions. Its page-local receipts are exported separately and excluded from personal reports.

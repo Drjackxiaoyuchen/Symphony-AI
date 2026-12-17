@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import GenomeReferenceCheck from "@/components/genome-reference-check";
 import {
   Dna,
   BookOpen,
@@ -147,6 +148,9 @@ export default function AnnotationsPage() {
             <Plus size={14} />
             Add snapshot
           </button>
+          <a href="#reference-check" className={actionClass}>
+            Check reference
+          </a>
           <a href="#evidence-method" className={actionClass}>
             Method & boundaries
           </a>
@@ -227,6 +231,10 @@ export default function AnnotationsPage() {
           </button>
         </div>
       )}
+      <GenomeReferenceCheck
+        entries={ledger.error ? [] : ledger.entries}
+        disabled={!ledger.ready || !!ledger.error}
+      />
       <Card>
         <details ref={editor} className="scroll-mt-6">
           <summary className="font-serif text-title cursor-pointer">
@@ -773,8 +781,9 @@ export default function AnnotationsPage() {
               today does not establish its evaluation date.
             </li>
             <li>
-              Identity is syntax-checked only. Coordinates, reference alleles,
-              MedGen membership, accessions and citations are not checked
+              Saved identity is syntax-checked. The optional reference check
+              compares REF with a supplied FASTA window without authenticating
+              it. MedGen membership, accessions and citations are not checked
               against a reference database. Different builds, conditions and
               accession histories remain separate, including unmapped aliases.
             </li>

@@ -1,0 +1,763 @@
+{
+  "date": "2026-12-17",
+  "basis": "Independent Python indexing of pinned NCBI FASTA windows; synthetic REF substitutions; no ClinVar classification validation",
+  "mappingsChecked": 50,
+  "cases": [
+    {
+      "assembly": "GRCh38",
+      "position": 107634815,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634815,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634816,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634816,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634817,
+      "ref": "T",
+      "expectedBase": "T",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634817,
+      "ref": "A",
+      "expectedBase": "T",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634818,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634818,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634819,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634819,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634820,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634820,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634821,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634821,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634822,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634822,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634823,
+      "ref": "A",
+      "expectedBase": "A",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634823,
+      "ref": "C",
+      "expectedBase": "A",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634824,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634824,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634825,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634825,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634826,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634826,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634827,
+      "ref": "A",
+      "expectedBase": "A",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634827,
+      "ref": "C",
+      "expectedBase": "A",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634828,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634828,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634829,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634829,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634830,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634830,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634831,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634831,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634832,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634832,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634833,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634833,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634834,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634834,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634835,
+      "ref": "T",
+      "expectedBase": "T",
+      "expectedStatus": "match",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh38",
+      "position": 107634835,
+      "ref": "A",
+      "expectedBase": "T",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch38-chr6-window.fasta",
+      "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956019,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956019,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956020,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956020,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956021,
+      "ref": "T",
+      "expectedBase": "T",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956021,
+      "ref": "A",
+      "expectedBase": "T",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956022,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956022,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956023,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956023,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956024,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956024,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956025,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956025,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956026,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956026,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956027,
+      "ref": "A",
+      "expectedBase": "A",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956027,
+      "ref": "C",
+      "expectedBase": "A",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956028,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956028,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956029,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956029,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956030,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956030,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956031,
+      "ref": "A",
+      "expectedBase": "A",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956031,
+      "ref": "C",
+      "expectedBase": "A",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956032,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956032,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956033,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956033,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956034,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956034,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956035,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956035,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956036,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956036,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956037,
+      "ref": "G",
+      "expectedBase": "G",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956037,
+      "ref": "A",
+      "expectedBase": "G",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956038,
+      "ref": "C",
+      "expectedBase": "C",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956038,
+      "ref": "A",
+      "expectedBase": "C",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956039,
+      "ref": "T",
+      "expectedBase": "T",
+      "expectedStatus": "match",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    },
+    {
+      "assembly": "GRCh37",
+      "position": 107956039,
+      "ref": "A",
+      "expectedBase": "T",
+      "expectedStatus": "mismatch",
+      "fastaFile": "grch37-chr6-window.fasta",
+      "inputSha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    }
+  ]
+}

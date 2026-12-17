@@ -1,0 +1,206 @@
+{
+  "GRCh38": {
+    "1": {
+      "accession": "NC_000001.11",
+      "length": 248956422
+    },
+    "2": {
+      "accession": "NC_000002.12",
+      "length": 242193529
+    },
+    "3": {
+      "accession": "NC_000003.12",
+      "length": 198295559
+    },
+    "4": {
+      "accession": "NC_000004.12",
+      "length": 190214555
+    },
+    "5": {
+      "accession": "NC_000005.10",
+      "length": 181538259
+    },
+    "6": {
+      "accession": "NC_000006.12",
+      "length": 170805979
+    },
+    "7": {
+      "accession": "NC_000007.14",
+      "length": 159345973
+    },
+    "8": {
+      "accession": "NC_000008.11",
+      "length": 145138636
+    },
+    "9": {
+      "accession": "NC_000009.12",
+      "length": 138394717
+    },
+    "10": {
+      "accession": "NC_000010.11",
+      "length": 133797422
+    },
+    "11": {
+      "accession": "NC_000011.10",
+      "length": 135086622
+    },
+    "12": {
+      "accession": "NC_000012.12",
+      "length": 133275309
+    },
+    "13": {
+      "accession": "NC_000013.11",
+      "length": 114364328
+    },
+    "14": {
+      "accession": "NC_000014.9",
+      "length": 107043718
+    },
+    "15": {
+      "accession": "NC_000015.10",
+      "length": 101991189
+    },
+    "16": {
+      "accession": "NC_000016.10",
+      "length": 90338345
+    },
+    "17": {
+      "accession": "NC_000017.11",
+      "length": 83257441
+    },
+    "18": {
+      "accession": "NC_000018.10",
+      "length": 80373285
+    },
+    "19": {
+      "accession": "NC_000019.10",
+      "length": 58617616
+    },
+    "20": {
+      "accession": "NC_000020.11",
+      "length": 64444167
+    },
+    "21": {
+      "accession": "NC_000021.9",
+      "length": 46709983
+    },
+    "22": {
+      "accession": "NC_000022.11",
+      "length": 50818468
+    },
+    "X": {
+      "accession": "NC_000023.11",
+      "length": 156040895
+    },
+    "Y": {
+      "accession": "NC_000024.10",
+      "length": 57227415
+    },
+    "MT": {
+      "accession": "NC_012920.1",
+      "length": 16569
+    }
+  },
+  "GRCh37": {
+    "1": {
+      "accession": "NC_000001.10",
+      "length": 249250621
+    },
+    "2": {
+      "accession": "NC_000002.11",
+      "length": 243199373
+    },
+    "3": {
+      "accession": "NC_000003.11",
+      "length": 198022430
+    },
+    "4": {
+      "accession": "NC_000004.11",
+      "length": 191154276
+    },
+    "5": {
+      "accession": "NC_000005.9",
+      "length": 180915260
+    },
+    "6": {
+      "accession": "NC_000006.11",
+      "length": 171115067
+    },
+    "7": {
+      "accession": "NC_000007.13",
+      "length": 159138663
+    },
+    "8": {
+      "accession": "NC_000008.10",
+      "length": 146364022
+    },
+    "9": {
+      "accession": "NC_000009.11",
+      "length": 141213431
+    },
+    "10": {
+      "accession": "NC_000010.10",
+      "length": 135534747
+    },
+    "11": {
+      "accession": "NC_000011.9",
+      "length": 135006516
+    },
+    "12": {
+      "accession": "NC_000012.11",
+      "length": 133851895
+    },
+    "13": {
+      "accession": "NC_000013.10",
+      "length": 115169878
+    },
+    "14": {
+      "accession": "NC_000014.8",
+      "length": 107349540
+    },
+    "15": {
+      "accession": "NC_000015.9",
+      "length": 102531392
+    },
+    "16": {
+      "accession": "NC_000016.9",
+      "length": 90354753
+    },
+    "17": {
+      "accession": "NC_000017.10",
+      "length": 81195210
+    },
+    "18": {
+      "accession": "NC_000018.9",
+      "length": 78077248
+    },
+    "19": {
+      "accession": "NC_000019.9",
+      "length": 59128983
+    },
+    "20": {
+      "accession": "NC_000020.10",
+      "length": 63025520
+    },
+    "21": {
+      "accession": "NC_000021.8",
+      "length": 48129895
+    },
+    "22": {
+      "accession": "NC_000022.10",
+      "length": 51304566
+    },
+    "X": {
+      "accession": "NC_000023.10",
+      "length": 155270560
+    },
+    "Y": {
+      "accession": "NC_000024.9",
+      "length": 59373566
+    },
+    "MT": {
+      "accession": "NC_012920.1",
+      "length": 16569
+    }
+  }
+}
