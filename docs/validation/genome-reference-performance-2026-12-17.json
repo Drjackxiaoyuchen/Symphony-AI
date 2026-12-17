@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-17",
+  "syntheticOnly": true,
+  "runtime": "v24.7.0",
+  "snapshots": 5000,
+  "windowBases": 21,
+  "elapsedMs": 65.66425000000001,
+  "counts": {
+    "total": 5000,
+    "match": 1250,
+    "mismatch": 1250,
+    "unassessed": 2500
+  },
+  "inputUnchanged": true,
+  "limits": "One local Node run; not browser latency or clinical validity."
+}

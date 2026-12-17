@@ -1,0 +1,26 @@
+{
+  "accessed": "2026-12-17",
+  "sourceTerms": "NCBI data reuse policies; public US government reference data, no private inputs",
+  "sources": [
+    {
+      "file": "grch38-assembly-report.txt",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.40_GRCh38.p14/GCF_000001405.40_GRCh38.p14_assembly_report.txt",
+      "sha256": "04e40091e427dae4f0c7dcc1b67792b8d4d5413903ea6b1d171840664e2da989"
+    },
+    {
+      "file": "grch38-chr6-window.fasta",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000006.12&seq_start=107634815&seq_stop=107634835&rettype=fasta&retmode=text",
+      "sha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f"
+    },
+    {
+      "file": "grch37-assembly-report.txt",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.25_GRCh37.p13/GCF_000001405.25_GRCh37.p13_assembly_report.txt",
+      "sha256": "0097e6b24cc9ae5cb4fb5c075dffbae36b4ec0c90a61d428f039eb82e64e4a17"
+    },
+    {
+      "file": "grch37-chr6-window.fasta",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_000006.11&seq_start=107956019&seq_stop=107956039&rettype=fasta&retmode=text",
+      "sha256": "76752ba417375d4653cdd644be9d2fdcfb64b69385d3c63623578c40177f2fe6"
+    }
+  ]
+}

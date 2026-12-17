@@ -1,0 +1,6 @@
+# Preserve upstream reference bytes (including CRLF, trailing tab and final blank line)
+# so source-manifest SHA-256 pins remain portable across checkouts.
+docs/references/refseq-2026-12-17/*.txt -text -whitespace
+docs/references/refseq-2026-12-17/*.fasta -text -whitespace
+# This example is the exact CRLF output of the shared CSV serializer.
+docs/validation/genome-reference-example-2026-12-17.csv -text whitespace=cr-at-eol

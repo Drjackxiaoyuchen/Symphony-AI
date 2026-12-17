@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-17",
+  "branch": "codex/genome-source-validation",
+  "base": "05261d2a60d51be11f6529f6ee8293dccdc51bd7",
+  "method": "symphony-genome-reference-v1",
+  "inputs": "Public NCBI reference bytes plus invented source transcriptions, no private records",
+  "checks": {
+    "tests": 291,
+    "priorTests": 281,
+    "newTests": 10,
+    "failures": 0,
+    "typecheck": "pass",
+    "productionBuild": "pass",
+    "independentPython": {
+      "equalityCases": 84,
+      "positive": 42,
+      "negative": 42,
+      "primaryMappings": 50,
+      "sourceManifest": "../references/refseq-2026-12-17/manifest.json",
+      "expectations": "genome-reference-python-2026-12-17.json"
+    },
+    "reproduction": "Full immutable source snapshot, normalized reference window, method and exact input/projection hashes retained; test replays after caller mutation",
+    "performance": "genome-reference-performance-2026-12-17.json"
+  },
+  "browser": {
+    "runtime": "Production Next.js on isolated 127.0.0.1:3140, Chrome extension",
+    "observed": [
+      "Initially empty; action disabled before evidence/window",
+      "Four invented entries restored using Paste JSON backup -> preview -> reviewed replacement",
+      "Public GRCh38 window yields 1 match, 1 mismatch, 2 unassessed",
+      "Unknown accession version and wrong assembly reject before comparison",
+      "Reference N at target position remains unassessed",
+      "FASTA edit removes previous result and export controls",
+      "Removing an evidence snapshot withholds stale result and exports; undo and rerun restore correct counts",
+      "Reload clears reference/results while preserving saved evidence",
+      "Receipt input SHA-256 matches independent NCBI download manifest",
+      "Final mobile cards keep saved/supplied bases side by side and show explicit reasons"
+    ],
+    "finalWidths": [
+      {
+        "viewport": 390,
+        "client": 385,
+        "scroll": 385
+      },
+      {
+        "viewport": 320,
+        "client": 315,
+        "scroll": 315
+      },
+      {
+        "client": 1723,
+        "scroll": 1723
+      }
+    ],
+    "viewportOverride": "reset",
+    "nativeExportFileSaving": "Not attempted/verified for this feature. Shared serializers exercised offline; no native file-save pass claimed. PR12 manual JSON gate remains pending.",
+    "visualAcceptance": "Proposal only, not accepted by the user",
+    "notPerformed": [
+      "Full screen-reader audit",
+      "Print layout",
+      "Other browser engines",
+      "Clinical validation",
+      "Pinned condition-specific ClinVar release adapter"
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "docs/screenshots/symphony-genome-reference-320-2026-12-17.jpg",
+      "bytes": 25033,
+      "sha256": "f541a5e853dc4ef9de20e61c529acf22e7a62f95f2d42f87dac5e82c64e86d12"
+    },
+    {
+      "path": "docs/screenshots/symphony-genome-reference-desktop-2026-12-17.jpg",
+      "bytes": 89240,
+      "sha256": "de90f3b49daf52a860b0ca074c5603d47fcdd9683be33d70d262ba26812c3c51"
+    },
+    {
+      "path": "docs/screenshots/symphony-genome-reference-mobile-2026-12-17.jpg",
+      "bytes": 34261,
+      "sha256": "ac4b49df0dcb78ceefbb537cac5c4fa91077b36ac9eb8451ef67015b2ce77314"
+    },
+    {
+      "path": "docs/screenshots/symphony-genome-reference-results-2026-12-17.jpg",
+      "bytes": 101085,
+      "sha256": "1cdb6f8c34442e5a8351e956e2962ae8808b63400ed5b06b8233c2fbb330b049"
+    }
+  ],
+  "originalCheckout": {
+    "branch": "codex/cgm-cadence-review",
+    "head": "c032dcc075e6759c6174e283421bfa3f4963703e",
+    "preserved": true
+  },
+  "references": {
+    "NCBI": "GCF_000001405.25 / .40 assembly reports and versioned NC_000006.11 / .12 windows, source manifest and policies linked in method",
+    "macarthurClinvar": "2dd39f98022b45adebdf767631251110a00a2ebc; deprecated pipeline inspected, MIT source not copied/executed",
+    "HF": "huggingworld/clinvar_variant_summary card screened 2026-12-17; mutable release link insufficient, not adopted",
+    "preprints": "No directly verified bioRxiv/arXiv finding adopted"
+  },
+  "limits": [
+    "Equality against supplied sequence is not authentication",
+    "ALT/carriage/classification/condition/RCV merges remain unvalidated",
+    "Counts refer to saved snapshots, not unique variants",
+    "Primary chromosomes only; no build conversion or reverse complementation",
+    "View-local outputs excluded from personal reports"
+  ],
+  "next": "Pinned RCV release subset/current XML vocabulary, merged/deleted records and condition alias adapter with independent reference cases"
+}

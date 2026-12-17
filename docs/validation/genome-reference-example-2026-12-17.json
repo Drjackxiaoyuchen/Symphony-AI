@@ -1,0 +1,164 @@
+{
+  "method": "symphony-genome-reference-v1",
+  "checkedAt": "2026-12-17T01:00:00Z",
+  "reference": {
+    "assembly": "GRCh38",
+    "assemblyAccession": "GCF_000001405.40",
+    "accession": "NC_000006.12",
+    "chromosome": "6",
+    "chromosomeLength": 170805979,
+    "start": 107634815,
+    "end": 107634835,
+    "sequence": "CGTGGGCCACCGAGCCCGGCT",
+    "inputSha256": "d1b645edc2af1ebe6bff58a3875e6cd3e496766781fcc57acbb92b296f90a87f",
+    "source": "User-supplied FASTA; header and sequence authenticity not verified"
+  },
+  "inputSnapshots": [
+    {
+      "id": "reference-qa-0",
+      "name": "Invented REF match",
+      "variant": {
+        "assembly": "GRCh38",
+        "chromosome": "6",
+        "position": 107634825,
+        "ref": "C",
+        "alt": "T"
+      },
+      "rsid": "",
+      "conditionId": "MedGen:C0000001",
+      "condition": "Synthetic condition A",
+      "accession": "RCV999999990.1",
+      "classification": "Uncertain significance",
+      "reviewStatus": "criteria provided, single submitter",
+      "evaluatedOn": null,
+      "capturedAt": "2026-12-17T00:00:00Z",
+      "citationPmids": [],
+      "notes": "Invented QA transcription on public sequence coordinates; not a ClinVar assertion or personal finding.",
+      "origin": "manual source transcription",
+      "assertionType": "germline"
+    },
+    {
+      "id": "reference-qa-1",
+      "name": "Invented REF mismatch",
+      "variant": {
+        "assembly": "GRCh38",
+        "chromosome": "6",
+        "position": 107634825,
+        "ref": "A",
+        "alt": "T"
+      },
+      "rsid": "",
+      "conditionId": "MedGen:C0000001",
+      "condition": "Synthetic condition A",
+      "accession": "RCV999999991.1",
+      "classification": "Uncertain significance",
+      "reviewStatus": "criteria provided, single submitter",
+      "evaluatedOn": null,
+      "capturedAt": "2026-12-17T00:00:00Z",
+      "citationPmids": [],
+      "notes": "Invented QA transcription on public sequence coordinates; not a ClinVar assertion or personal finding.",
+      "origin": "manual source transcription",
+      "assertionType": "germline"
+    },
+    {
+      "id": "reference-qa-2",
+      "name": "Invented outside-window record",
+      "variant": {
+        "assembly": "GRCh38",
+        "chromosome": "6",
+        "position": 107634900,
+        "ref": "C",
+        "alt": "T"
+      },
+      "rsid": "",
+      "conditionId": "MedGen:C0000001",
+      "condition": "Synthetic condition A",
+      "accession": "RCV999999992.1",
+      "classification": "Uncertain significance",
+      "reviewStatus": "criteria provided, single submitter",
+      "evaluatedOn": null,
+      "capturedAt": "2026-12-17T00:00:00Z",
+      "citationPmids": [],
+      "notes": "Invented QA transcription on public sequence coordinates; not a ClinVar assertion or personal finding.",
+      "origin": "manual source transcription",
+      "assertionType": "germline"
+    },
+    {
+      "id": "reference-qa-3",
+      "name": "Invented different-assembly record",
+      "variant": {
+        "assembly": "GRCh37",
+        "chromosome": "6",
+        "position": 107956029,
+        "ref": "C",
+        "alt": "T"
+      },
+      "rsid": "",
+      "conditionId": "MedGen:C0000001",
+      "condition": "Synthetic condition A",
+      "accession": "RCV999999993.1",
+      "classification": "Uncertain significance",
+      "reviewStatus": "criteria provided, single submitter",
+      "evaluatedOn": null,
+      "capturedAt": "2026-12-17T00:00:00Z",
+      "citationPmids": [],
+      "notes": "Invented QA transcription on public sequence coordinates; not a ClinVar assertion or personal finding.",
+      "origin": "manual source transcription",
+      "assertionType": "germline"
+    }
+  ],
+  "entriesSha256": "8d4e42a01f11d9974e725f04c6aa53ab0b377d2f62e358076bfa65ea38415f97",
+  "rows": [
+    {
+      "id": "reference-qa-0",
+      "name": "Invented REF match",
+      "accession": "RCV999999990.1",
+      "variant": "GRCh38:6:107634825:C>T",
+      "ref": "C",
+      "alt": "T",
+      "observedBase": "C",
+      "status": "match",
+      "reason": "REF matches supplied sequence"
+    },
+    {
+      "id": "reference-qa-1",
+      "name": "Invented REF mismatch",
+      "accession": "RCV999999991.1",
+      "variant": "GRCh38:6:107634825:A>T",
+      "ref": "A",
+      "alt": "T",
+      "observedBase": "C",
+      "status": "mismatch",
+      "reason": "REF differs from supplied sequence"
+    },
+    {
+      "id": "reference-qa-2",
+      "name": "Invented outside-window record",
+      "accession": "RCV999999992.1",
+      "variant": "GRCh38:6:107634900:C>T",
+      "ref": "C",
+      "alt": "T",
+      "observedBase": null,
+      "status": "unassessed",
+      "reason": "Outside supplied window"
+    },
+    {
+      "id": "reference-qa-3",
+      "name": "Invented different-assembly record",
+      "accession": "RCV999999993.1",
+      "variant": "GRCh37:6:107956029:C>T",
+      "ref": "C",
+      "alt": "T",
+      "observedBase": null,
+      "status": "unassessed",
+      "reason": "Different assembly"
+    }
+  ],
+  "counts": {
+    "total": 4,
+    "match": 1,
+    "mismatch": 1,
+    "unassessed": 2
+  },
+  "limitations": "REF equality only. ALT, genotype, RCV identity/version, merged accessions, condition aliases and classifications are not validated. No strand/build conversion. Snapshot counts may repeat the same variant. View-local; not included in personal reports."
+}
