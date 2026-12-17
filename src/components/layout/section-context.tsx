@@ -62,7 +62,8 @@ export default function SectionContext() {
     familyProfileSchema,
     validateFamilyProfiles,
   );
-  if (!guide) return null;
+  // The meal workbench owns its live example/personal source and method disclosure.
+  if (!guide || path === "/glucose") return null;
   const saved =
     guide.mode === "family"
       ? family.entries.length

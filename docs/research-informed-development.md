@@ -1,6 +1,6 @@
 # Symphony AI: research-informed development
 
-Library updated: **2026-12-01**. Individual source review dates are retained below.
+Library updated: **2026-12-17**. Individual source review dates are retained below.
 
 This pass reviews all 18 original sections. It adopts interface and data-quality patterns while keeping unimplemented integrations and clinical interpretation explicitly separate from imported observations. The catalog behind the app and this document is `src/data/research.ts`; regenerate this document with `npm run docs:research`.
 
@@ -723,3 +723,5 @@ Boundary: Our fixed-window observed summaries and quality gates are an explorato
 A normal app session does not perform background research or refresh external evidence. These are documented next steps, not completed capabilities.
 
 - 2026-12-17: Genome Tracker adds an optional local [reference equality check](methods/genome-reference-v1.md), a prerequisite to a pinned ClinVar adapter. Pinned NCBI assembly reports/windows and deprecated MacArthur parser methods informed exact build/version/range/REF gates. The HF summary card was screened and deferred for missing release pins and insufficient RCV scope. Public-reference indexing and synthetic negatives were reproduced (84 cases, 50 molecule mappings); no ClinVar classification or model performance was reproduced. Responsive cards retain the same scheme, pending user acceptance.
+
+- 2026-12-17 product milestone: the [meal-response workbench](methods/meal-response-v1.md) replaces the glucose page's metadata-first entry point with a paired input → selected curve/area/peak → repeated-recipe distribution → readable report workflow. Existing daily audits remain under Daily glucose; example and personal modes stay separate. Positive crossing areas reproduce a published numerical reference and independent exact-rational cases. iglu plotting/method distinctions and Tozzi baseline sensitivity informed our own implementation; no clinical/predictive findings or GPL source were reproduced/copied. User visual acceptance remains pending.

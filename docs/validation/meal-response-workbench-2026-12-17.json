@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-17",
+  "branch": "codex/meal-response-workbench",
+  "base": "f462424299dbf1d93915db47f8105396d38fc964",
+  "method": "symphony-meal-response-v1",
+  "syntheticOnly": true,
+  "delivered": "Paired CGM and meal inputs \u2192 selected event-aligned response \u2192 repeated-recipe comparisons \u2192 scoped readable and reproducible reports",
+  "checks": {
+    "tests": {
+      "passed": 305,
+      "failed": 0,
+      "new": 14
+    },
+    "typecheck": "pass",
+    "productionBuild": "pass",
+    "independentReference": {
+      "mathCases": 6,
+      "fullPipelineCases": 60,
+      "oracle": "Python fractions, independent exact-rational arithmetic; seed 20261217",
+      "artifact": "meal-response-reference-2026-12-17.json",
+      "publishedArithmetic": "Brouns 2005 Table 5/Fig 12: positive 85.91483949121745 and signed 75.9 mmol\u00b7min/L",
+      "scope": "Arithmetic reproduction and synthetic pipelines, not a human-cohort or clinical validation"
+    },
+    "performance": "meal-response-performance-2026-12-17.json",
+    "originalCheckout": {
+      "head": "c032dcc075e6759c6174e283421bfa3f4963703e",
+      "branch": "codex/cgm-cadence-review",
+      "status": "clean, preserved without edits"
+    }
+  },
+  "browser": {
+    "runtime": "Chrome extension; production Next.js on isolated 127.0.0.1:3141",
+    "input": "Only invented public fixtures: 334 CGM readings through Import paste/preview/save and 13 meals through Diet paste/review/replace",
+    "observed": [
+      "Empty personal store opens Example workspace; My records remains empty without example substitution",
+      "Imported paired fixtures automatically open My records; 12 eaten, 9 ready, 3 held and 1 planned",
+      "Selected recipe, actual sample dots, incremental/absolute scale, repeat median and 25\u201375% observed band render",
+      "Review repeats selects the latest eligible meal; Rice & chicken on December 3 has area 222, rise 3.70 and peak time 35 min",
+      "A single-date filter removes the repeat band when fewer than three eligible occasions remain",
+      "Held 40-min gap remains disconnected, 80/120 supported minutes (67%); metrics blank; overlapping/planned outcomes retained",
+      "Rice search/report scope has 4 rows with areas 222, 168, 192 and one held event",
+      "In-app full eaten report preview has 12 rows, 9 eligible, 3 held and explicit simulation origin",
+      "Daily glucose trace and hourly quality audit remain available",
+      "Invalid display timezone shows error and disables exports; Device default restores applied settings",
+      "Example label stays on selected response screenshots; personal and simulation modes remain separate"
+    ],
+    "layout": [
+      {
+        "viewportWidth": 320,
+        "clientWidth": 315,
+        "scrollWidth": 315
+      },
+      {
+        "viewportWidth": 390,
+        "clientWidth": 385,
+        "scrollWidth": 385
+      },
+      {
+        "clientWidth": 1723,
+        "scrollWidth": 1723
+      }
+    ],
+    "viewportOverride": "reset after inspection",
+    "standaloneHtml": {
+      "sharedSerializer": true,
+      "renderedInBrowser": true,
+      "sameBytesAsCommittedArtifact": true,
+      "artifact": {
+        "path": "docs/examples/meal-response-report-synthetic.html",
+        "bytes": 11073,
+        "sha256": "765abe63f1c0f338f8052e6bf4083e0998cebd676c280008bda965a8f43a6627"
+      },
+      "inspection": "Readable source warning, 12/9/3 counts, selected SVG curve and two tables including all 12 eaten events; served only this invented artifact on 127.0.0.1:3142"
+    },
+    "nativeDownload": "HTML download event retrieval timed out after 12 seconds. No saved/opened native downloaded file was verified; artifact serialization/rendering is not counted as native file saving.",
+    "existingPr12ManualJsonGate": "Unchanged and still pending",
+    "visualAcceptance": "Proposal for explicit user feedback; not recorded as accepted",
+    "notPerformed": [
+      "Print-dialog or printed-page inspection",
+      "Full screen-reader audit",
+      "Other browser engines",
+      "Paired human-data clinical or biological validation"
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "docs/screenshots/symphony-meal-report-artifact-2026-12-17.jpg",
+      "bytes": 63984,
+      "sha256": "a169491a9d3eeaa6c194991c1824805696adff6a1c6e3370349df2bc3cc2d109"
+    },
+    {
+      "path": "docs/screenshots/symphony-meal-workbench-320-2026-12-17.jpg",
+      "bytes": 28050,
+      "sha256": "7cbb5fe6e5ab0241320fca48d37d44cbfc56584429c2d86f1ba3d0b05b09ec4e"
+    },
+    {
+      "path": "docs/screenshots/symphony-meal-workbench-comparisons-2026-12-17.jpg",
+      "bytes": 96861,
+      "sha256": "685b18906d59b85c9c82884de4570c92bd5b4e9f63c90af3596d17c27b9be1b9"
+    },
+    {
+      "path": "docs/screenshots/symphony-meal-workbench-desktop-2026-12-17.jpg",
+      "bytes": 95540,
+      "sha256": "47cef60330d1d2da7f9f3f273a7842ad808b22ee69c34c2eaf77121fafdd7047"
+    },
+    {
+      "path": "docs/screenshots/symphony-meal-workbench-mobile-2026-12-17.jpg",
+      "bytes": 31153,
+      "sha256": "62528eba6b894a3d048144a49e4737c8ffda6facfc8193bc12bfd11d254ce834"
+    },
+    {
+      "path": "docs/screenshots/symphony-meal-workbench-mobile-metrics-2026-12-17.jpg",
+      "bytes": 32244,
+      "sha256": "179bd97f9828ee276a596e8189fedab030e006f38b5d78fe57cf5c9c1f3bf3dc"
+    },
+    {
+      "path": "docs/screenshots/symphony-meal-workbench-overview-2026-12-17.jpg",
+      "bytes": 90601,
+      "sha256": "2e5e6d1682defcc462574a35d3196d58995cb064ba37c6cccd0165d53acb3fab"
+    },
+    {
+      "path": "docs/screenshots/symphony-meal-workbench-report-2026-12-17.jpg",
+      "bytes": 92901,
+      "sha256": "9fa9de54176ee7f89f3f3f2bb1285d166f4cf5213480c7f2d273a8c6f2868936"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/lib/meal-response.ts",
+      "bytes": 15551,
+      "sha256": "4a5d837bef4cff3a8315f05c18d92e3b0602a531913928ae97b4dec02f59b9a4"
+    },
+    {
+      "path": "src/lib/meal-response-report.ts",
+      "bytes": 8918,
+      "sha256": "02cffad392faf27cc8a49dca1eb68e96bc59f80100e31ce594615b04da829621"
+    },
+    {
+      "path": "src/components/meal-response-workbench.tsx",
+      "bytes": 51493,
+      "sha256": "1361c6738168bc4004d8853275921dcfc8692cd74051da5307f7785ee18fb7a1"
+    },
+    {
+      "path": "src/components/meal-response-workbench.module.css",
+      "bytes": 2398,
+      "sha256": "8f38ac7d4035a7788ea7936b64811da2f8e1e9e83c38ec6d1f21035ac8951acd"
+    },
+    {
+      "path": "src/components/glucose-details.tsx",
+      "bytes": 22277,
+      "sha256": "e8407302b8f6a633d30b5f55e9308cb3c32b167d8ec4c387109363cfa39c6e03"
+    },
+    {
+      "path": "src/data/meal-response-example.ts",
+      "bytes": 2999,
+      "sha256": "9d16c825df4118643dd3172737cde7cdf93cf2571c92e5005e7cf07d14a3b985"
+    },
+    {
+      "path": "tests/meal-response.test.ts",
+      "bytes": 13926,
+      "sha256": "b6fcfd39c71deb9e36b81828da06fadc7f695333b98333ba8682f4e1338fc378"
+    },
+    {
+      "path": "scripts/benchmarks/meal-response-reference.py",
+      "bytes": 2730,
+      "sha256": "500006ccc9d7d6fa1b5427cd0d215199f34fa9d89f962527937545315f5a6d5f"
+    }
+  ],
+  "research": {
+    "accessDate": "2026-12-17",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1079/NRR2005100",
+        "status": "Published methodology, 2005",
+        "use": "Exact positive-area zero crossings and signed-area distinction; printed numerical example independently reproduced",
+        "license": "Author copyright; no paper text, PDF or figures redistributed"
+      },
+      {
+        "url": "https://github.com/irinagain/iglu/tree/f4151a786cbd2ad67e06bee21e7177301a87dc11",
+        "version": "4.5.5",
+        "commit": "f4151a786cbd2ad67e06bee21e7177301a87dc11",
+        "license": "GPL >=2",
+        "inspected": [
+          "DESCRIPTION",
+          "R/AUC.R",
+          "R/plot_agp.R"
+        ],
+        "use": "Explicit reconstruction and distribution displays; no copied code, R execution or numerical equivalence claim"
+      },
+      {
+        "url": "https://arxiv.org/abs/2604.13141v1",
+        "status": "Preprint, submitted 2026-04-14",
+        "license": "CC BY 4.0",
+        "use": "Per-meal baseline and repeated-meal limitations; window, missingness and crossing integration differ; no biological findings or predictive model reproduced"
+      }
+    ]
+  },
+  "limits": [
+    "Baseline, support and overlap gates are engineering choices with stated estimands, not validated clinical cutoffs",
+    "Descriptive within-record associations; unlogged intake, sleep, activity, medication and sensor error may confound",
+    "No glycaemic index, food causal ranking, diagnosis or response prediction",
+    "Repeat ranges and bands are observed spread, not confidence intervals",
+    "JSON intentionally contains the complete saved CGM and meal inputs even when the view is filtered",
+    "Native browser saving remains unverified; old PR12 work is untouched"
+  ],
+  "next": "Validate fixed meal-response method on a license-reviewed public paired CGM/meal dataset, then refine this same visual scheme from user feedback"
+}

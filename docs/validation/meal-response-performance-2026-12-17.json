@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-17",
+  "syntheticOnly": true,
+  "node": "v24.7.0",
+  "readings": 8640,
+  "meals": 90,
+  "ready": 90,
+  "analyzeMs": 129.0412080000001,
+  "chartMs": 7.270125000000007,
+  "chartPoints": 31,
+  "sourceUnchanged": true,
+  "limits": "One local Node observation, not browser latency, clinical validity or model performance."
+}

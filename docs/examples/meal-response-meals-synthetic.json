@@ -1,0 +1,280 @@
+{
+  "format": "symphony-ledger-v1",
+  "kind": "meals",
+  "updatedAt": "2026-12-17T00:00:00Z",
+  "entries": [
+    {
+      "id": "example-1-0",
+      "name": "Oat & berry bowl",
+      "at": "2026-12-01T00:00:00.000Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Oat & berry bowl · invented label",
+          "grams": 100,
+          "portionBasis": "weighed",
+          "kcal100": 336,
+          "protein100": 15,
+          "carbs100": 42,
+          "fat100": 12,
+          "fiber100": null,
+          "source": "Invented example label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Simulated example; not a measured food response."
+    },
+    {
+      "id": "example-1-1",
+      "name": "Rice & chicken",
+      "at": "2026-12-01T05:00:00.000Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Rice & chicken · invented label",
+          "grams": 100,
+          "portionBasis": "weighed",
+          "kcal100": 514,
+          "protein100": 32,
+          "carbs100": 65,
+          "fat100": 14,
+          "fiber100": null,
+          "source": "Invented example label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Simulated example; not a measured food response."
+    },
+    {
+      "id": "example-1-2",
+      "name": "Lentil salad",
+      "at": "2026-12-01T10:00:00.000Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Lentil salad · invented label",
+          "grams": 100,
+          "portionBasis": "weighed",
+          "kcal100": 344,
+          "protein100": 18,
+          "carbs100": 32,
+          "fat100": 16,
+          "fiber100": null,
+          "source": "Invented example label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Simulated example; not a measured food response."
+    },
+    {
+      "id": "example-2-0",
+      "name": "Oat & berry bowl",
+      "at": "2026-12-02T00:00:00.000Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Oat & berry bowl · invented label",
+          "grams": 100,
+          "portionBasis": "weighed",
+          "kcal100": 336,
+          "protein100": 15,
+          "carbs100": 42,
+          "fat100": 12,
+          "fiber100": null,
+          "source": "Invented example label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Simulated example; not a measured food response."
+    },
+    {
+      "id": "example-2-1",
+      "name": "Rice & chicken",
+      "at": "2026-12-02T05:00:00.000Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Rice & chicken · invented label",
+          "grams": 100,
+          "portionBasis": "weighed",
+          "kcal100": 514,
+          "protein100": 32,
+          "carbs100": 65,
+          "fat100": 14,
+          "fiber100": null,
+          "source": "Invented example label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Simulated example; not a measured food response."
+    },
+    {
+      "id": "example-2-2",
+      "name": "Lentil salad",
+      "at": "2026-12-02T10:00:00.000Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Lentil salad · invented label",
+          "grams": 100,
+          "portionBasis": "weighed",
+          "kcal100": 344,
+          "protein100": 18,
+          "carbs100": 32,
+          "fat100": 16,
+          "fiber100": null,
+          "source": "Invented example label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Simulated example; not a measured food response."
+    },
+    {
+      "id": "example-3-0",
+      "name": "Oat & berry bowl",
+      "at": "2026-12-03T00:00:00.000Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Oat & berry bowl · invented label",
+          "grams": 100,
+          "portionBasis": "weighed",
+          "kcal100": 336,
+          "protein100": 15,
+          "carbs100": 42,
+          "fat100": 12,
+          "fiber100": null,
+          "source": "Invented example label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Simulated example; not a measured food response."
+    },
+    {
+      "id": "example-3-1",
+      "name": "Rice & chicken",
+      "at": "2026-12-03T05:00:00.000Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Rice & chicken · invented label",
+          "grams": 100,
+          "portionBasis": "weighed",
+          "kcal100": 514,
+          "protein100": 32,
+          "carbs100": 65,
+          "fat100": 14,
+          "fiber100": null,
+          "source": "Invented example label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Simulated example; not a measured food response."
+    },
+    {
+      "id": "example-3-2",
+      "name": "Lentil salad",
+      "at": "2026-12-03T10:00:00.000Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Lentil salad · invented label",
+          "grams": 100,
+          "portionBasis": "weighed",
+          "kcal100": 344,
+          "protein100": 18,
+          "carbs100": 32,
+          "fat100": 16,
+          "fiber100": null,
+          "source": "Invented example label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Simulated example; not a measured food response."
+    },
+    {
+      "id": "example-overlap",
+      "name": "Oat & berry bowl",
+      "at": "2026-12-04T00:00:00.000Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Oat & berry bowl · invented label",
+          "grams": 100,
+          "portionBasis": "weighed",
+          "kcal100": 336,
+          "protein100": 15,
+          "carbs100": 42,
+          "fat100": 12,
+          "fiber100": null,
+          "source": "Invented example label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Simulated example; not a measured food response."
+    },
+    {
+      "id": "example-snack",
+      "name": "Mid-morning snack",
+      "at": "2026-12-04T01:00:00.000Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Oat & berry bowl · invented label",
+          "grams": 100,
+          "portionBasis": "weighed",
+          "kcal100": 336,
+          "protein100": 15,
+          "carbs100": 42,
+          "fat100": 12,
+          "fiber100": null,
+          "source": "Invented example label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Simulated overlap example."
+    },
+    {
+      "id": "example-gap",
+      "name": "Rice & chicken",
+      "at": "2026-12-04T05:00:00.000Z",
+      "status": "eaten",
+      "foods": [
+        {
+          "name": "Rice & chicken · invented label",
+          "grams": 100,
+          "portionBasis": "weighed",
+          "kcal100": 514,
+          "protein100": 32,
+          "carbs100": 65,
+          "fat100": 14,
+          "fiber100": null,
+          "source": "Invented example label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Simulated example; not a measured food response."
+    },
+    {
+      "id": "example-planned",
+      "name": "Oat & berry bowl",
+      "at": "2026-12-05T00:00:00.000Z",
+      "status": "planned",
+      "foods": [
+        {
+          "name": "Oat & berry bowl · invented label",
+          "grams": 100,
+          "portionBasis": "weighed",
+          "kcal100": 336,
+          "protein100": 15,
+          "carbs100": 42,
+          "fat100": 12,
+          "fiber100": null,
+          "source": "Invented example label",
+          "sourceUrl": ""
+        }
+      ],
+      "notes": "Planned example, excluded from observed responses."
+    }
+  ]
+}
