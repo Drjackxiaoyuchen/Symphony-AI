@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-12-01";
+export const RESEARCH_DATE = "2026-12-17";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -10,6 +10,39 @@ export type ResearchSource = {
   reviewedAt?: string; // Original sources: 2026-11-16; newer reviews override this.
 };
 export const RESEARCH_SOURCES: ResearchSource[] = [
+  {
+    id: "meal-positive-area",
+    title: "Brouns et al. — positive incremental area (2005)",
+    kind: "Paper",
+    reviewedAt: "2026-12-17",
+    url: "https://doi.org/10.1079/NRR2005100",
+    learning:
+      "Split linearly reconstructed glucose curves at baseline crossings; distinguish positive area from net signed area.",
+    boundary:
+      "Printed Table 5 arithmetic independently reproduced as 85.91484 mmol·min/L (illustration approximately 86.0). This is mathematical validation, not a GI test or clinical validation. Copyrighted paper/figures are not redistributed; the small numerical reference is attributed.",
+  },
+  {
+    id: "meal-iglu-profile",
+    title: "iglu 4.5.5 — AUC and variability profiles",
+    kind: "Repository",
+    reviewedAt: "2026-12-17",
+    url: "https://github.com/irinagain/iglu/tree/f4151a786cbd2ad67e06bee21e7177301a87dc11",
+    learning:
+      "Show the selected curve with a repeat median and descriptive percentile band; declare interpolation and area denominators.",
+    boundary:
+      "AUC.R, plot_agp.R and DESCRIPTION/GPL >=2 inspected. No code copied or dependency installed. Our 2h positive meal area, 15-minute gap limit and unsmoothed event-aligned bands differ from iglu's hourly/daily AUC and modal-day profiles; no numerical equivalence is claimed.",
+  },
+  {
+    id: "meal-baseline-sensitivity",
+    title: "Tozzi — baseline variation across repeated meals (preprint v1)",
+    kind: "Paper",
+    reviewedAt: "2026-12-17",
+    url: "https://arxiv.org/abs/2604.13141v1",
+    learning:
+      "Treat each meal's baseline separately and expose sensitivity to baseline choice before interpreting repeated responses.",
+    boundary:
+      "Methods inspected; median [-25,-5] min and preprint findings are not reproduced. Symphony uses observed [-30,0) min, compares median and mean baselines and uses exact positive crossing areas. No history model or inference about causal food effects is adopted.",
+  },
   {
     id: "fhir-cross-import-identity",
     title: "FHIR R4 logical IDs, complete references and Patient links",
@@ -545,24 +578,23 @@ export const SECTION_GUIDES: SectionGuide[] = [
     title: "Glucose & Diet",
     group: "Daily health",
     mode: "cgm",
-    inputs: "Timestamped CGM CSV / Excel with declared units",
+    inputs:
+      "Normalized CGM readings plus dated eaten-meal records with declared ingredients and portions",
     pipeline: [
-      "Validate and normalize readings",
-      "Measure coverage and duration-weighted ranges",
-      "Audit hourly support, missing-time bounds and daily traces",
+      "Align each meal to its UTC-relative CGM window",
+      "Measure positive and signed 2h area, peak rise, peak time and baseline sensitivity",
+      "Compare repeated recipes, inspect daily support and export source-bound analysis reports",
     ],
     output:
-      "Date-selectable trace, interactive hourly coverage audit, missing-duration TIR bounds, exploratory hourly profile and CSV/JSON reports",
+      "Interactive meal-response workbench, repeated-recipe comparisons, daily explorer and scoped CSV / full-input JSON / readable HTML report",
     current:
-      "Local duration-weighted metrics, missing-calendar-day/hour audit including DST, algebraic TIR sensitivity bounds and reproducible hourly exports. Personal meal summaries retain observation quality gates.",
-    next: "Add user-confirmed sensor cadence and report time zone, then reference-validation against an independent CGM package. Medical Records, Genome Tracker, Medicine Checker and Family Hub now have local source workflows; remaining clinical interpretations stay unimplemented.",
+      "Complete paired example and personal import workflow. Short-gap linear reconstruction, exact positive crossing areas, explicit incomplete/overlap states, strict declared-recipe grouping and descriptive repeat ranges. Personal records and simulation remain separate.",
+    next: "Collect user UI feedback; validate the meal estimands against an independently licensed public paired dataset before predictive or causal claims. Preserve the separate cadence draft and its manual file gate.",
     sources: [
-      "nightscout",
-      "iglu",
+      "meal-positive-area",
+      "meal-iglu-profile",
+      "meal-baseline-sensitivity",
       "cgm-consensus",
-      "iglu-lasagna",
-      "cgm-missingness",
-      "meal-variability",
     ],
   },
   {

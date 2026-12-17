@@ -6,15 +6,25 @@ Symphony AI is a local personal health workspace for glucose, laboratory results
 
 Personal measurements and illustrative results have distinct labels. The daily-record modules work with saved personal data. Remaining research sections are labeled demonstrations; their scores, risk estimates and recommendations are not validated personal results.
 
-![Symphony AI glucose workspace — proposed UI with synthetic data](docs/screenshots/symphony-glucose-overview-2026-11-19.jpg)
+![Symphony AI meal response workbench — simulated paired example](docs/screenshots/symphony-meal-workbench-desktop-2026-12-17.jpg)
 
-## Latest revision for UI review — 2026-12-17
+## Glucose & food analysis workbench — 2026-12-17
+
+**A complete analysis workflow is now available in Glucose & Diet:** choose a meal, inspect its event-aligned curve, measure two-hour positive area/peak rise/peak time, compare repeated declared recipes, then preview or export the analysis report. The same copper/ivory scheme now puts findings and charts first, with technical details behind an expandable panel.
+
+- **Try it:** run `npm ci` and `npm run dev`, open `/glucose` and choose **Example workspace**. A paired in-memory example demonstrates nine eligible responses, three held cases and repeat variability. These food differences are invented, never personal predictions.
+- **Use your records:** import a CGM export through preview/save, log dated meals in Diet & Nutrition, then choose **My records**. Date/search/status filters, phone meal selection, raw/relative curves and repeat context work together. Examples never fill missing personal inputs.
+- **Take the results:** scoped CSV, a full-input reproducible JSON, a self-contained HTML report and a printable in-app preview. See the [complete readable example report](docs/examples/meal-response-report-synthetic.html), [mobile preview](docs/screenshots/symphony-meal-workbench-mobile-2026-12-17.jpg) and [report preview](docs/screenshots/symphony-meal-workbench-report-2026-12-17.jpg).
+
+[Scientific method, sources and limits](docs/methods/meal-response-v1.md): exact positive-area crossing triangles, per-meal baseline sensitivity, bounded interpolation/missingness and explicit intake-overlap holds. Repeat ranges are descriptive, not confidence intervals or causal food rankings. 305 tests, an independent exact-rational oracle including the published numerical example and 60 irregular windows, typecheck and production build pass. Desktop/mobile interactions use production code. Native download retrieval is disclosed separately; serializers alone do not establish file saving. **UI acceptance remains yours.**
+
+## Genome reference prerequisite — 2026-12-17
 
 **Genome Tracker now checks saved SNV reference alleles against a versioned FASTA window.** Choose an assembly, paste one forward RefSeq window, and inspect matches, mismatches and explicitly unassessed snapshots. Mobile cards keep both bases and the reason visible; the copper/ivory scheme is retained as a proposal for your acceptance.
 
 ![Genome reference check — invented transcriptions and public reference sequence](docs/screenshots/symphony-genome-reference-desktop-2026-12-17.jpg)
 
-All 291 tests, typecheck and production build pass. Independent Python source indexing supplies 84 equality cases; 50 primary chromosome accession/length mappings are checked against pinned NCBI reports. See [method, sources and validation limits](docs/methods/genome-reference-v1.md) and [mobile results](docs/screenshots/symphony-genome-reference-mobile-2026-12-17.jpg). This checks equality with supplied bases, **not source authenticity, personal carriage or ClinVar classification**. Results are page-local; native export file saving remains unverified. The pinned condition-specific ClinVar release adapter remains next.
+All 291 tests, typecheck and production build pass. Independent Python source indexing supplies 84 equality cases; 50 primary chromosome accession/length mappings are checked against pinned NCBI reports. See [method, sources and validation limits](docs/methods/genome-reference-v1.md) and [mobile results](docs/screenshots/symphony-genome-reference-mobile-2026-12-17.jpg). This checks equality with supplied bases, **not source authenticity, personal carriage or ClinVar classification**. Results are page-local; native export file saving remains unverified. The pinned condition-specific ClinVar release adapter remains queued after the glucose/food milestone.
 
 ## Glucose viewing-clock revision — 2026-12-16
 
@@ -198,7 +208,7 @@ Supplements, Diet & Nutrition and Fitness start empty and save your records loca
 - **Fitness:** record session time, duration, status and sets. Only completed sessions enter activity totals. External-load volume is repetitions × load in kg (1 lb = 0.45359237 kg); bodyweight mass is not inferred. Days without logs are missing. There is no calorie-burn or recovery score.
 - **Dashboard:** combine the above with imported CGM, labs and genotype calls. The daily date selector applies to logged intake/training; CGM retains its full-upload window. No composite health score is generated.
 
-Dated eaten meals appear on personal CGM traces, with a fixed exploratory context window. A numeric summary requires at least two pre-meal readings spanning five minutes (latest within 15 minutes), at least four post-meal readings starting within 15 minutes and reaching 105 minutes, at least 80% observed coverage over two hours, and no overlapping logged meal from −30 to +120 minutes. Baseline is the pre-meal sample mean, peak is the maximum observed post-meal value, and the difference is reported in mmol/L. These are our transparent quality gates, not a reproduction of a published prediction model. Sensor error, prior intake, activity and unlogged meals remain potential influences; repeated observations are needed before inferring stable food responses.
+The new Glucose & Diet workbench uses the [fixed two-hour meal-response v1 method](docs/methods/meal-response-v1.md) described above. The older default personal report v2 retains a separate exploratory meal-context summary for compatibility: a numeric summary requires at least two pre-meal readings spanning five minutes (latest within 15 minutes), at least four post-meal readings starting within 15 minutes and reaching 105 minutes, at least 80% observed coverage over two hours, and no overlapping logged meal from −30 to +120 minutes. Baseline is the pre-meal sample mean, peak is the maximum observed post-meal value, and the difference is reported in mmol/L. These are our transparent quality gates, not a reproduction of a published prediction model. Sensor error, prior intake, activity and unlogged meals remain potential influences; repeated observations are needed before inferring stable food responses.
 
 The full personal report is now `symphony-report-v2` and includes these ledgers, their source notes, derived summaries and method boundaries. Use module-specific JSON backups for restoration.
 

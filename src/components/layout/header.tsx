@@ -22,7 +22,13 @@ export default function Header() {
         </p>
         <h1 className="font-serif text-[24px] text-stone-800">{title}</h1>
       </div>
-      <div className="flex items-center gap-4 text-caption">
+      <div
+        className={
+          pathname === "/glucose"
+            ? "hidden sm:flex items-center gap-4 text-caption"
+            : "flex items-center gap-4 text-caption"
+        }
+      >
         <Link
           href="/research"
           className="flex gap-1.5 items-center text-stone-500"
