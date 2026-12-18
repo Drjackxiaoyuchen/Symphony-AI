@@ -374,6 +374,124 @@ export const MEAL_RESPONSE_LIMITS = [
   "Repeat ranges and interquartile bands describe these records, not confidence intervals, predictions or causal effects.",
   "Baseline/gap/intake gates are explicit engineering choices, not validated clinical cutoffs. Daily TIR uses its separate capped left-hold estimator.",
 ];
+// A difference between two recorded occasions, never an intervention-effect estimate.
+export function mealPairComparison(
+  events: MealResponse[],
+  selectedId: string | null,
+  referenceId: string | null | undefined,
+) {
+  const selected = events.find((e) => e.meal.id === selectedId),
+    reference = events.find((e) => e.meal.id === referenceId);
+  if (
+    !selected ||
+    !reference ||
+    selected === reference ||
+    selected.meal.id === reference.meal.id ||
+    selected.status !== "ready" ||
+    reference.status !== "ready" ||
+    !selected.metrics ||
+    !reference.metrics ||
+    selected.recipeKey !== reference.recipeKey
+  )
+    return null;
+  const quantities = [
+    [
+      "baseline",
+      "Pre-meal median",
+      "mmol/L",
+      selected.baseline!,
+      reference.baseline!,
+    ],
+    [
+      "iAuc",
+      "Positive iAUC · 2h",
+      "mmol·min/L",
+      selected.metrics.iAuc,
+      reference.metrics.iAuc,
+    ],
+    [
+      "netAuc",
+      "Signed net area · 2h",
+      "mmol·min/L",
+      selected.metrics.netAuc,
+      reference.metrics.netAuc,
+    ],
+    [
+      "peakRise",
+      "Peak rise",
+      "mmol/L",
+      selected.metrics.peakRise,
+      reference.metrics.peakRise,
+    ],
+    [
+      "timeToPeak",
+      "Time to peak",
+      "min",
+      selected.metrics.timeToPeak,
+      reference.metrics.timeToPeak,
+    ],
+    [
+      "delta120",
+      "Change at two hours",
+      "mmol/L",
+      selected.metrics.delta120,
+      reference.metrics.delta120,
+    ],
+  ] as const;
+  return {
+    method: "symphony-meal-pair-v1",
+    selectedId: selected.meal.id,
+    referenceId: reference.meal.id,
+    recipeKey: selected.recipeKey,
+    direction: "selected minus reference",
+    quantities: quantities.map(([key, label, unit, a, b]) => ({
+      key,
+      label,
+      unit,
+      selected: a,
+      reference: b,
+      difference: a - b,
+    })),
+    interpretation:
+      "Two recorded occasions with the same declared recipe and portion. Differences describe these records, not a causal food effect, confidence interval or test of repeatability. Baselines are removed separately in the relative curve.",
+  };
+}
+export function mealPairChartRows(
+  selected: MealResponse,
+  reference: MealResponse,
+  incremental = true,
+) {
+  if (
+    !mealPairComparison(
+      [selected, reference],
+      selected.meal.id,
+      reference.meal.id,
+    )
+  )
+    return [];
+  const minutes = new Set(Array.from({ length: 31 }, (_, i) => i * 5 - 30));
+  for (const event of [selected, reference])
+    for (const p of event.curve)
+      if (p.minute >= -30 && p.minute <= 120) minutes.add(p.minute);
+  const value = (e: MealResponse, minute: number) => {
+    const v = curveValue(e.curve, minute);
+    return v === null ? null : v - (incremental ? e.baseline! : 0);
+  };
+  return [...minutes]
+    .sort((a, b) => a - b)
+    .map((minute) => ({
+      minute,
+      value: value(selected, minute),
+      reference: value(reference, minute),
+      observed: selected.curve.some((p) => Math.abs(p.minute - minute) < 1e-7),
+      referenceObserved: reference.curve.some(
+        (p) => Math.abs(p.minute - minute) < 1e-7,
+      ),
+      median: null,
+      band: null,
+      n: 0,
+    }));
+}
 export function mealResponseCsvRows(
   events: MealResponse[],
   origin: string,
@@ -439,6 +557,7 @@ export async function prepareMealResponseReport(
     origin: "personal-import" | "demonstration";
     timeZone: string;
     selectedMealId: string | null;
+    comparisonMealId?: string | null;
     filters: { date: string; search: string; status: string };
     eventIds: string[];
   },
@@ -468,6 +587,11 @@ export async function prepareMealResponseReport(
     }),
     inputAudit: frozen.analysis.inputAudit,
     events,
+    comparison: mealPairComparison(
+      events,
+      frozen.context.selectedMealId,
+      frozen.context.comparisonMealId,
+    ),
     groups: responseGroups(events, frozen.context.timeZone).map(
       ({ rows, ...r }) => ({
         ...r,

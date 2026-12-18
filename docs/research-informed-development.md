@@ -1,8 +1,12 @@
 # Symphony AI: research-informed development
 
-Library updated: **2026-12-17**. Individual source review dates are retained below.
+Library updated: **2026-12-18**. Individual source review dates are retained below.
 
 This pass reviews all 18 original sections. It adopts interface and data-quality patterns while keeping unimplemented integrations and clinical interpretation explicitly separate from imported observations. The catalog behind the app and this document is `src/data/research.ts`; regenerate this document with `npm run docs:research`.
+
+## Active workbench extension — 2026-12-18
+
+[Two-occasion review](methods/meal-pair-v1.md) now lets the user choose two eligible matching recipes, compare individual curves with their own baselines, inspect all six signed quantity differences and keep the pair in readable/reproducible reports. Primary duplicate-meal methods and pinned iglu source informed the descriptive scope. CGMacros was screened at its primary source but not adopted under NC/SA terms. Independent synthetic/reference validation is distinct from the still-pending human paired-data evaluation. UI acceptance and PR #12's native save/open gate remain pending.
 
 ## Implemented in this pass
 

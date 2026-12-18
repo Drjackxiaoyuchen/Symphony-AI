@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-12-17";
+export const RESEARCH_DATE = "2026-12-18";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -10,6 +10,17 @@ export type ResearchSource = {
   reviewedAt?: string; // Original sources: 2026-11-16; newer reviews override this.
 };
 export const RESEARCH_SOURCES: ResearchSource[] = [
+  {
+    id: "meal-duplicate-variability",
+    title: "Hengist et al. — variability of duplicate meals (2025 issue)",
+    kind: "Paper",
+    reviewedAt: "2026-12-18",
+    url: "https://doi.org/10.1016/j.ajcnut.2024.10.007",
+    learning:
+      "Inspect individual repeated occasions and their own baselines before interpreting aggregate meal responses.",
+    boundary:
+      "Primary methods inspected. The paper's signed, time-averaged area, mixed-effects ICC and Bland–Altman analyses are not reproduced. Symphony reports positive and signed areas separately, descriptive pair differences only; no reliability, confidence interval or causal finding is inferred from two occasions. No paper text/data/code redistributed.",
+  },
   {
     id: "meal-positive-area",
     title: "Brouns et al. — positive incremental area (2005)",
@@ -594,6 +605,7 @@ export const SECTION_GUIDES: SectionGuide[] = [
       "meal-positive-area",
       "meal-iglu-profile",
       "meal-baseline-sensitivity",
+      "meal-duplicate-variability",
       "cgm-consensus",
     ],
   },
