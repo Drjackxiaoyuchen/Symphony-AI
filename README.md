@@ -8,6 +8,14 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI meal response workbench — simulated paired example](docs/screenshots/symphony-meal-workbench-desktop-2026-12-17.jpg)
 
+## Compare two meal occasions — 2026-12-18
+
+**Inspect two matching meal records directly.** In Glucose & Diet, select a response-ready meal and choose **Compare another occasion**. Solid/dashed curves share a meal-relative axis; each relative curve removes its own baseline. A six-quantity table separates baseline shifts, exposure, peak and timing differences. The comparison is retained in report preview, HTML, JSON and selected-row CSV fields. Only eligible records with the same declared recipe/portion inside the current filters can be compared.
+
+![Two occasion comparison — invented data, proposed Symphony AI UI](docs/screenshots/symphony-meal-pair-desktop-2026-12-18.jpg)
+
+[Mobile preview](docs/screenshots/symphony-meal-pair-mobile-2026-12-18.jpg) · [Readable paired example](docs/examples/meal-pair-report-synthetic.html) · [Methods, primary sources and validation](docs/methods/meal-pair-v1.md). The invented example shows 108.02 versus 156.02 mmol·min/L, difference −48.00, without interpreting this as an improvement or food effect. 311 tests, typecheck and build pass; actual desktop/mobile and standalone-report rendering inspected. Native download saving remains unverified; UI acceptance remains yours.
+
 ## Glucose & food analysis workbench — 2026-12-17
 
 **A complete analysis workflow is now available in Glucose & Diet:** choose a meal, inspect its event-aligned curve, measure two-hour positive area/peak rise/peak time, compare repeated declared recipes, then preview or export the analysis report. The same copper/ivory scheme now puts findings and charts first, with technical details behind an expandable panel.

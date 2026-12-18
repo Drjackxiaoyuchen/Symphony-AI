@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-18",
+  "branch": "codex/meal-repeat-comparison",
+  "base": "56a2d16d93895aeb064f20a33434ac414bce8305",
+  "method": "symphony-meal-pair-v1",
+  "syntheticOnly": true,
+  "capability": "Choose two response-ready matching meal occasions, overlay their individual curves, inspect own baselines and signed differences, retain selection in reports",
+  "checks": {
+    "testsPassed": 311,
+    "testsFailed": 0,
+    "newTests": 6,
+    "independentlySpecifiedPairs": 30,
+    "sourceOracle": "meal-response-reference-2026-12-17.json (60 independent Python/Fractions windows)",
+    "typecheck": "pass",
+    "productionBuild": "pass",
+    "unchangedMealMethod": "symphony-meal-response-v1"
+  },
+  "browser": {
+    "runtime": "Production Next.js; Chrome extension; isolated 127.0.0.1:3143",
+    "input": "Existing invented paired example, no personal records used",
+    "observed": [
+      "Reference selector offers only two other eligible Oat recipe occasions",
+      "December 3 versus December 2: area difference -48.00, peak rise difference -0.80, baseline difference +0.15",
+      "Solid and dashed individual curves replace aggregate band; absolute/relative scales both available",
+      "Single-date filter removes pair and disables reference picker",
+      "Held filter refuses pair comparison",
+      "Phone meal picker changing recipe removes incompatible pair",
+      "Report preview retains comparison and all 12 eaten records",
+      "Standalone generated HTML shows two curves, six-quantity table and retained scope"
+    ],
+    "documentWidths": [
+      {
+        "viewport": 390,
+        "client": 385,
+        "scroll": 385
+      },
+      {
+        "viewport": 320,
+        "client": 315,
+        "scroll": 315
+      },
+      {
+        "client": 1723,
+        "scroll": 1723
+      }
+    ],
+    "narrowTableRegion": {
+      "client": 215,
+      "scroll": 299
+    },
+    "viewportOverride": "reset",
+    "consoleErrors": [],
+    "connectionRecovery": "Initial browser control timed out; inventory discovery and binding the available Chrome connection restored inspection",
+    "nativeJsonSaving": "Download event retrieval timed out after 10 seconds; no saved/opened native file verified",
+    "standaloneHtml": "Generated artifact served from a temporary directory; bytes match repository artifact; rendering inspected separately from native saving",
+    "visualAcceptance": "Proposal only; no user acceptance recorded",
+    "notPerformed": [
+      "Print-dialog inspection",
+      "Full screen-reader audit",
+      "Other browser engines",
+      "Human-cohort or clinical validation"
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "docs/screenshots/symphony-meal-pair-320-2026-12-18.jpg",
+      "bytes": 27305,
+      "sha256": "eaf2486426a316707fc2e920308aedc84658b6495395b281b18b703b4665f113"
+    },
+    {
+      "path": "docs/screenshots/symphony-meal-pair-artifact-2026-12-18.jpg",
+      "bytes": 67333,
+      "sha256": "9dbaeba1a7eff07df4cc14ca730fff06eed1c1b46e6b48f21d76c162a1ea1886"
+    },
+    {
+      "path": "docs/screenshots/symphony-meal-pair-desktop-2026-12-18.jpg",
+      "bytes": 102219,
+      "sha256": "f0c8977d034ace621e3b5263dabd9480627aedcf3088b9cd39c539a357c1c5ae"
+    },
+    {
+      "path": "docs/screenshots/symphony-meal-pair-differences-2026-12-18.jpg",
+      "bytes": 85528,
+      "sha256": "036ed8a953086275fa291a59acba2bcb848821567a388bfd4c2af0d3ab27897d"
+    },
+    {
+      "path": "docs/screenshots/symphony-meal-pair-mobile-2026-12-18.jpg",
+      "bytes": 33740,
+      "sha256": "92c4b066d70e9c4e24d27108bdafcd1b406639b287c0f50cb6d3c22b07e15bca"
+    },
+    {
+      "path": "docs/screenshots/symphony-meal-pair-report-2026-12-18.jpg",
+      "bytes": 86209,
+      "sha256": "c692160f7957bcdd7a72ab8f070f43dcf7682c79228814486303005ea9bd8e49"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/examples/meal-pair-report-synthetic.html",
+      "bytes": 12705,
+      "sha256": "905092fe4ecbf12441c481f062002bb25e32f83ec493b22cbe1c7d5d2f309896"
+    },
+    {
+      "path": "docs/validation/meal-pair-example-2026-12-18.json",
+      "bytes": 107062,
+      "sha256": "208ae5cba8bf919e53f6253977136aa045d406fdede86e31d191a395880c4c21"
+    },
+    {
+      "path": "docs/validation/meal-pair-example-2026-12-18.csv",
+      "bytes": 7614,
+      "sha256": "150c54364a497397ca8b2d03a0a0974275419620d20f4ed82158b467db95e4f5"
+    }
+  ],
+  "research": {
+    "accessDate": "2026-12-18",
+    "sources": [
+      "https://doi.org/10.1016/j.ajcnut.2024.10.007",
+      "https://github.com/irinagain/iglu/tree/f4151a786cbd2ad67e06bee21e7177301a87dc11",
+      "https://physionet.org/content/cgmacros/1.0.0/"
+    ],
+    "licenseDecision": "CGMacros screened only, CC BY-NC-SA 4.0 data/code not downloaded or adopted. iglu GPL >=2 code inspected but not copied or run. Paper used as method reference only."
+  },
+  "preservedWork": {
+    "originalHead": "c032dcc075e6759c6174e283421bfa3f4963703e",
+    "pr12ManualGate": "unchanged and pending"
+  },
+  "next": "Compatible public paired-data validation source/protocol and user UI feedback; no prediction or reliability claim from two occasions"
+}

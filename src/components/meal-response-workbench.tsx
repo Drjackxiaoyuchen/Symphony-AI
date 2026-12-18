@@ -43,6 +43,8 @@ import {
   analyzeMealResponses,
   responseGroups,
   responseChartRows,
+  mealPairChartRows,
+  mealPairComparison,
   prepareMealResponseReport,
   MEAL_RESPONSE_METHOD,
   MEAL_RESPONSE_LIMITS,
@@ -106,15 +108,20 @@ function ResponseCurve({
   peers,
   incremental,
   overlay,
+  reference,
 }: {
   event: MealResponse;
   peers: MealResponse[];
   incremental: boolean;
   overlay: boolean;
+  reference?: MealResponse;
 }) {
   const rows = useMemo(
-    () => responseChartRows(event, overlay ? peers : [], incremental),
-    [event, peers, incremental, overlay],
+    () =>
+      reference
+        ? mealPairChartRows(event, reference, incremental)
+        : responseChartRows(event, overlay ? peers : [], incremental),
+    [event, peers, incremental, overlay, reference],
   );
   if (!rows.some((row) => row.value !== null))
     return (
@@ -131,7 +138,7 @@ function ResponseCurve({
     <div
       className={styles.chart}
       role="img"
-      aria-label={`Glucose response for ${event.meal.name}; time is minutes relative to meal. ${event.metrics ? `Positive incremental area ${event.metrics.iAuc.toFixed(1)} mmol minutes per litre. Peak rise ${event.metrics.peakRise.toFixed(2)} mmol per litre at ${event.metrics.timeToPeak.toFixed(0)} minutes.` : "Incomplete or overlapping data; response metrics withheld."}`}
+      aria-label={`Glucose response for ${event.meal.name}; ${reference ? "solid selected and dashed reference occasion; each relative curve subtracts its own baseline; " : ""}time is minutes relative to meal. ${event.metrics ? `Positive incremental area ${event.metrics.iAuc.toFixed(1)} mmol minutes per litre. Peak rise ${event.metrics.peakRise.toFixed(2)} mmol per litre at ${event.metrics.timeToPeak.toFixed(0)} minutes.` : "Incomplete or overlapping data; response metrics withheld."}`}
     >
       <ResponsiveContainer>
         <ComposedChart
@@ -180,6 +187,11 @@ function ResponseCurve({
                   <p className="mt-1 text-copper-700">
                     Selected: {number(p.value, 2)} mmol/L
                   </p>
+                  {reference && (
+                    <p className="text-slate">
+                      Reference: {number(p.reference, 2)} mmol/L
+                    </p>
+                  )}
                   {p.median !== null && (
                     <p>Repeat median: {number(p.median, 2)} mmol/L</p>
                   )}
@@ -213,6 +225,29 @@ function ResponseCurve({
           />
           <Line
             type="linear"
+            dataKey="reference"
+            name="Reference occasion"
+            stroke="#7B8FA4"
+            strokeWidth={2.5}
+            strokeDasharray="7 4"
+            dot={(props: any) =>
+              props.payload?.referenceObserved && props.value !== null ? (
+                <circle
+                  key={props.index}
+                  cx={props.cx}
+                  cy={props.cy}
+                  r={2.1}
+                  fill="#7B8FA4"
+                />
+              ) : (
+                <g key={props.index} />
+              )
+            }
+            connectNulls={false}
+            isAnimationActive={false}
+          />
+          <Line
+            type="linear"
             dataKey="value"
             name="Selected meal"
             stroke="#8A644B"
@@ -238,6 +273,92 @@ function ResponseCurve({
         </ComposedChart>
       </ResponsiveContainer>
     </div>
+  );
+}
+function PairSummary({
+  pair,
+  selected,
+  reference,
+  zone,
+}: {
+  pair: NonNullable<ReturnType<typeof mealPairComparison>>;
+  selected: MealResponse;
+  reference: MealResponse;
+  zone: string;
+}) {
+  const clock = glucoseDisplay(zone);
+  return (
+    <section
+      className="mt-4 rounded-xl border border-cream-300 bg-cream-50 p-4"
+      aria-label="Two occasion comparison"
+    >
+      <p className="text-micro uppercase tracking-widest text-copper-700">
+        Same recipe · two occasions
+      </p>
+      <h4 className="font-serif text-title mt-1">
+        Two responses, side by side
+      </h4>
+      <div className="flex flex-wrap gap-x-5 gap-y-2 mt-3 text-micro">
+        <span className="text-copper-700">
+          Solid · selected {clock.day(selected.meal.at)}{" "}
+          {clock.time(selected.meal.at)}
+        </span>
+        <span className="text-slate">
+          Dashed · reference {clock.day(reference.meal.at)}{" "}
+          {clock.time(reference.meal.at)}
+        </span>
+      </div>
+      <p className="font-serif text-[28px] text-copper-700 mt-4">
+        {signed(pair.quantities.find((q) => q.key === "iAuc")!.difference)}
+        <span className="font-sans text-micro text-stone-500 ml-2">
+          mmol·min/L · area difference
+        </span>
+      </p>
+      <div
+        className="overflow-x-auto mt-3"
+        tabIndex={0}
+        role="region"
+        aria-label="Occasion difference table"
+      >
+        <table className="w-full text-micro text-left">
+          <thead>
+            <tr>
+              {["Quantity", "Selected", "Reference", "Difference"].map((v) => (
+                <th key={v} className="p-2 font-medium text-stone-500">
+                  {v}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {pair.quantities.map((q) => (
+              <tr key={q.key} className="border-t border-cream-300">
+                <th className="p-2 font-medium">
+                  {q.label}
+                  <span className="block text-stone-500 font-normal">
+                    {q.unit}
+                  </span>
+                </th>
+                <td className="p-2">
+                  {number(q.selected, q.unit === "min" ? 0 : 2)}
+                </td>
+                <td className="p-2">
+                  {number(q.reference, q.unit === "min" ? 0 : 2)}
+                </td>
+                <td className="p-2 font-medium text-copper-700">
+                  {signed(q.difference)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-micro text-stone-500 mt-3">
+        Difference = selected minus reference. Relative curves remove each
+        occasion’s own pre-meal median. Two occasions do not establish a stable
+        response, improvement or food effect.
+      </p>
+    </section>
   );
 }
 function RepeatCards({
@@ -452,6 +573,7 @@ export default function MealResponseWorkbench() {
     ),
     [view, setView] = useState<"responses" | "daily" | "report">("responses"),
     [selectedId, setSelectedId] = useState(""),
+    [referenceId, setReferenceId] = useState(""),
     [search, setSearch] = useState(""),
     [date, setDate] = useState("all"),
     [status, setStatus] = useState("eaten"),
@@ -522,6 +644,15 @@ export default function MealResponseWorkbench() {
       visible[0],
     activeGroup = groups.find((g) => g.key === active?.recipeKey),
     peers = activeGroup?.rows ?? (EMPTY_MEALS as unknown as MealResponse[]);
+  const pair = mealPairComparison(
+      visible,
+      active?.meal.id ?? null,
+      referenceId,
+    ),
+    reference = pair
+      ? visible.find((e) => e.meal.id === pair.referenceId)
+      : undefined,
+    referenceChoices = peers.filter((e) => e.meal.id !== active?.meal.id);
   const readyEvents = visible.filter((e) => e.status === "ready"),
     medianAreas = readyEvents.map((e) => e.metrics!.iAuc).sort((a, b) => a - b),
     typical = medianAreas.length
@@ -534,6 +665,7 @@ export default function MealResponseWorkbench() {
   function changeMode(next: "personal" | "example") {
     setModeChoice(next);
     setSelectedId("");
+    setReferenceId("");
     setDate("all");
     setSearch("");
     setStatus("eaten");
@@ -562,6 +694,7 @@ export default function MealResponseWorkbench() {
           origin,
           timeZone: zone,
           selectedMealId: active?.meal.id ?? null,
+          comparisonMealId: reference?.meal.id ?? null,
           filters: { date, search, status },
           eventIds: visible.map((e) => e.meal.id),
         },
@@ -874,7 +1007,16 @@ export default function MealResponseWorkbench() {
                     peers={peers}
                     incremental={active.baseline !== null}
                     overlay={true}
+                    reference={reference}
                   />
+                  {pair && reference && (
+                    <PairSummary
+                      pair={pair}
+                      selected={active}
+                      reference={reference}
+                      zone={zone}
+                    />
+                  )}
                 </div>
               )}
               <div className="mt-5">
@@ -1071,6 +1213,39 @@ export default function MealResponseWorkbench() {
                             unit="mmol/L from baseline"
                           />
                         </div>
+                        <div className="mt-4 rounded-xl border border-cream-300 bg-cream-50 p-3 no-print">
+                          <label className="text-caption text-stone-700 block">
+                            Compare another occasion
+                            <select
+                              aria-label="Reference meal occasion"
+                              className={fieldClass}
+                              value={reference?.meal.id ?? ""}
+                              disabled={
+                                active.status !== "ready" ||
+                                !referenceChoices.length
+                              }
+                              onChange={(e) => setReferenceId(e.target.value)}
+                            >
+                              <option value="">
+                                Repeat summary · no individual reference
+                              </option>
+                              {referenceChoices.map((e) => (
+                                <option key={e.meal.id} value={e.meal.id}>
+                                  {clock.day(e.meal.at)} ·{" "}
+                                  {clock.time(e.meal.at)} ·{" "}
+                                  {number(e.metrics?.iAuc, 1)} mmol·min/L
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                          <p className="text-micro text-stone-500 mt-2">
+                            {active.status !== "ready"
+                              ? "Complete eligible responses are required for both occasions."
+                              : !referenceChoices.length
+                                ? "No other eligible occasion with this exact declared recipe and portion in the current filters. Broaden the date or search filter to compare repeats."
+                                : "Choose a matching recipe and portion to overlay two individual responses. Both must pass the same support and intake rules."}
+                          </p>
+                        </div>
                         <div className="mt-4 flex flex-wrap gap-3 items-center justify-between">
                           <div
                             role="group"
@@ -1097,15 +1272,17 @@ export default function MealResponseWorkbench() {
                               Absolute glucose
                             </button>
                           </div>
-                          <label className="text-micro text-stone-500 inline-flex gap-2 items-center">
-                            <input
-                              type="checkbox"
-                              className="rounded border-cream-400 text-copper focus:ring-copper"
-                              checked={overlay}
-                              onChange={(e) => setOverlay(e.target.checked)}
-                            />{" "}
-                            Show repeat context
-                          </label>
+                          {!reference && (
+                            <label className="text-micro text-stone-500 inline-flex gap-2 items-center">
+                              <input
+                                type="checkbox"
+                                className="rounded border-cream-400 text-copper focus:ring-copper"
+                                checked={overlay}
+                                onChange={(e) => setOverlay(e.target.checked)}
+                              />{" "}
+                              Show repeat context
+                            </label>
+                          )}
                         </div>
                         <p className="text-micro text-stone-500 mt-4">
                           {incremental && active.baseline !== null
@@ -1118,19 +1295,27 @@ export default function MealResponseWorkbench() {
                           peers={peers}
                           incremental={incremental && active.baseline !== null}
                           overlay={overlay}
+                          reference={reference}
                         />
                         <div className="flex flex-wrap gap-x-5 gap-y-2 text-micro text-stone-500 mb-5">
                           <span className="inline-flex items-center gap-2">
                             <i className="w-4 h-0.5 bg-copper" />
                             Selected curve · dots are samples
                           </span>
-                          {overlay && peers.length >= 2 && (
+                          {reference && (
+                            <span className="inline-flex items-center gap-2 text-slate">
+                              <i className="w-4 border-t-2 border-dashed border-slate" />
+                              Reference occasion ·{" "}
+                              {clock.day(reference.meal.at)}
+                            </span>
+                          )}
+                          {!reference && overlay && peers.length >= 2 && (
                             <span className="inline-flex items-center gap-2">
                               <i className="w-4 h-0.5 bg-slate" />
                               Repeat median · n = {peers.length}
                             </span>
                           )}
-                          {overlay && peers.length >= 3 && (
+                          {!reference && overlay && peers.length >= 3 && (
                             <span className="inline-flex items-center gap-2">
                               <i className="w-4 h-2 rounded-sm bg-slate/20" />
                               25–75% observed band
@@ -1138,6 +1323,14 @@ export default function MealResponseWorkbench() {
                           )}
                           <span>Minutes relative to meal start</span>
                         </div>
+                        {pair && reference && (
+                          <PairSummary
+                            pair={pair}
+                            selected={active}
+                            reference={reference}
+                            zone={zone}
+                          />
+                        )}
                         <div className="mt-5 pt-4 border-t border-cream-300">
                           <div className={styles.nutrients}>
                             {[
