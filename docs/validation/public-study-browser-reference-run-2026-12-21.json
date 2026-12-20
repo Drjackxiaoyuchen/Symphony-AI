@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-21",
+  "node": "v24.7.0",
+  "rows": [
+    {
+      "participant": "001",
+      "status": "available",
+      "readings": 2561,
+      "outcomes": 44,
+      "counts": {
+        "eaten": 44,
+        "planned": 0,
+        "ready": 18,
+        "held": 26
+      },
+      "matched": 44,
+      "analyzeMs": 22.400374999999997
+    },
+    {
+      "participant": "002",
+      "status": "available",
+      "readings": 2119,
+      "outcomes": 49,
+      "counts": {
+        "eaten": 49,
+        "planned": 0,
+        "ready": 17,
+        "held": 32
+      },
+      "matched": 49,
+      "analyzeMs": 4.570541999999989
+    },
+    {
+      "participant": "003",
+      "status": "unassessed",
+      "reason": "Food log has no named header. Timing/food column positions and nutrients are not assumed."
+    },
+    {
+      "participant": "004",
+      "status": "available",
+      "readings": 2164,
+      "outcomes": 25,
+      "counts": {
+        "eaten": 25,
+        "planned": 0,
+        "ready": 19,
+        "held": 6
+      },
+      "matched": 25,
+      "analyzeMs": 4.1470410000000015
+    },
+    {
+      "participant": "005",
+      "status": "available",
+      "readings": 2558,
+      "outcomes": 45,
+      "counts": {
+        "eaten": 45,
+        "planned": 0,
+        "ready": 21,
+        "held": 24
+      },
+      "matched": 45,
+      "analyzeMs": 4.831290999999965
+    },
+    {
+      "participant": "006",
+      "status": "available",
+      "readings": 2847,
+      "outcomes": 48,
+      "counts": {
+        "eaten": 48,
+        "planned": 0,
+        "ready": 26,
+        "held": 22
+      },
+      "matched": 48,
+      "analyzeMs": 5.647708000000023
+    },
+    {
+      "participant": "007",
+      "status": "available",
+      "readings": 2207,
+      "outcomes": 36,
+      "counts": {
+        "eaten": 36,
+        "planned": 0,
+        "ready": 22,
+        "held": 14
+      },
+      "matched": 36,
+      "analyzeMs": 3.815334000000007
+    },
+    {
+      "participant": "008",
+      "status": "available",
+      "readings": 2505,
+      "outcomes": 30,
+      "counts": {
+        "eaten": 30,
+        "planned": 0,
+        "ready": 23,
+        "held": 7
+      },
+      "matched": 30,
+      "analyzeMs": 4.587665999999956
+    },
+    {
+      "participant": "009",
+      "status": "available",
+      "readings": 2306,
+      "outcomes": 52,
+      "counts": {
+        "eaten": 52,
+        "planned": 0,
+        "ready": 16,
+        "held": 36
+      },
+      "matched": 52,
+      "analyzeMs": 3.9498330000000124
+    },
+    {
+      "participant": "010",
+      "status": "available",
+      "readings": 2148,
+      "outcomes": 76,
+      "counts": {
+        "eaten": 76,
+        "planned": 0,
+        "ready": 8,
+        "held": 68
+      },
+      "matched": 76,
+      "analyzeMs": 3.9950000000000045
+    },
+    {
+      "participant": "011",
+      "status": "available",
+      "readings": 2843,
+      "outcomes": 45,
+      "counts": {
+        "eaten": 45,
+        "planned": 0,
+        "ready": 25,
+        "held": 20
+      },
+      "matched": 45,
+      "analyzeMs": 4.900084000000049
+    },
+    {
+      "participant": "012",
+      "status": "available",
+      "readings": 2169,
+      "outcomes": 84,
+      "counts": {
+        "eaten": 84,
+        "planned": 0,
+        "ready": 6,
+        "held": 78
+      },
+      "matched": 84,
+      "analyzeMs": 4.16029199999997
+    },
+    {
+      "participant": "013",
+      "status": "available",
+      "readings": 1979,
+      "outcomes": 59,
+      "counts": {
+        "eaten": 59,
+        "planned": 0,
+        "ready": 7,
+        "held": 52
+      },
+      "matched": 59,
+      "analyzeMs": 3.5521249999999895
+    },
+    {
+      "participant": "014",
+      "status": "available",
+      "readings": 2240,
+      "outcomes": 41,
+      "counts": {
+        "eaten": 41,
+        "planned": 0,
+        "ready": 24,
+        "held": 17
+      },
+      "matched": 41,
+      "analyzeMs": 3.6412500000000136
+    },
+    {
+      "participant": "015",
+      "status": "available",
+      "readings": 1673,
+      "outcomes": 48,
+      "counts": {
+        "eaten": 48,
+        "planned": 0,
+        "ready": 0,
+        "held": 48
+      },
+      "matched": 48,
+      "analyzeMs": 2.362000000000023
+    },
+    {
+      "participant": "016",
+      "status": "available",
+      "readings": 2277,
+      "outcomes": 24,
+      "counts": {
+        "eaten": 24,
+        "planned": 0,
+        "ready": 13,
+        "held": 11
+      },
+      "matched": 24,
+      "analyzeMs": 3.2562079999999582
+    }
+  ],
+  "totalMs": 168.17929200000003,
+  "limits": "One local numerical/reference run. Timings include local module loading; not browser latency, clinical validation or prediction accuracy."
+}

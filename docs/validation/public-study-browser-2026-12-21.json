@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-21",
+  "timezone": "Asia/Shanghai",
+  "branch": "codex/public-study-browser",
+  "base": "d478535bf8bcebc958273576d52baffbfb66b1f6",
+  "capability": "Select a public participant, inspect its individual CGM/food occasions, distinguish ready/held/unassessed outcomes, and export selected-participant results.",
+  "source": {
+    "dataset": "BIG IDEAs Lab Glycemic Variability and Wearable Device Data",
+    "version": "1.1.3",
+    "license": "ODC-By 1.0",
+    "sourceRecords": 16,
+    "assessableRecords": 15,
+    "unassessedRecords": [
+      "003"
+    ],
+    "timedOccasions": 706,
+    "ready": 245,
+    "held": 461,
+    "primaryHeldReasons": {
+      "overlap": 436,
+      "baseline": 17,
+      "incomplete": 8
+    },
+    "pinnedSourceFiles": 32
+  },
+  "numericalValidation": {
+    "oracle": "Independent raw-CSV Python csv/datetime/Fractions; no TypeScript invocation",
+    "outcomeCases": 706,
+    "eligibleMetricCases": 245,
+    "metricOutputsPerEligible": 8,
+    "absoluteTolerance": 1e-07,
+    "allMatch": true,
+    "scope": "Numerical checks on one public dataset, not clinical, predictive or population validation"
+  },
+  "checks": {
+    "tests": {
+      "passed": 321,
+      "failed": 0
+    },
+    "typecheck": "pass",
+    "productionBuild": "pass",
+    "engine": "Chrome only",
+    "actualDesktop": {
+      "clientWidth": 1491,
+      "scrollWidth": 1491
+    },
+    "actualMobile": [
+      {
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "inspected": "participant selector, hierarchy, count cards, relative response chart"
+      },
+      {
+        "viewportWidth": 320,
+        "viewportHeight": 844,
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "inspected": "relative/absolute keyboard control, all-held ready-filter empty state, disabled exports, recovery, unassessed source, coverage table",
+        "coverageTableClient": 238,
+        "coverageTableScroll": 364
+      }
+    ],
+    "interactions": [
+      "All 16 participant options and source coverage rows",
+      "016 occasion 3 shows positive iAUC 22.8 and peak rise 0.96",
+      "003 has no chart or export buttons; counts null, not zero",
+      "015 ready-only empty state, disabled exports; Show all restores all 48 held occasions",
+      "015 unsupported curve replaced by explicit no-supported-samples message",
+      "Rapid 010 to 016 switch retains only final participant and its event selection",
+      "012 Boost row 153 exposes original blank time_begin plus explicit source date/time basis",
+      "Example mode still renders 12 simulated meals / 9 eligible outcomes after final production reload",
+      "Mobile keyboard scale switch and source controls; document has no horizontal overflow; coverage table scrolls internally"
+    ],
+    "viewportOverridesReset": true,
+    "nativeDevToolsEmulationDisabledAndClosed": true
+  },
+  "nativePublicExport": {
+    "saved": true,
+    "saveMechanism": "Actual Chrome Save dialog; filename and tmp destination selected with native CUA; Recent Download History showed Done",
+    "filename": "symphony-public-study-016-native-2026-12-21.json",
+    "bytes": 327435,
+    "sha256": "a8bbac82a84935619b28650eba17bf75992551e29f717df3f64a00335fe5a75d",
+    "decodedParticipant": "016",
+    "selectedId": "big-ideas-016-3",
+    "replayedEvents": 24,
+    "inputDigestMatches": true,
+    "inputSha256": "edd0ea3001bc8166fbcce56daeea4ab78e28a19db40fb6d4021ed17a51650b7c",
+    "allReferenceMatches": true,
+    "reopenScope": "Saved bytes parsed and replayed from filesystem. Browser file-URL reopening was blocked by the browser protocol policy and was not bypassed; native viewer/open is not claimed.",
+    "pr12CombinedGate": "Still pending; this selected-participant public export does not clear the original cadence checkout combined save/open gate."
+  },
+  "screenshots": [
+    {
+      "path": "docs/screenshots/symphony-study-browser-overview-2026-12-21.jpg",
+      "bytes": 78372,
+      "sha256": "2f6110b668b7971d2f9ddc0ccd941502838426b0ce96292dd8c92b6581b339b0"
+    },
+    {
+      "path": "docs/screenshots/symphony-study-browser-desktop-2026-12-21.jpg",
+      "bytes": 78747,
+      "sha256": "c7c3b36bc79fd8e67a6554583e60f078119dbc008326a056a773e5a9a5aff079"
+    },
+    {
+      "path": "docs/screenshots/symphony-study-browser-unassessed-2026-12-21.jpg",
+      "bytes": 82323,
+      "sha256": "b35910de78f66e99530f8c4127caa9b705d6b87895cb56bdf2b61edd38cd32af"
+    },
+    {
+      "path": "docs/screenshots/symphony-study-browser-mobile-2026-12-21.jpg",
+      "bytes": 35513,
+      "sha256": "17592e180de50e55a6b592949e7f277ee7c41441085132d93455887be822ac60"
+    },
+    {
+      "path": "docs/screenshots/symphony-study-browser-mobile-curve-2026-12-21.jpg",
+      "bytes": 35365,
+      "sha256": "38b921947a836ee9d7e4d558bfddebc1d73877cca17229531202497c4d99f071"
+    },
+    {
+      "path": "docs/screenshots/symphony-study-browser-320-curve-2026-12-21.jpg",
+      "bytes": 30226,
+      "sha256": "2ca579af1665b3f8f2564ce2214b022b5623586c60db7e8d60b190b8592dcd37"
+    },
+    {
+      "path": "docs/screenshots/symphony-study-browser-320-empty-2026-12-21.jpg",
+      "bytes": 40385,
+      "sha256": "9d4ddda993e26b164dba6c38fb1a4414c6a3887249117fe3aa21c39ad4cfb91f"
+    }
+  ],
+  "visualAcceptance": "Proposed; no explicit user acceptance received",
+  "limits": [
+    "Source clock offsets are unverified; Z is a numerical anchor",
+    "No timing truth, portion/nutrient imputation, pooled response, causal food ranking, diagnostic claim or wearable-model reproduction",
+    "No other-engine, full screen-reader or print-dialog evaluation",
+    "Headerless 003 remains unassessed; no column map guessed"
+  ],
+  "preservedCheckout": {
+    "path": "/Users/xiaoyuchen/Developer/HealthPilot-Demo",
+    "head": "c032dcc075e6759c6174e283421bfa3f4963703e",
+    "branch": "codex/cgm-cadence-review",
+    "pr": 12
+  },
+  "nextWorkflow": "Pinned condition-specific ClinVar source-backed Genome Tracker analysis, independent reference evaluation, and reproducible outputs; refine existing UI from user feedback."
+}

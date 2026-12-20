@@ -790,28 +790,34 @@ export default function MealResponseWorkbench() {
   );
   const hero = (
     <Card className={styles.hero}>
-      <div className="flex flex-wrap items-start justify-between gap-5">
-        <div className="max-w-2xl">
-          <p className="text-micro uppercase tracking-[.15em] text-copper-700 flex items-center gap-2">
-            <Utensils size={14} /> Glucose × food
-          </p>
-          <h2 className="font-serif text-[27px] sm:text-[34px] leading-[1.16] tracking-tight text-stone-800 mt-3">
-            Your meals, in glucose.
-          </h2>
-          <p className="text-caption text-stone-500 mt-3 max-w-xl">
-            Two-hour curves, repeat comparisons and a report you can use.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2 no-print">
-          <Link href="/import" className={actionClass}>
-            Import glucose <ArrowUpRight size={13} />
-          </Link>
-          <Link href="/diet" className={actionClass}>
-            Log a meal <ArrowUpRight size={13} />
-          </Link>
-        </div>
-      </div>
-      <div className="mt-4 pt-3 border-t border-cream-300 flex flex-wrap gap-3 items-center justify-between">
+      {!studyMode && (
+        <>
+          <div className="flex flex-wrap items-start justify-between gap-5">
+            <div className="max-w-2xl">
+              <p className="text-micro uppercase tracking-[.15em] text-copper-700 flex items-center gap-2">
+                <Utensils size={14} /> Glucose × food
+              </p>
+              <h2 className="font-serif text-[27px] sm:text-[34px] leading-[1.16] tracking-tight text-stone-800 mt-3">
+                Your meals, in glucose.
+              </h2>
+              <p className="text-caption text-stone-500 mt-3 max-w-xl">
+                Two-hour curves, repeat comparisons and a report you can use.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 no-print">
+              <Link href="/import" className={actionClass}>
+                Import glucose <ArrowUpRight size={13} />
+              </Link>
+              <Link href="/diet" className={actionClass}>
+                Log a meal <ArrowUpRight size={13} />
+              </Link>
+            </div>
+          </div>
+        </>
+      )}
+      <div
+        className={`${studyMode ? "" : "mt-4 pt-3 border-t border-cream-300"} flex flex-wrap gap-3 items-center justify-between`}
+      >
         <div
           role="group"
           aria-label="Data workspace"

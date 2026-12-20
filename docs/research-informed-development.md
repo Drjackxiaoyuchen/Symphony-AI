@@ -1,8 +1,12 @@
 # Symphony AI: research-informed development
 
-Library updated: **2026-12-20**. Individual source review dates are retained below.
+Library updated: **2026-12-21**. Individual source review dates are retained below.
 
 This pass reviews all 18 original sections. It adopts interface and data-quality patterns while keeping unimplemented integrations and clinical interpretation explicitly separate from imported observations. The catalog behind the app and this document is `src/data/research.ts`; regenerate this document with `npm run docs:research`.
+
+## Completed workbench baseline — 2026-12-21
+
+[Public study browser](methods/public-study-browser-v1.md) now supports participant selection, complete availability accounting, per-person curves/filters/exports and explicit unassessed/all-held states. All 16 records are accounted for: 15 assessable logs, 706 occasions, 245 ready and 461 held; 003 remains unassessed. All numerical outcomes agree with independent raw-CSV Python/Fractions. Primary BIG IDEAs v1.1.3 data, ODC-By notices and iglu 4.5.5 subject grouping informed the implementation. No clinical/model result or cross-person pooled response is claimed. The active next workflow is source-backed condition-specific Genome Tracker analysis; user visual acceptance and original PR #12's combined file gate remain pending.
 
 ## Active workbench extension — 2026-12-20
 
