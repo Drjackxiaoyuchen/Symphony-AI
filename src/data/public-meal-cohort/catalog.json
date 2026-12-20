@@ -1,0 +1,270 @@
+{
+  "dataset": "BIG IDEAs Lab Glycemic Variability and Wearable Device Data",
+  "version": "1.1.3",
+  "sourceUrl": "https://physionet.org/content/big-ideas-glycemic-wearable/1.1.3/",
+  "licenseUrl": "https://opendatacommons.org/licenses/by/1-0/",
+  "accessDate": "2026-12-21",
+  "records": [
+    {
+      "participant": "001",
+      "status": "available",
+      "readings": 2561,
+      "foodRows": 61,
+      "occasions": 44,
+      "ready": 18,
+      "held": 26,
+      "counts": {
+        "ready": 18,
+        "overlap": 26,
+        "baseline": 0,
+        "incomplete": 0
+      },
+      "separateDateTimeRows": []
+    },
+    {
+      "participant": "002",
+      "status": "available",
+      "readings": 2119,
+      "foodRows": 68,
+      "occasions": 49,
+      "ready": 17,
+      "held": 32,
+      "counts": {
+        "ready": 17,
+        "overlap": 30,
+        "baseline": 1,
+        "incomplete": 1
+      },
+      "separateDateTimeRows": []
+    },
+    {
+      "participant": "003",
+      "status": "unassessed",
+      "reason": "Food log has no named header. Timing/food column positions and nutrients are not assumed.",
+      "readings": 2302,
+      "foodRows": 58,
+      "occasions": null,
+      "ready": null,
+      "held": null,
+      "counts": null
+    },
+    {
+      "participant": "004",
+      "status": "available",
+      "readings": 2164,
+      "foodRows": 55,
+      "occasions": 25,
+      "ready": 19,
+      "held": 6,
+      "counts": {
+        "ready": 19,
+        "overlap": 4,
+        "baseline": 1,
+        "incomplete": 1
+      },
+      "separateDateTimeRows": []
+    },
+    {
+      "participant": "005",
+      "status": "available",
+      "readings": 2558,
+      "foodRows": 93,
+      "occasions": 45,
+      "ready": 21,
+      "held": 24,
+      "counts": {
+        "ready": 21,
+        "overlap": 22,
+        "baseline": 1,
+        "incomplete": 1
+      },
+      "separateDateTimeRows": []
+    },
+    {
+      "participant": "006",
+      "status": "available",
+      "readings": 2847,
+      "foodRows": 73,
+      "occasions": 48,
+      "ready": 26,
+      "held": 22,
+      "counts": {
+        "ready": 26,
+        "overlap": 20,
+        "baseline": 1,
+        "incomplete": 1
+      },
+      "separateDateTimeRows": []
+    },
+    {
+      "participant": "007",
+      "status": "available",
+      "readings": 2207,
+      "foodRows": 103,
+      "occasions": 36,
+      "ready": 22,
+      "held": 14,
+      "counts": {
+        "ready": 22,
+        "overlap": 14,
+        "baseline": 0,
+        "incomplete": 0
+      },
+      "separateDateTimeRows": []
+    },
+    {
+      "participant": "008",
+      "status": "available",
+      "readings": 2505,
+      "foodRows": 82,
+      "occasions": 30,
+      "ready": 23,
+      "held": 7,
+      "counts": {
+        "ready": 23,
+        "overlap": 6,
+        "baseline": 0,
+        "incomplete": 1
+      },
+      "separateDateTimeRows": []
+    },
+    {
+      "participant": "009",
+      "status": "available",
+      "readings": 2306,
+      "foodRows": 100,
+      "occasions": 52,
+      "ready": 16,
+      "held": 36,
+      "counts": {
+        "ready": 16,
+        "overlap": 36,
+        "baseline": 0,
+        "incomplete": 0
+      },
+      "separateDateTimeRows": []
+    },
+    {
+      "participant": "010",
+      "status": "available",
+      "readings": 2148,
+      "foodRows": 173,
+      "occasions": 76,
+      "ready": 8,
+      "held": 68,
+      "counts": {
+        "ready": 8,
+        "overlap": 68,
+        "baseline": 0,
+        "incomplete": 0
+      },
+      "separateDateTimeRows": []
+    },
+    {
+      "participant": "011",
+      "status": "available",
+      "readings": 2843,
+      "foodRows": 104,
+      "occasions": 45,
+      "ready": 25,
+      "held": 20,
+      "counts": {
+        "ready": 25,
+        "overlap": 18,
+        "baseline": 0,
+        "incomplete": 2
+      },
+      "separateDateTimeRows": []
+    },
+    {
+      "participant": "012",
+      "status": "available",
+      "readings": 2169,
+      "foodRows": 152,
+      "occasions": 84,
+      "ready": 6,
+      "held": 78,
+      "counts": {
+        "ready": 6,
+        "overlap": 78,
+        "baseline": 0,
+        "incomplete": 0
+      },
+      "separateDateTimeRows": [
+        153
+      ]
+    },
+    {
+      "participant": "013",
+      "status": "available",
+      "readings": 1979,
+      "foodRows": 90,
+      "occasions": 59,
+      "ready": 7,
+      "held": 52,
+      "counts": {
+        "ready": 7,
+        "overlap": 52,
+        "baseline": 0,
+        "incomplete": 0
+      },
+      "separateDateTimeRows": []
+    },
+    {
+      "participant": "014",
+      "status": "available",
+      "readings": 2240,
+      "foodRows": 88,
+      "occasions": 41,
+      "ready": 24,
+      "held": 17,
+      "counts": {
+        "ready": 24,
+        "overlap": 15,
+        "baseline": 1,
+        "incomplete": 1
+      },
+      "separateDateTimeRows": []
+    },
+    {
+      "participant": "015",
+      "status": "available",
+      "readings": 1673,
+      "foodRows": 77,
+      "occasions": 48,
+      "ready": 0,
+      "held": 48,
+      "counts": {
+        "ready": 0,
+        "overlap": 36,
+        "baseline": 12,
+        "incomplete": 0
+      },
+      "separateDateTimeRows": []
+    },
+    {
+      "participant": "016",
+      "status": "available",
+      "readings": 2277,
+      "foodRows": 45,
+      "occasions": 24,
+      "ready": 13,
+      "held": 11,
+      "counts": {
+        "ready": 13,
+        "overlap": 11,
+        "baseline": 0,
+        "incomplete": 0
+      },
+      "separateDateTimeRows": []
+    }
+  ],
+  "totals": {
+    "sourceRecords": 16,
+    "assessableRecords": 15,
+    "unassessedRecords": 1,
+    "assessableOccasions": 706,
+    "ready": 245,
+    "held": 461
+  }
+}

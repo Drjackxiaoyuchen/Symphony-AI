@@ -9,3 +9,4 @@ docs/validation/genome-reference-example-2026-12-17.csv -text whitespace=cr-at-e
 docs/validation/meal-response-example-2026-12-17.csv -text whitespace=cr-at-eol
 docs/validation/meal-pair-example-2026-12-18.csv -text whitespace=cr-at-eol
 docs/validation/public-meal-study-example-2026-12-20.csv -text whitespace=cr-at-eol
+docs/validation/public-study-browser-example-016.csv -text whitespace=cr-at-eol

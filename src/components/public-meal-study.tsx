@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import {
   CartesianGrid,
   Line,
@@ -14,19 +14,34 @@ import {
 import { Card } from "./ui/card";
 import { actionClass, fieldClass, messageOf } from "./ui/ledger-tools";
 import {
-  PUBLIC_MEAL_STUDY as study,
   analyzePublicMealStudy,
   studyCurveRows,
   publicStudyReport,
   publicStudyCsv,
-} from "@/lib/public-meal-study";
+  type PublicStudyData,
+  type PublicStudyReference,
+} from "@/lib/public-meal-study-core";
+import {
+  PUBLIC_STUDY_CATALOG as catalog,
+  loadPublicStudyParticipant,
+  type PublicStudyPacket,
+} from "@/lib/public-meal-cohort";
 import { downloadFile } from "@/lib/download";
 import { toCsv } from "@/lib/tabular";
 import styles from "./meal-response-workbench.module.css";
 const fmt = (v: number | null | undefined, d = 1) =>
   v == null ? "—" : v.toFixed(d);
-export default function PublicMealStudy() {
-  const model = useMemo(() => analyzePublicMealStudy(), []);
+function StudyRecord({
+  study,
+  reference,
+}: {
+  study: PublicStudyData;
+  reference: PublicStudyReference;
+}) {
+  const model = useMemo(
+    () => analyzePublicMealStudy(study, reference),
+    [study, reference],
+  );
   const [selectedId, setSelectedId] = useState(""),
     [filter, setFilter] = useState("all"),
     [relative, setRelative] = useState(true),
@@ -44,7 +59,9 @@ export default function PublicMealStudy() {
     record = study.events.find((e) => e.id === active?.meal.id),
     incremental = relative && active?.baseline !== null,
     rows = active ? studyCurveRows(active, incremental) : [],
-    verified = model.verification.every((v) => v.match);
+    hasCurve = rows.some((row) => row.value !== null),
+    verified =
+      model.referenceComplete && model.verification.every((v) => v.match);
   async function exportResult(kind: "csv" | "json") {
     setBusy(true);
     setError("");
@@ -52,12 +69,14 @@ export default function PublicMealStudy() {
       const report = await publicStudyReport(
         active?.meal.id ?? "",
         visible.map((e) => e.meal.id),
+        study,
+        reference,
       );
       downloadFile(
-        `symphony-public-study.${kind}`,
+        `symphony-public-study-${study.source.participant}.${kind}`,
         kind === "json"
           ? JSON.stringify(report, null, 2)
-          : toCsv(publicStudyCsv(report.events)),
+          : toCsv(publicStudyCsv(report.events, report.input)),
         kind === "json" ? "application/json" : "text/csv",
       );
     } catch (e) {
@@ -70,23 +89,15 @@ export default function PublicMealStudy() {
     <div className="space-y-5">
       <Card className={styles.hero}>
         <p className="text-micro uppercase tracking-widest text-copper-700">
-          Public research record · participant 001 · not your data
-        </p>
-        <h3 className="font-serif text-[28px] sm:text-[34px] leading-tight mt-2">
-          Real records, visible responses.
-        </h3>
-        <p className="text-caption text-stone-500 mt-3 max-w-2xl">
-          Explore a fixed public CGM and food-log record from BIG IDEAs v1.1.3.
-          Each eating occasion uses the same response method as your own
-          records. These are observed study measurements, separate from
-          simulated examples and personal data.
+          Selected public record · participant {study.source.participant} · not
+          your data
         </p>
         <div className={`${styles.metrics} mt-5`}>
           {[
             [String(study.readings.length), "CGM readings"],
             [String(study.events.length), "logged occasions"],
             [String(model.counts.ready), "response-ready"],
-            [String(model.counts.held), "overlapping / held"],
+            [String(model.counts.held), "held by analysis rules"],
           ].map(([n, label]) => (
             <div
               key={label}
@@ -176,6 +187,28 @@ export default function PublicMealStudy() {
             })}
           </select>
         </label>
+        {!active && (
+          <div
+            className="mt-5 rounded-xl border border-cream-300 bg-cream-50 p-5"
+            role="status"
+          >
+            <h4 className="font-serif text-title">
+              No occasions match this filter
+            </h4>
+            <p className="text-caption text-stone-500 mt-2">
+              Participant {study.source.participant} has {model.counts.ready}{" "}
+              response-ready and {model.counts.held} held occasions. Held
+              measurements stay available with their reasons; missing metrics
+              are not zero.
+            </p>
+            <button
+              className={`${actionClass} mt-3`}
+              onClick={() => setFilter("all")}
+            >
+              Show all occasions
+            </button>
+          </div>
+        )}
         {active && record && (
           <section className="mt-5" aria-label="Public study selected response">
             <p className="text-micro uppercase tracking-widest text-copper-700">
@@ -255,88 +288,110 @@ export default function PublicMealStudy() {
                 {incremental ? "Change from baseline" : "Glucose"} · mmol/L
               </p>
             </div>
-            <div
-              className={styles.chart}
-              role="img"
-              aria-label={`Observed study curve for ${record.sourceTime}; ${active.status === "ready" ? `positive area ${fmt(active.metrics?.iAuc)} mmol minutes per litre` : "metrics withheld because logged intakes overlap"}`}
-            >
-              <ResponsiveContainer>
-                <ComposedChart
-                  data={rows}
-                  margin={{ top: 20, right: 18, left: -15, bottom: 6 }}
-                >
-                  <CartesianGrid
-                    stroke="#E8E0D4"
-                    strokeDasharray="3 4"
-                    vertical={false}
-                  />
-                  <ReferenceArea
-                    x1={-30}
-                    x2={0}
-                    fill="#D4CFC7"
-                    fillOpacity={0.18}
-                  />
-                  <XAxis
-                    type="number"
-                    dataKey="minute"
-                    domain={[-30, 120]}
-                    ticks={[-30, 0, 30, 60, 90, 120]}
-                    tick={{ fontSize: 11, fill: "#716C66" }}
-                    tickFormatter={(v) => (v === 0 ? "Intake" : String(v))}
-                  />
-                  <YAxis
-                    width={50}
-                    tick={{ fontSize: 11, fill: "#716C66" }}
-                    domain={["auto", "auto"]}
-                    tickFormatter={(v) => Number(v).toFixed(1)}
-                  />
-                  <ReferenceLine x={0} stroke="#8A644B" strokeDasharray="4 4" />
-                  <ReferenceLine
-                    y={incremental ? 0 : (active.baseline ?? undefined)}
-                    stroke="#A59A8D"
-                    strokeDasharray="4 4"
-                  />
-                  <Tooltip
-                    content={({ active, payload, label }) =>
-                      active && payload?.length ? (
-                        <div
-                          className="rounded-xl border border-cream-300 bg-white p-3 text-micro shadow-card"
-                          style={{ maxWidth: 180, whiteSpace: "normal" }}
-                        >
-                          <p>
-                            {Number(label).toFixed(1)} min from logged intake
-                          </p>
-                          <p className="mt-1 text-copper-700">
-                            {fmt(payload[0].value as number, 2)} mmol/L
-                          </p>
-                        </div>
-                      ) : null
-                    }
-                  />
-                  <Line
-                    type="linear"
-                    dataKey="value"
-                    stroke="#8A644B"
-                    strokeWidth={2.4}
-                    connectNulls={false}
-                    isAnimationActive={false}
-                    dot={(p: any) =>
-                      p.payload?.observed && p.value !== null ? (
-                        <circle
-                          key={p.index}
-                          cx={p.cx}
-                          cy={p.cy}
-                          r={2}
-                          fill="#8A644B"
-                        />
-                      ) : (
-                        <g key={p.index} />
-                      )
-                    }
-                  />
-                </ComposedChart>
-              </ResponsiveContainer>
-            </div>
+            {hasCurve ? (
+              <div
+                className={styles.chart}
+                role="img"
+                aria-label={`Observed study curve for ${record.sourceTime}; ${active.status === "ready" ? `positive area ${fmt(active.metrics?.iAuc)} mmol minutes per litre` : "metrics withheld by analysis rules"}`}
+              >
+                <ResponsiveContainer>
+                  <ComposedChart
+                    data={rows}
+                    margin={{ top: 20, right: 18, left: -15, bottom: 6 }}
+                  >
+                    <CartesianGrid
+                      stroke="#E8E0D4"
+                      strokeDasharray="3 4"
+                      vertical={false}
+                    />
+                    <ReferenceArea
+                      x1={-30}
+                      x2={0}
+                      fill="#D4CFC7"
+                      fillOpacity={0.18}
+                    />
+                    <XAxis
+                      type="number"
+                      dataKey="minute"
+                      domain={[-30, 120]}
+                      ticks={[-30, 0, 30, 60, 90, 120]}
+                      tick={{ fontSize: 11, fill: "#716C66" }}
+                      tickFormatter={(v) => (v === 0 ? "Intake" : String(v))}
+                    />
+                    <YAxis
+                      width={50}
+                      tick={{ fontSize: 11, fill: "#716C66" }}
+                      domain={["auto", "auto"]}
+                      tickFormatter={(v) => Number(v).toFixed(1)}
+                    />
+                    <ReferenceLine
+                      x={0}
+                      stroke="#8A644B"
+                      strokeDasharray="4 4"
+                    />
+                    <ReferenceLine
+                      y={incremental ? 0 : (active.baseline ?? undefined)}
+                      stroke="#A59A8D"
+                      strokeDasharray="4 4"
+                    />
+                    <Tooltip
+                      content={({ active, payload, label }) =>
+                        active && payload?.length ? (
+                          <div
+                            className="rounded-xl border border-cream-300 bg-white p-3 text-micro shadow-card"
+                            style={{ maxWidth: 180, whiteSpace: "normal" }}
+                          >
+                            <p>
+                              {Number(label).toFixed(1)} min from logged intake
+                            </p>
+                            <p className="mt-1 text-copper-700">
+                              {fmt(payload[0].value as number, 2)} mmol/L
+                            </p>
+                          </div>
+                        ) : null
+                      }
+                    />
+                    <Line
+                      type="linear"
+                      dataKey="value"
+                      stroke="#8A644B"
+                      strokeWidth={2.4}
+                      connectNulls={false}
+                      isAnimationActive={false}
+                      dot={(p: any) =>
+                        p.payload?.observed && p.value !== null ? (
+                          <circle
+                            key={p.index}
+                            cx={p.cx}
+                            cy={p.cy}
+                            r={2}
+                            fill="#8A644B"
+                          />
+                        ) : (
+                          <g key={p.index} />
+                        )
+                      }
+                    />
+                  </ComposedChart>
+                </ResponsiveContainer>
+              </div>
+            ) : (
+              <div
+                className={`${styles.chart} flex items-center justify-center rounded-xl border border-dashed border-cream-300 bg-cream-50 p-6`}
+                role="status"
+              >
+                <div className="max-w-md text-center">
+                  <p className="font-serif text-title">
+                    No supported CGM samples around this logged start
+                  </p>
+                  <p className="mt-3 text-caption text-stone-500">
+                    Source dates and times have not been shifted to create a
+                    match. Choose another occasion to inspect its recorded
+                    support.
+                  </p>
+                </div>
+              </div>
+            )}
             <p className="text-micro text-stone-500">
               Dots are observed samples; short intervals use bounded linear
               reconstruction. Pre-meal median {fmt(active.baseline, 2)} mmol/L ·{" "}
@@ -366,6 +421,13 @@ export default function PublicMealStudy() {
                       {f.unit || "(unit not supplied)"} · source row{" "}
                       {f.sourceRow}
                     </p>
+                    {f.timingBasis && f.timingBasis !== "time_begin" && (
+                      <p className="text-micro text-copper-700 mt-1">
+                        Timing uses the supplied date + time because time_begin
+                        is blank: {f.sourceDate} {f.sourceTimeField}. No intake
+                        time is interpolated.
+                      </p>
+                    )}
                     <p className="text-micro mt-1">
                       Source fields — total_carb: {fmt(f.carbs)} · protein:{" "}
                       {fmt(f.protein)}· total_fat: {fmt(f.fat)} · dietary_fiber:{" "}
@@ -395,10 +457,10 @@ export default function PublicMealStudy() {
             {model.verification.filter((v) => v.match).length}/
             {model.verification.length} event outcomes agree with an independent
             Python/Fractions calculation: eligibility, baseline, supported
-            duration and all eight numerical outputs for eligible events. One
-            fixed participant, not a clinical cohort validation. The shared
-            method retains all support/intake gates and uses no food portion
-            conversion.
+            duration and all eight numerical outputs for eligible events.
+            Selected-participant numerical checks, not a clinical cohort
+            validation. The shared method retains all support/intake gates and
+            uses no food portion conversion.
           </p>
           <p className="mt-3">{study.clockConvention}</p>
           <p className="mt-3">
@@ -422,6 +484,196 @@ export default function PublicMealStudy() {
           </ul>
         </details>
       </Card>
+    </div>
+  );
+}
+export default function PublicMealStudy() {
+  const [participant, setParticipant] = useState("001"),
+    [packet, setPacket] = useState<PublicStudyPacket | null>(null),
+    [loadError, setLoadError] = useState<{
+      id: string;
+      message: string;
+    } | null>(null),
+    [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let current = true;
+    setPacket(null);
+    setLoadError(null);
+    loadPublicStudyParticipant(participant)
+      .then((value) => {
+        if (current) setPacket(value);
+      })
+      .catch((e) => {
+        if (current) setLoadError({ id: participant, message: messageOf(e) });
+      });
+    return () => {
+      current = false;
+    };
+  }, [participant, attempt]);
+  const owner =
+    packet?.status === "available"
+      ? packet.study.source.participant
+      : packet?.source.participant;
+  const selectedPacket = owner === participant ? packet : null,
+    selectedError = loadError?.id === participant ? loadError.message : "";
+  return (
+    <div className="space-y-5">
+      <Card className={styles.hero}>
+        <p className="text-micro uppercase tracking-widest text-copper-700">
+          Public study browser · BIG IDEAs 1.1.3
+        </p>
+        <h3 className="font-serif text-[28px] sm:text-[32px] leading-tight mt-2">
+          Explore the study, one record at a time.
+        </h3>
+        <p className="text-caption text-stone-500 mt-3">
+          {catalog.totals.sourceRecords} source records ·{" "}
+          {catalog.totals.assessableRecords} with assessable food logs ·{" "}
+          {catalog.totals.assessableOccasions} timed occasions ·{" "}
+          {catalog.totals.unassessedRecords} source unassessed. Counts describe
+          data availability, not participant health or a food ranking.
+        </p>
+        <label className="block text-caption text-stone-600 mt-4">
+          Choose a public participant
+          <select
+            aria-label="Public study participant"
+            className={fieldClass}
+            value={participant}
+            onChange={(e) => setParticipant(e.target.value)}
+          >
+            {catalog.records.map((r) => (
+              <option key={r.participant} value={r.participant}>
+                Participant {r.participant} ·{" "}
+                {r.status === "available"
+                  ? `${r.ready} ready / ${r.held} held`
+                  : "Unassessed source format"}
+              </option>
+            ))}
+          </select>
+        </label>
+        <details className="mt-4 text-micro text-stone-500">
+          <summary className="cursor-pointer text-copper-700">
+            Browse source coverage
+          </summary>
+          <div
+            className="overflow-x-auto mt-3"
+            tabIndex={0}
+            role="region"
+            aria-label="Public study source coverage"
+          >
+            <table className="w-full text-left">
+              <thead>
+                <tr>
+                  {[
+                    "Record",
+                    "CGM readings",
+                    "Food rows",
+                    "Timed occasions",
+                    "Ready",
+                    "Held",
+                  ].map((h) => (
+                    <th key={h} className="p-2 font-medium">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {catalog.records.map((r) => (
+                  <tr key={r.participant} className="border-t border-cream-300">
+                    <td className="p-2">
+                      <button
+                        className="text-copper-700 underline"
+                        aria-label={`Open public participant ${r.participant}`}
+                        onClick={() => setParticipant(r.participant)}
+                      >
+                        {r.participant}
+                      </button>
+                      {r.status !== "available" && (
+                        <span className="block">Unassessed</span>
+                      )}
+                    </td>
+                    <td className="p-2">{r.readings}</td>
+                    <td className="p-2">{r.foodRows}</td>
+                    <td className="p-2">{r.occasions ?? "—"}</td>
+                    <td className="p-2">{r.ready ?? "—"}</td>
+                    <td className="p-2">{r.held ?? "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2">
+            No curves, intakes or areas are pooled across participants. Records
+            load on selection; exports contain only the selected participant;
+            003 remains visible without guessed field mappings.
+          </p>
+        </details>
+      </Card>
+      {selectedError ? (
+        <Card>
+          <p role="alert" className="text-caption text-rose-dark">
+            Could not load participant {participant}: {selectedError}
+          </p>
+          <button
+            className={`${actionClass} mt-3`}
+            onClick={() => setAttempt((n) => n + 1)}
+          >
+            Retry selected record
+          </button>
+        </Card>
+      ) : !selectedPacket ? (
+        <Card>
+          <p role="status" className="text-caption text-stone-500">
+            Loading public participant {participant}…
+          </p>
+        </Card>
+      ) : selectedPacket.status === "unassessed" ? (
+        <Card>
+          <p className="text-micro uppercase tracking-widest text-copper-700">
+            Public participant {participant} · source unassessed
+          </p>
+          <h4 className="font-serif text-[25px] mt-2">
+            This food log needs a verified field map
+          </h4>
+          <p className="text-caption text-stone-600 mt-3">
+            {selectedPacket.reason} No response metrics or exports are assigned
+            to this record.
+          </p>
+          <p className="text-micro text-stone-500 mt-3">
+            The source is retained in the catalog rather than excluded from the
+            denominator. Contains information from BIG IDEAs v1.1.3 under{" "}
+            <a
+              className="underline"
+              href={selectedPacket.source.licenseUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              ODC-By 1.0
+            </a>
+            .
+          </p>
+          <ul className="mt-3 text-caption text-copper-700 space-y-2">
+            {selectedPacket.source.files.map((f) => (
+              <li key={f.url}>
+                <a
+                  className="underline"
+                  href={f.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Inspect source {f.url.split("/").at(-1)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ) : (
+        <StudyRecord
+          key={participant}
+          study={selectedPacket.study}
+          reference={selectedPacket.reference}
+        />
+      )}
     </div>
   );
 }

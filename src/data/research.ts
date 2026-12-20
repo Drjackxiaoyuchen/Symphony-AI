@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-12-20";
+export const RESEARCH_DATE = "2026-12-21";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -14,12 +14,12 @@ export const RESEARCH_SOURCES: ResearchSource[] = [
     id: "meal-public-big-ideas",
     title: "BIG IDEAs public CGM and food logs — v1.1.3",
     kind: "Documentation",
-    reviewedAt: "2026-12-20",
+    reviewedAt: "2026-12-21",
     url: "https://physionet.org/content/big-ideas-glycemic-wearable/1.1.3/",
     learning:
       "Evaluate real sampled CGM around exact-start food-log groups, retain missing nutrition fields and inspect every eligibility outcome.",
     boundary:
-      "ODC-By 1.0 attributed extract of fixed participant 001; 44 outcomes and eligible metrics checked against independent Python/Fractions. Source wall-clock labels use a numerical anchor, not verified UTC. No nutrient imputation, recipe matching, diagnosis or source wearable-model claim. Single-record numerical validation is not cohort or clinical validation.",
+      "ODC-By 1.0 attributed extract: all 16 records accounted for, 15 assessable and 003 headerless/unassessed; all 706 outcomes and 245 eligible results checked against independent Python/Fractions. Source wall-clock labels use a numerical anchor, not verified UTC. No nutrient imputation, recipe matching, diagnosis or source wearable-model claim. Numerical validation on one public dataset is not clinical or population validation; no curves/areas are pooled across people.",
   },
   {
     id: "meal-duplicate-variability",
@@ -47,12 +47,12 @@ export const RESEARCH_SOURCES: ResearchSource[] = [
     id: "meal-iglu-profile",
     title: "iglu 4.5.5 — AUC and variability profiles",
     kind: "Repository",
-    reviewedAt: "2026-12-17",
+    reviewedAt: "2026-12-21",
     url: "https://github.com/irinagain/iglu/tree/f4151a786cbd2ad67e06bee21e7177301a87dc11",
     learning:
-      "Show the selected curve with a repeat median and descriptive percentile band; declare interpolation and area denominators.",
+      "Show event-aligned curves with repeat context; keep each subject separate when deriving or joining summaries, and declare interpolation/area denominators.",
     boundary:
-      "AUC.R, plot_agp.R and DESCRIPTION/GPL >=2 inspected. No code copied or dependency installed. Our 2h positive meal area, 15-minute gap limit and unsmoothed event-aligned bands differ from iglu's hourly/daily AUC and modal-day profiles; no numerical equivalence is claimed.",
+      "AUC.R, plot_agp.R, all_metrics.R and DESCRIPTION/GPL >=2 inspected. No code copied or dependency installed. Our 2h positive meal area, 15-minute gap limit and unsmoothed event-aligned bands differ from iglu's hourly/daily AUC and modal-day profiles; no numerical equivalence is claimed.",
   },
   {
     id: "meal-baseline-sensitivity",

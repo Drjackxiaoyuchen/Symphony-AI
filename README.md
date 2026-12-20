@@ -8,6 +8,16 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI meal response workbench — simulated paired example](docs/screenshots/symphony-meal-workbench-desktop-2026-12-17.jpg)
 
+## Browse the public CGM / food study — 2026-12-21
+
+**Glucose & Diet → Public study** now lets you switch between all 16 numbered BIG IDEAs records, inspect each participant's own meal curves, filter ready/held outcomes and export a selected-person report. The compact workspace keeps the same copper/ivory style and puts the participant, response and original food fields together.
+
+![Public study browser — observed public data, UI proposed for review](docs/screenshots/symphony-study-browser-overview-2026-12-21.jpg)
+
+Fifteen assessable food logs yield **706 occasions: 245 ready, 461 held**. Headerless 003 stays explicitly unassessed; all-held 015 has a useful empty state. All 706 outcomes and eight outputs for every eligible occasion agree with independent Python/Fractions. No participant curves/areas are pooled and no causal food effect is claimed. [Methods and sources](docs/methods/public-study-browser-v1.md) · [response chart](docs/screenshots/symphony-study-browser-desktop-2026-12-21.jpg) · [mobile preview](docs/screenshots/symphony-study-browser-mobile-2026-12-21.jpg) · [reproducible JSON example](docs/validation/public-study-browser-example-016.json).
+
+Contains information from [BIG IDEAs v1.1.3](https://physionet.org/content/big-ideas-glycemic-wearable/1.1.3/), available under [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). Source clock offsets are unverified. **UI acceptance remains yours.** This is public-data numerical validation, not clinical validation. The earlier fixed-record entry below is a dated history; the new browser supersedes its fixed participant scope.
+
 ## Explore a real public CGM / food-log record — 2026-12-20
 
 **Glucose & Diet → Public study** now opens a real, attributed BIG IDEAs v1.1.3 research record, separate from your saved records and the simulated workspace. Choose among 44 logged occasions, inspect observed curves, switch absolute/relative scales, review ready/held outcomes and original food fields, then export scoped CSV or a complete-input study JSON. Missing nutrients stay missing; reported portions are not converted into invented food weights.
