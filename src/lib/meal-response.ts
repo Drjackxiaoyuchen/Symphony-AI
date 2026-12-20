@@ -17,10 +17,9 @@ export const MEAL_RESPONSE_RECIPE = {
   spread: "observed repeat distribution, not a confidence interval",
 } as const;
 export type CurvePoint = { minute: number; glucose: number };
-export type MealResponse = {
-  meal: Meal;
-  recipeKey: string;
-  nutrients: ReturnType<typeof mealNutrients>;
+export type MealTiming = Pick<Meal, "id" | "at" | "status">;
+export type GlucoseWindow = {
+  meal: MealTiming;
   status: "ready" | "overlap" | "baseline" | "incomplete" | "planned";
   reason: string;
   baseline: number | null;
@@ -43,6 +42,11 @@ export type MealResponse = {
     delta120: number;
     meanBaselineIAuc: number;
   };
+};
+export type MealResponse = Omit<GlucoseWindow, "meal"> & {
+  meal: Meal;
+  recipeKey: string;
+  nutrients: ReturnType<typeof mealNutrients>;
 };
 export function quantile(input: number[], p: number): number | null {
   if (!input.length) return null;
@@ -124,8 +128,12 @@ export function mealRecipeKey(meal: Meal) {
       .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))),
   ]);
 }
-export function analyzeMealResponses(input: CgmReading[], mealInput: Meal[]) {
+export function analyzeMealTimings(
+  input: CgmReading[],
+  mealInput: MealTiming[],
+) {
   const meals = mealSchema
+    .pick({ id: true, at: true, status: true })
     .array()
     .max(5000)
     .parse(mealInput)
@@ -152,7 +160,7 @@ export function analyzeMealResponses(input: CgmReading[], mealInput: Meal[]) {
     times = readings.map((r) => Date.parse(r.t)),
     eaten = meals.filter((m) => m.status === "eaten"),
     eatenTimes = eaten.map((m) => Date.parse(m.at));
-  const events: MealResponse[] = meals.map((meal) => {
+  const events: GlucoseWindow[] = meals.map((meal) => {
     const at = Date.parse(meal.at),
       start = lowerBound(times, at - 45 * 60000),
       end = lowerBound(times, at + 135 * 60000);
@@ -188,10 +196,8 @@ export function analyzeMealResponses(input: CgmReading[], mealInput: Meal[]) {
     const oi = lowerBound(eatenTimes, at - 120 * 60000),
       oj = lowerBound(eatenTimes, at + upper * 60000 + 1),
       others = eaten.slice(oi, oj).filter((m) => m.id !== meal.id);
-    const row: MealResponse = {
+    const row: GlucoseWindow = {
       meal,
-      recipeKey: mealRecipeKey(meal),
-      nutrients: mealNutrients(meal),
       status: "incomplete",
       reason:
         "The full 0–120 min curve needs bracketing samples and no gap longer than 15 min. Area and peak summaries are withheld.",
@@ -293,6 +299,23 @@ export function analyzeMealResponses(input: CgmReading[], mealInput: Meal[]) {
       ).length,
     },
   };
+}
+// Nutrition is optional for timing-only analysis, but saved personal meals retain their full schema.
+export function analyzeMealResponses(input: CgmReading[], mealInput: Meal[]) {
+  const parsed = mealSchema.array().max(5000).parse(mealInput);
+  const model = analyzeMealTimings(input, parsed),
+    byId = new Map(parsed.map((m) => [m.id, m]));
+  const meals = model.meals.map((m) => byId.get(m.id)!);
+  const events: MealResponse[] = model.events.map((row) => {
+    const meal = byId.get(row.meal.id)!;
+    return {
+      ...row,
+      meal,
+      recipeKey: mealRecipeKey(meal),
+      nutrients: mealNutrients(meal),
+    };
+  });
+  return { ...model, meals, events };
 }
 export type MealAnalysis = ReturnType<typeof analyzeMealResponses>;
 export type ResponseGroup = ReturnType<typeof responseGroups>[number];

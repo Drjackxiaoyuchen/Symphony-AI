@@ -1,8 +1,12 @@
 # Symphony AI: research-informed development
 
-Library updated: **2026-12-18**. Individual source review dates are retained below.
+Library updated: **2026-12-20**. Individual source review dates are retained below.
 
 This pass reviews all 18 original sections. It adopts interface and data-quality patterns while keeping unimplemented integrations and clinical interpretation explicitly separate from imported observations. The catalog behind the app and this document is `src/data/research.ts`; regenerate this document with `npm run docs:research`.
+
+## Active workbench extension — 2026-12-20
+
+[Public study workspace](methods/public-meal-study-v1.md) adds a real attributed BIG IDEAs v1.1.3 record, without copying public data into personal stores or inventing nutrition weights. A shared timing-only engine preserves the previous personal calculations. All 44 event outcomes and 18 eligible numerical results agree with independent raw-CSV Python/Fractions. Source wall-clock labels remain explicitly unverified as UTC; fields and licensing are retained. This is one-record numerical validation, not clinical validation or replication of the study's wearable model. Next is broader fixed-protocol participant evaluation. UI acceptance and the original PR #12 native file gate remain pending.
 
 ## Active workbench extension — 2026-12-18
 
