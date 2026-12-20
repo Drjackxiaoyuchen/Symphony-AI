@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-20",
+  "branch": "codex/public-meal-study",
+  "base": "d765223a0d8c9ccf6d3cd38d5178111f67bda621",
+  "capability": "Public study \u2192 choose a logged occasion \u2192 inspect observed curve/results \u2192 source food fields \u2192 scoped CSV / reproducible public JSON",
+  "origin": "public-study",
+  "sourceVersion": "BIG IDEAs 1.1.3, fixed participant 001",
+  "inputCounts": {
+    "validEgv": 2561,
+    "nonEgvRows": 12,
+    "invalidEgvRows": 0,
+    "foodRows": 61,
+    "exactStartGroups": 44
+  },
+  "outcomes": {
+    "ready": 18,
+    "overlapHeld": 26,
+    "baselineHeld": 0,
+    "incompleteHeld": 0
+  },
+  "checks": {
+    "testsPassed": 316,
+    "testsFailed": 0,
+    "newTests": 5,
+    "typecheck": "pass",
+    "productionBuild": "pass",
+    "independentOracle": "Raw CSV \u2192 Python csv/datetime/Fractions; does not call TypeScript",
+    "matchedEventOutcomes": 44,
+    "eligibleMetricCases": 18,
+    "metricsPerEligibleCase": 8,
+    "tolerance": 1e-07,
+    "unchangedOldPersonalFixture": "exact deep equality",
+    "scope": "One fixed source record; not a cohort, clinical or model-performance validation"
+  },
+  "browser": {
+    "runtime": "Production Next.js on isolated 127.0.0.1:3145; Chrome extension",
+    "deviceClockObserved": "GMT-8 personal/example labels; public source 2020-02-13 18:00 label unchanged",
+    "observed": [
+      "Public mode separate from personal and simulation; personal remains empty after public inspection",
+      "18 ready and 26 held filter options",
+      "First response area331.8, rise4.44, peak48.5, 2h change3.37",
+      "True zero area retained for following Chicken Leg + Asparagus event with negative net area/rise",
+      "Both absolute and relative scales operate",
+      "Food-log missing fat/fibre display unknown; original cups/fluid-ounce amounts retained",
+      "Held outcomes show reason, raw curve and blank metrics",
+      "Old simulated two-occasion area difference remains -48.00 after timing-engine extraction",
+      "All four public summary counts visible on phones"
+    ],
+    "finalDocumentWidths": [
+      {
+        "client": 1491,
+        "scroll": 1491
+      },
+      {
+        "viewport": 390,
+        "client": 385,
+        "scroll": 385
+      },
+      {
+        "viewport": 320,
+        "client": 315,
+        "scroll": 315,
+        "visibleTooltip": true
+      }
+    ],
+    "fixedDuringInspection": "Bounded wrapping tooltip corrected observed 320px overflow",
+    "viewportOverride": "reset",
+    "nativeJsonSaving": "Download event retrieval timed out after 8 seconds; no native saved/opened file verified",
+    "notPerformed": [
+      "Print-dialog inspection",
+      "Full screen-reader audit",
+      "Other browser engines",
+      "Cohort or clinical validation",
+      "Source wearable-model evaluation"
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "docs/screenshots/symphony-public-study-320-held-2026-12-20.jpg",
+      "bytes": 33060,
+      "sha256": "ce9590d9957557bde440f43c8c0d742ff09eaa4a8fcc3f079aa22958e9ac8e2b"
+    },
+    {
+      "path": "docs/screenshots/symphony-public-study-320-tooltip-2026-12-20.jpg",
+      "bytes": 26618,
+      "sha256": "4830de693a1aa6e36c15d5669dccf9dd21116d4099f1eb06eee2b8f34d1c2350"
+    },
+    {
+      "path": "docs/screenshots/symphony-public-study-desktop-2026-12-20.jpg",
+      "bytes": 73909,
+      "sha256": "fe221a55b10c60566ab8c13feeb4a310973d4e9bc05da2ff487edc789df65302"
+    },
+    {
+      "path": "docs/screenshots/symphony-public-study-mobile-2026-12-20.jpg",
+      "bytes": 34837,
+      "sha256": "fd36af3d9012f22dae1236a57cffbcd01103e56178a9ff1b912c78a7988e8166"
+    },
+    {
+      "path": "docs/screenshots/symphony-public-study-mobile-curve-2026-12-20.jpg",
+      "bytes": 30494,
+      "sha256": "eb49f189a2f61bde7bf6f7525053a67badb1e2f8351511ee4ba9b914bbdd35d1"
+    },
+    {
+      "path": "docs/screenshots/symphony-public-study-overview-2026-12-20.jpg",
+      "bytes": 85082,
+      "sha256": "9aac206e48b804d4024ff2da82be1b8b6cb1ea88c9b5df2c457c2609bfbb2d28"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "src/data/public-meal-study.json",
+      "bytes": 153237,
+      "sha256": "dc53cc1c817075dd3903b09542cd84280136b1314e9cbbadb49ae7d41970b31e"
+    },
+    {
+      "path": "docs/validation/public-meal-study-reference-2026-12-20.json",
+      "bytes": 14000,
+      "sha256": "cafffa358420c62f6023b3ebe522025febd0be3f686f535abc63b3fef76164fa"
+    },
+    {
+      "path": "docs/validation/public-meal-study-example-2026-12-20.json",
+      "bytes": 448165,
+      "sha256": "00c1dc118f2658d4dc4f6b07e8fa82dde75e1daabbee730a360f6dcacb593171"
+    },
+    {
+      "path": "docs/validation/public-meal-study-example-2026-12-20.csv",
+      "bytes": 29073,
+      "sha256": "81891bcb02cd42a002831aaf99f64ea318a68f6d62d8a4be90783c16f3d599dc"
+    }
+  ],
+  "research": {
+    "accessDate": "2026-12-20",
+    "source": "https://physionet.org/content/big-ideas-glycemic-wearable/1.1.3/",
+    "doi": "10.13026/aw6y-fc44",
+    "license": "https://opendatacommons.org/licenses/by/1-0/",
+    "adoption": "Attributed numerical/food-log extract, actual curve inspection and independent reference validation; no paper code/text/figures, wearable model or clinical finding reproduced"
+  },
+  "sourceClock": "Fixed numerical anchor for supplied wall-clock labels, not authenticated UTC. No true-offset/DST/clock-correction claim.",
+  "nutrition": "No portion conversion, weight imputation, nutrient imputation or complete-total claim.",
+  "preservedOriginal": {
+    "head": "c032dcc075e6759c6174e283421bfa3f4963703e",
+    "pr12FileGate": "unchanged and pending"
+  },
+  "next": "Additional fixed public participants under the same protocol and complete failure accounting, before any inferential claim"
+}

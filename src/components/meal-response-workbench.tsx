@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   Activity,
   ArrowUpRight,
@@ -60,6 +61,13 @@ import {
   mealResponseReportCsvRows,
 } from "@/lib/meal-response-report";
 import styles from "./meal-response-workbench.module.css";
+const PublicMealStudy = dynamic(() => import("./public-meal-study"), {
+  loading: () => (
+    <Card>
+      <p role="status">Loading public study record…</p>
+    </Card>
+  ),
+});
 const EXAMPLE = mealResponseExample(),
   EMPTY_MEALS: Meal[] = [],
   EMPTY_CGM: CgmStored = {
@@ -568,9 +576,9 @@ export default function MealResponseWorkbench() {
     ledger = useLedger(KEYS.meals, "meals", mealSchema);
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
-  const [modeChoice, setModeChoice] = useState<"personal" | "example" | null>(
-      null,
-    ),
+  const [modeChoice, setModeChoice] = useState<
+      "personal" | "example" | "study" | null
+    >(null),
     [view, setView] = useState<"responses" | "daily" | "report">("responses"),
     [selectedId, setSelectedId] = useState(""),
     [referenceId, setReferenceId] = useState(""),
@@ -588,6 +596,7 @@ export default function MealResponseWorkbench() {
       Array.isArray(uploaded?.readings) && uploaded.readings.length > 0,
     hasMeals = (ledger.stored?.entries.length || 0) > 0;
   const mode = modeChoice ?? (hasCgm || hasMeals ? "personal" : "example"),
+    studyMode = mode === "study",
     example = mode === "example",
     source = example ? EXAMPLE.cgm : hasCgm ? uploaded! : EMPTY_CGM,
     meals = example
@@ -662,7 +671,7 @@ export default function MealResponseWorkbench() {
       : null;
   const pending = zoneText.trim() !== (appliedZone ?? ""),
     origin = example ? "demonstration" : "personal-import";
-  function changeMode(next: "personal" | "example") {
+  function changeMode(next: "personal" | "example" | "study") {
     setModeChoice(next);
     setSelectedId("");
     setReferenceId("");
@@ -779,59 +788,81 @@ export default function MealResponseWorkbench() {
       </button>
     </div>
   );
-  return (
-    <div className={`${styles.workspace} space-y-5`} data-workbench-view={view}>
-      <Card className={styles.hero}>
-        <div className="flex flex-wrap items-start justify-between gap-5">
-          <div className="max-w-2xl">
-            <p className="text-micro uppercase tracking-[.15em] text-copper-700 flex items-center gap-2">
-              <Utensils size={14} /> Glucose × food
-            </p>
-            <h2 className="font-serif text-[27px] sm:text-[34px] leading-[1.16] tracking-tight text-stone-800 mt-3">
-              Your meals, in glucose.
-            </h2>
-            <p className="text-caption text-stone-500 mt-3 max-w-xl">
-              Two-hour curves, repeat comparisons and a report you can use.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2 no-print">
-            <Link href="/import" className={actionClass}>
-              Import glucose <ArrowUpRight size={13} />
-            </Link>
-            <Link href="/diet" className={actionClass}>
-              Log a meal <ArrowUpRight size={13} />
-            </Link>
-          </div>
-        </div>
-        <div className="mt-4 pt-3 border-t border-cream-300 flex flex-wrap gap-3 items-center justify-between">
-          <div
-            role="group"
-            aria-label="Data workspace"
-            className="inline-flex rounded-xl bg-cream-100 border border-cream-300 p-1 gap-1"
-          >
-            <button
-              className={`px-3 py-2 rounded-lg text-caption ${!example ? "bg-white shadow-subtle text-copper-700" : "text-stone-500"}`}
-              aria-pressed={!example}
-              onClick={() => changeMode("personal")}
-            >
-              My records
-            </button>
-            <button
-              className={`px-3 py-2 rounded-lg text-caption ${example ? "bg-white shadow-subtle text-copper-700" : "text-stone-500"}`}
-              aria-pressed={example}
-              onClick={() => changeMode("example")}
-            >
-              Example workspace
-            </button>
-          </div>
-          <p className="text-micro text-stone-500 flex items-center gap-2">
-            {example ? <FlaskConical size={14} /> : <Activity size={14} />}{" "}
-            {example
-              ? "Simulated curves & meals · not personal predictions"
-              : `${hasCgm ? source.count.toLocaleString() + " CGM readings" : "No saved CGM"} · ${meals.length} saved meals · ${zone}`}
+  const hero = (
+    <Card className={styles.hero}>
+      <div className="flex flex-wrap items-start justify-between gap-5">
+        <div className="max-w-2xl">
+          <p className="text-micro uppercase tracking-[.15em] text-copper-700 flex items-center gap-2">
+            <Utensils size={14} /> Glucose × food
+          </p>
+          <h2 className="font-serif text-[27px] sm:text-[34px] leading-[1.16] tracking-tight text-stone-800 mt-3">
+            Your meals, in glucose.
+          </h2>
+          <p className="text-caption text-stone-500 mt-3 max-w-xl">
+            Two-hour curves, repeat comparisons and a report you can use.
           </p>
         </div>
-      </Card>
+        <div className="flex flex-wrap gap-2 no-print">
+          <Link href="/import" className={actionClass}>
+            Import glucose <ArrowUpRight size={13} />
+          </Link>
+          <Link href="/diet" className={actionClass}>
+            Log a meal <ArrowUpRight size={13} />
+          </Link>
+        </div>
+      </div>
+      <div className="mt-4 pt-3 border-t border-cream-300 flex flex-wrap gap-3 items-center justify-between">
+        <div
+          role="group"
+          aria-label="Data workspace"
+          className="inline-flex flex-wrap rounded-xl bg-cream-100 border border-cream-300 p-1 gap-1"
+        >
+          <button
+            className={`px-3 py-2 rounded-lg text-caption ${!example && !studyMode ? "bg-white shadow-subtle text-copper-700" : "text-stone-500"}`}
+            aria-pressed={!example && !studyMode}
+            onClick={() => changeMode("personal")}
+          >
+            My records
+          </button>
+          <button
+            className={`px-3 py-2 rounded-lg text-caption ${example ? "bg-white shadow-subtle text-copper-700" : "text-stone-500"}`}
+            aria-pressed={example}
+            onClick={() => changeMode("example")}
+          >
+            Example workspace
+          </button>
+          <button
+            className={`px-3 py-2 rounded-lg text-caption ${studyMode ? "bg-white shadow-subtle text-copper-700" : "text-stone-500"}`}
+            aria-pressed={studyMode}
+            onClick={() => changeMode("study")}
+          >
+            Public study
+          </button>
+        </div>
+        <p className="text-micro text-stone-500 flex items-center gap-2">
+          {example ? <FlaskConical size={14} /> : <Activity size={14} />}{" "}
+          {studyMode
+            ? "Public measurements · not your data"
+            : example
+              ? "Simulated curves & meals · not personal predictions"
+              : `${hasCgm ? source.count.toLocaleString() + " CGM readings" : "No saved CGM"} · ${meals.length} saved meals · ${zone}`}
+        </p>
+      </div>
+    </Card>
+  );
+  if (studyMode)
+    return (
+      <div
+        className={`${styles.workspace} space-y-5`}
+        data-workbench-view="study"
+      >
+        {hero}
+        <PublicMealStudy />
+      </div>
+    );
+  return (
+    <div className={`${styles.workspace} space-y-5`} data-workbench-view={view}>
+      {hero}
       {((!example && ledger.error) || analyzed.error) && (
         <p
           role="alert"

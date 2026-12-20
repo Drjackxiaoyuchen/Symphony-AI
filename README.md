@@ -8,6 +8,14 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI meal response workbench — simulated paired example](docs/screenshots/symphony-meal-workbench-desktop-2026-12-17.jpg)
 
+## Explore a real public CGM / food-log record — 2026-12-20
+
+**Glucose & Diet → Public study** now opens a real, attributed BIG IDEAs v1.1.3 research record, separate from your saved records and the simulated workspace. Choose among 44 logged occasions, inspect observed curves, switch absolute/relative scales, review ready/held outcomes and original food fields, then export scoped CSV or a complete-input study JSON. Missing nutrients stay missing; reported portions are not converted into invented food weights.
+
+![Public study response — observed source record, proposed Symphony AI UI](docs/screenshots/symphony-public-study-desktop-2026-12-20.jpg)
+
+The fixed participant has 2,561 valid CGM readings: 18 occasions meet the existing analysis rules and 26 are held for nearby intake. All 44 outcomes agree with independent Python/Fractions calculations. [Source, method and limits](docs/methods/public-meal-study-v1.md) · [mobile curve](docs/screenshots/symphony-public-study-mobile-curve-2026-12-20.jpg) · [reproducible example JSON](docs/validation/public-meal-study-example-2026-12-20.json). Contains information from [BIG IDEAs](https://physionet.org/content/big-ideas-glycemic-wearable/1.1.3/), available under [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). This is one-record numerical validation, not a clinical/cohort result or food-effect finding. Source clock labels do not establish true UTC offsets. 316 tests, typecheck/build pass; native download saving remains unverified and UI acceptance remains yours.
+
 ## Compare two meal occasions — 2026-12-18
 
 **Inspect two matching meal records directly.** In Glucose & Diet, select a response-ready meal and choose **Compare another occasion**. Solid/dashed curves share a meal-relative axis; each relative curve removes its own baseline. A six-quantity table separates baseline shifts, exposure, peak and timing differences. The comparison is retained in report preview, HTML, JSON and selected-row CSV fields. Only eligible records with the same declared recipe/portion inside the current filters can be compared.

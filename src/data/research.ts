@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-12-18";
+export const RESEARCH_DATE = "2026-12-20";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -10,6 +10,17 @@ export type ResearchSource = {
   reviewedAt?: string; // Original sources: 2026-11-16; newer reviews override this.
 };
 export const RESEARCH_SOURCES: ResearchSource[] = [
+  {
+    id: "meal-public-big-ideas",
+    title: "BIG IDEAs public CGM and food logs — v1.1.3",
+    kind: "Documentation",
+    reviewedAt: "2026-12-20",
+    url: "https://physionet.org/content/big-ideas-glycemic-wearable/1.1.3/",
+    learning:
+      "Evaluate real sampled CGM around exact-start food-log groups, retain missing nutrition fields and inspect every eligibility outcome.",
+    boundary:
+      "ODC-By 1.0 attributed extract of fixed participant 001; 44 outcomes and eligible metrics checked against independent Python/Fractions. Source wall-clock labels use a numerical anchor, not verified UTC. No nutrient imputation, recipe matching, diagnosis or source wearable-model claim. Single-record numerical validation is not cohort or clinical validation.",
+  },
   {
     id: "meal-duplicate-variability",
     title: "Hengist et al. — variability of duplicate meals (2025 issue)",
@@ -606,6 +617,7 @@ export const SECTION_GUIDES: SectionGuide[] = [
       "meal-iglu-profile",
       "meal-baseline-sensitivity",
       "meal-duplicate-variability",
+      "meal-public-big-ideas",
       "cgm-consensus",
     ],
   },

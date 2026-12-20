@@ -1,0 +1,500 @@
+{
+  "source": {
+    "dataset": "BIG IDEAs Lab Glycemic Variability and Wearable Device Data",
+    "version": "1.1.3",
+    "participant": "001",
+    "url": "https://physionet.org/content/big-ideas-glycemic-wearable/1.1.3/",
+    "doi": "10.13026/aw6y-fc44",
+    "authors": "Cho, P., Kim, J., Bent, B., & Dunn, J. (2026)",
+    "license": "ODC-By 1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/by/1-0/",
+    "accessDate": "2026-12-20",
+    "files": [
+      {
+        "url": "https://physionet.org/files/big-ideas-glycemic-wearable/1.1.3/001/Dexcom_001.csv",
+        "sha256": "6333b21185f23834ab929e5d8bf9045bbed6268cdfd5030adab3c7d5ef689ef5",
+        "bytes": 154574
+      },
+      {
+        "url": "https://physionet.org/files/big-ideas-glycemic-wearable/1.1.3/001/Food_Log_001.csv",
+        "sha256": "f3811306821427602c43a1a99d1b215d8dd1a1bce9edc627b33360975b2bcace",
+        "bytes": 6823
+      }
+    ],
+    "notice": "Contains information from BIG IDEAs Lab Glycemic Variability and Wearable Device Data, made available under the ODC Attribution License."
+  },
+  "clockConvention": "Source wall-clock labels are used as a fixed arithmetic axis. A Z suffix is a computational anchor only, not a verified UTC offset. Display source time directly; no device-timezone conversion. No absolute-time or DST accuracy is established.",
+  "method": "Independent Python/Fractions recreation of declared meal-response v1, not the study publication model",
+  "expected": [
+    {
+      "id": "big-ideas-001-1",
+      "status": "ready",
+      "baseline": 3.5,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 331.75911314138057,
+        "netAuc": 330.1532161314138,
+        "peak": 7.944444444444445,
+        "peakRise": 4.444444444444445,
+        "timeToPeak": 48.53333333333333,
+        "at120": 6.872462163159837,
+        "delta120": 3.3724621631598377,
+        "meanBaselineIAuc": 331.75911314138057
+      }
+    },
+    {
+      "id": "big-ideas-001-2",
+      "status": "ready",
+      "baseline": 6.583333333333333,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 0.0,
+        "netAuc": -169.11082716049384,
+        "peak": 5.934074074074074,
+        "peakRise": -0.6492592592592593,
+        "timeToPeak": 0.0,
+        "at120": 5.722222222222222,
+        "delta120": -0.8611111111111112,
+        "meanBaselineIAuc": 0.0
+      }
+    },
+    {
+      "id": "big-ideas-001-3",
+      "status": "ready",
+      "baseline": 5.277777777777778,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 91.53458994708994,
+        "netAuc": 83.00347116607195,
+        "peak": 6.777777777777778,
+        "peakRise": 1.5,
+        "timeToPeak": 68.51666666666667,
+        "at120": 4.650239940937615,
+        "delta120": -0.6275378368401624,
+        "meanBaselineIAuc": 90.69479717813051
+      }
+    },
+    {
+      "id": "big-ideas-001-4",
+      "status": "ready",
+      "baseline": 4.777777777777778,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 70.06074228395062,
+        "netAuc": 70.06074228395062,
+        "peak": 6.111111111111111,
+        "peakRise": 1.3333333333333333,
+        "timeToPeak": 55.53333333333333,
+        "at120": 5.388888888888889,
+        "delta120": 0.6111111111111112,
+        "meanBaselineIAuc": 67.83852006172839
+      }
+    },
+    {
+      "id": "big-ideas-001-5",
+      "status": "ready",
+      "baseline": 5.222222222222222,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 59.81906790123457,
+        "netAuc": 58.276012345679014,
+        "peak": 6.888888888888889,
+        "peakRise": 1.6666666666666667,
+        "timeToPeak": 35.5,
+        "at120": 5.116666666666666,
+        "delta120": -0.10555555555555556,
+        "meanBaselineIAuc": 57.25309567901235
+      }
+    },
+    {
+      "id": "big-ideas-001-6",
+      "status": "overlap",
+      "baseline": 5.138888888888889,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-7",
+      "status": "overlap",
+      "baseline": 5.666666666666667,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-8",
+      "status": "ready",
+      "baseline": 4.75,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 22.384063054006635,
+        "netAuc": -14.65776275617855,
+        "peak": 5.666666666666667,
+        "peakRise": 0.9166666666666666,
+        "timeToPeak": 38.5,
+        "at120": 5.121923937360179,
+        "delta120": 0.371923937360179,
+        "meanBaselineIAuc": 22.885980813780296
+      }
+    },
+    {
+      "id": "big-ideas-001-9",
+      "status": "overlap",
+      "baseline": 4.972222222222222,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-10",
+      "status": "overlap",
+      "baseline": 5.055555555555555,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-11",
+      "status": "overlap",
+      "baseline": 4.666666666666667,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-12",
+      "status": "overlap",
+      "baseline": 4.305555555555555,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-13",
+      "status": "ready",
+      "baseline": 4.916666666666667,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 96.70972222222223,
+        "netAuc": 96.70972222222223,
+        "peak": 6.333333333333333,
+        "peakRise": 1.4166666666666667,
+        "timeToPeak": 93.5,
+        "at120": 6.0,
+        "delta120": 1.0833333333333333,
+        "meanBaselineIAuc": 86.13419495884774
+      }
+    },
+    {
+      "id": "big-ideas-001-14",
+      "status": "overlap",
+      "baseline": 4.888888888888889,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-15",
+      "status": "overlap",
+      "baseline": 3.0277777777777777,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-16",
+      "status": "overlap",
+      "baseline": 5.75,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-17",
+      "status": "overlap",
+      "baseline": 5.0,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-18",
+      "status": "overlap",
+      "baseline": 4.916666666666667,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-19",
+      "status": "ready",
+      "baseline": 6.305555555555555,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 84.14042052469136,
+        "netAuc": 39.62820987654321,
+        "peak": 7.888888888888889,
+        "peakRise": 1.5833333333333333,
+        "timeToPeak": 8.466666666666667,
+        "at120": 5.222222222222222,
+        "delta120": -1.0833333333333333,
+        "meanBaselineIAuc": 68.7172723765432
+      }
+    },
+    {
+      "id": "big-ideas-001-20",
+      "status": "ready",
+      "baseline": 5.083333333333333,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 68.42563580246913,
+        "netAuc": 56.08174074074074,
+        "peak": 6.888888888888889,
+        "peakRise": 1.8055555555555556,
+        "timeToPeak": 36.46666666666667,
+        "at120": 5.365925925925926,
+        "delta120": 0.2825925925925926,
+        "meanBaselineIAuc": 62.930301044634376
+      }
+    },
+    {
+      "id": "big-ideas-001-21",
+      "status": "ready",
+      "baseline": 5.138888888888889,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 120.01326851851852,
+        "netAuc": 120.00807716049383,
+        "peak": 6.611111111111111,
+        "peakRise": 1.4722222222222223,
+        "timeToPeak": 88.46666666666667,
+        "at120": 6.59,
+        "delta120": 1.451111111111111,
+        "meanBaselineIAuc": 114.58734259259259
+      }
+    },
+    {
+      "id": "big-ideas-001-22",
+      "status": "overlap",
+      "baseline": 5.138888888888889,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-23",
+      "status": "overlap",
+      "baseline": 7.666666666666667,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-24",
+      "status": "ready",
+      "baseline": 6.361111111111111,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 0.0,
+        "netAuc": -16.466809116809117,
+        "peak": 6.333333333333333,
+        "peakRise": -0.027777777777777776,
+        "timeToPeak": 0.0,
+        "at120": 6.094017094017094,
+        "delta120": -0.2670940170940171,
+        "meanBaselineIAuc": 0.0
+      }
+    },
+    {
+      "id": "big-ideas-001-25",
+      "status": "ready",
+      "baseline": 5.694444444444445,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 56.420313143004115,
+        "netAuc": -9.585790533612238,
+        "peak": 7.833333333333333,
+        "peakRise": 2.138888888888889,
+        "timeToPeak": 43.43333333333333,
+        "at120": 5.038390550018457,
+        "delta120": -0.6560538944259875,
+        "meanBaselineIAuc": 55.64077896376315
+      }
+    },
+    {
+      "id": "big-ideas-001-26",
+      "status": "overlap",
+      "baseline": 6.388888888888889,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-27",
+      "status": "overlap",
+      "baseline": 5.416666666666667,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-28",
+      "status": "ready",
+      "baseline": 6.194444444444445,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 1.37259375,
+        "netAuc": -11.073305555555555,
+        "peak": 6.440555555555555,
+        "peakRise": 0.2461111111111111,
+        "timeToPeak": 120.0,
+        "at120": 6.440555555555555,
+        "delta120": 0.2461111111111111,
+        "meanBaselineIAuc": 1.0739665637860083
+      }
+    },
+    {
+      "id": "big-ideas-001-29",
+      "status": "ready",
+      "baseline": 6.027777777777778,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 63.66597431401501,
+        "netAuc": 53.15787246216316,
+        "peak": 7.555555555555555,
+        "peakRise": 1.5277777777777777,
+        "timeToPeak": 88.43333333333334,
+        "at120": 7.496666666666667,
+        "delta120": 1.468888888888889,
+        "meanBaselineIAuc": 63.66597431401501
+      }
+    },
+    {
+      "id": "big-ideas-001-30",
+      "status": "ready",
+      "baseline": 6.055555555555555,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 89.41728395061729,
+        "netAuc": 68.51374691358025,
+        "peak": 8.61111111111111,
+        "peakRise": 2.5555555555555554,
+        "timeToPeak": 83.41666666666667,
+        "at120": 7.514814814814815,
+        "delta120": 1.4592592592592593,
+        "meanBaselineIAuc": 90.00663580246913
+      }
+    },
+    {
+      "id": "big-ideas-001-31",
+      "status": "overlap",
+      "baseline": 7.694444444444445,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-32",
+      "status": "overlap",
+      "baseline": 7.972222222222222,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-33",
+      "status": "ready",
+      "baseline": 5.555555555555555,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 81.1318287037037,
+        "netAuc": 38.551813271604935,
+        "peak": 7.944444444444445,
+        "peakRise": 2.388888888888889,
+        "timeToPeak": 31.416666666666668,
+        "at120": 5.484259259259259,
+        "delta120": -0.0712962962962963,
+        "meanBaselineIAuc": 80.60384194958847
+      }
+    },
+    {
+      "id": "big-ideas-001-34",
+      "status": "overlap",
+      "baseline": 5.277777777777778,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-35",
+      "status": "overlap",
+      "baseline": 5.361111111111111,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-36",
+      "status": "overlap",
+      "baseline": 6.416666666666667,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-37",
+      "status": "overlap",
+      "baseline": 5.777777777777778,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-38",
+      "status": "overlap",
+      "baseline": 5.916666666666667,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-39",
+      "status": "ready",
+      "baseline": 6.0,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 54.88217592592593,
+        "netAuc": 0.5430555555555555,
+        "peak": 7.888888888888889,
+        "peakRise": 1.8888888888888888,
+        "timeToPeak": 33.4,
+        "at120": 5.111111111111111,
+        "delta120": -0.8888888888888888,
+        "meanBaselineIAuc": 56.66201131687243
+      }
+    },
+    {
+      "id": "big-ideas-001-40",
+      "status": "overlap",
+      "baseline": 5.638888888888889,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-41",
+      "status": "overlap",
+      "baseline": 5.638888888888889,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-42",
+      "status": "overlap",
+      "baseline": 5.416666666666667,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-43",
+      "status": "overlap",
+      "baseline": 5.361111111111111,
+      "supportMinutes": 120.0,
+      "metrics": null
+    },
+    {
+      "id": "big-ideas-001-44",
+      "status": "ready",
+      "baseline": 4.972222222222222,
+      "supportMinutes": 120.0,
+      "metrics": {
+        "iAuc": 158.06637880899294,
+        "netAuc": 158.06637880899294,
+        "peak": 7.277777777777778,
+        "peakRise": 2.3055555555555554,
+        "timeToPeak": 63.36666666666667,
+        "at120": 7.184689706428837,
+        "delta120": 2.2124674842066145,
+        "meanBaselineIAuc": 156.95526769788182
+      }
+    }
+  ]
+}
