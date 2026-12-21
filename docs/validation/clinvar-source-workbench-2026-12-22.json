@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-22",
+  "timezone": "Asia/Shanghai",
+  "base": "e632e9b21dba3c685b5032e245d477ef2f5eb976",
+  "branch": "codex/clinvar-source-workbench",
+  "milestone": "Genome source annotation, usable bounded increment 1; broader coverage and authoritative accession reconciliation remain active",
+  "capability": "Paste genomic query CSV or browse a public allele, choose an exact RCV condition, inspect source classification/review/unresolved differences, and prepare reproducible CSV/JSON outputs.",
+  "source": {
+    "file": "ClinVarVCVRelease_2026-12.xml.gz",
+    "xmlReleaseDate": "2026-11-29",
+    "httpRange": "bytes=0-2097151",
+    "prefixSha256": "b0c46cfe7773821081e4b93e03b9f6070e7ee67f1aa9f905156895960eee538d",
+    "completeArchiveVerified": false,
+    "completeArchivesInspected": 1040,
+    "retainedPrimarySNVs": 175,
+    "retainedRCVs": 193,
+    "excludedNoSupportedPrimarySNV": 865,
+    "fullOrLatestClinvar": false
+  },
+  "independentReference": {
+    "path": "docs/validation/clinvar-annotation-reference-2026-12-22.json",
+    "method": "Raw official XML XPath oracle; no application extract or TypeScript called",
+    "buildRcvCases": 380,
+    "matched": 180,
+    "unresolved": 200,
+    "allAgree": true,
+    "handInspectedCases": [
+      "LPL RCV000001614.4 risk factor differs from overall VCV Uncertain significance",
+      "LPL nonspecific second RCV not assigned",
+      "GNAT2 RCV000017276.34 retains conflicting classification and source zero-star review"
+    ],
+    "limits": "Deterministic source parsing/matching behavior, not clinical accuracy, truth of source assertion, population inference or a full-genome coverage estimate"
+  },
+  "checks": {
+    "tests": {
+      "passed": 327,
+      "failed": 0
+    },
+    "typecheck": "pass",
+    "productionBuild": "pass",
+    "browser": "Chrome production build, localhost:3147",
+    "desktop": {
+      "clientWidth": 1195,
+      "scrollWidth": 1195,
+      "summaryColumns": 4,
+      "summaryTopPx": 95.9453125
+    },
+    "mobile": [
+      {
+        "viewport": 390,
+        "clientWidth": 385,
+        "scrollWidth": 385,
+        "summaryColumns": 2,
+        "inspected": "summary hierarchy, selector, source class, long condition, source review/date, identity disclosure"
+      },
+      {
+        "viewport": 320,
+        "clientWidth": 315,
+        "scrollWidth": 315,
+        "inspected": "long conflicting classification, review/date, RCV link, wrapping source disclosure, reference mismatch"
+      }
+    ],
+    "interactions": [
+      "Starts with empty queries and no inserted personal source records",
+      "Public preset: 4 rows, 3 matched, 1 deliberate source REF difference; all three matches retain review attention",
+      "Pasted public 6-row CSV reproduces matched/pathogenic, condition-specific risk factor, conflict, REF mismatch, condition-required and outside-subset outcomes",
+      "Condition choice updates the query to the explicit source condition/RCV; previously unassigned row becomes matched",
+      "Source browsing search LPL yields an allele, separate RCV contexts and a usable specific condition; nonspecific context has no assign-condition button",
+      "Requested RCV version mismatch is held; explicit source-condition choice applies the displayed source version",
+      "Edited query input hides old results/exports and requires re-analysis",
+      "Desktop four-column and phone two-column summaries stay visible below sticky header after scoped CSS/scroll-margin fix",
+      "Final production build reloaded and main paste/select-condition workflow and desktop/390/320 layouts re-inspected"
+    ],
+    "viewportReset": true
+  },
+  "fileChecks": {
+    "pastedCsvWorkflow": "verified",
+    "fileChooserEvent": "received",
+    "automatedSetFiles": "blocked by extension file-access permission; not verified; no permission setting changed",
+    "nativeJsonDownload": "download retrieval timed out after 8s; no saved/opened native file verified",
+    "serializerReplay": "input and complete-source hashes plus all result replay pass",
+    "pr12CombinedNativeGate": "separate and pending; no serializer/clipboard/file-event success clears it"
+  },
+  "privacy": "Only public source projections and public/invented QA queries committed. No patient observations, SCV narratives, user genotypes, saved private notebook records or third-party query uploads.",
+  "screenshots": [
+    {
+      "path": "docs/screenshots/symphony-clinvar-overview-2026-12-22.jpg",
+      "bytes": 65068,
+      "sha256": "d44525f3ecbd0881944fb046349cc57f4726b334032ec123fff083c284268414"
+    },
+    {
+      "path": "docs/screenshots/symphony-clinvar-desktop-2026-12-22.jpg",
+      "bytes": 86903,
+      "sha256": "2504a8442acc503661916805bf33f84c7de9a52ae7da218984ed81711523fce7"
+    },
+    {
+      "path": "docs/screenshots/symphony-clinvar-conflict-2026-12-22.jpg",
+      "bytes": 88408,
+      "sha256": "92d75ed6088f59afa5a181eacb18cadbb6e5a5be63397927dab76b860279ebbe"
+    },
+    {
+      "path": "docs/screenshots/symphony-clinvar-mobile-2026-12-22.jpg",
+      "bytes": 37718,
+      "sha256": "e14a04fcdd5f1f0c73880e276fd8dc9a80938c2689fb8c3adf67166a5529dce3"
+    },
+    {
+      "path": "docs/screenshots/symphony-clinvar-mobile-overview-2026-12-22.jpg",
+      "bytes": 28994,
+      "sha256": "e694774341d2c208c63de4c5f9f8c7026d4a4964cfb119216b49af2df9fdcd80"
+    },
+    {
+      "path": "docs/screenshots/symphony-clinvar-320-2026-12-22.jpg",
+      "bytes": 35584,
+      "sha256": "42c67720be82dac7af4183a53db119f862331debd7f871169b44b0e5162d8fc8"
+    }
+  ],
+  "uiAcceptance": "Proposed; no explicit user acceptance recorded",
+  "preservedOriginal": {
+    "path": "/Users/xiaoyuchen/Developer/HealthPilot-Demo",
+    "branch": "codex/cgm-cadence-review",
+    "head": "c032dcc075e6759c6174e283421bfa3f4963703e",
+    "pr": 12
+  },
+  "limits": [
+    "Bounded source subset; outside coverage never means benign or absent from full ClinVar",
+    "Source REF equality is not independent FASTA validation; no liftover/strand flips/indel normalization",
+    "No condition-alias expansion or authoritative merged/deleted accession resolution",
+    "No patient carriage, diagnosis, penetrance, personal risk, treatment or clinical prediction",
+    "File chooser and native download save/open remain unverified; no other-engine/full screen-reader evaluation"
+  ],
+  "next": "Expand independently evaluated source coverage and authoritative accession reconciliation within the same Genome annotation milestone."
+}
