@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-22",
+  "node": "v24.7.0",
+  "rows": 1000,
+  "matched": 1000,
+  "elapsedMs": 2.3742500000000177,
+  "scope": "One local indexed lookup run of repeated public queries, not clinical accuracy, independent samples or browser latency"
+}

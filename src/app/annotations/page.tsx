@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import GenomeReferenceCheck from "@/components/genome-reference-check";
+import ClinvarWorkbench from "@/components/clinvar-workbench";
 import {
   Dna,
   BookOpen,
@@ -111,14 +112,18 @@ export default function AnnotationsPage() {
   }
   return (
     <div className="space-y-6">
+      <ClinvarWorkbench
+        entries={ledger.error ? [] : ledger.entries}
+        notebookAvailable={ledger.ready && !ledger.error}
+      />
       <Card>
         <div className="flex flex-wrap justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-micro uppercase tracking-widest text-copper-700">
-              Symphony AI / Genome Tracker
+              Saved source notebook
             </p>
             <h2 className="font-serif text-[30px] mt-1">
-              Evidence, with a history
+              Your captured evidence, with a history
             </h2>
             <p className="text-body text-stone-600 mt-2">
               Keep the source, condition and version behind a variant

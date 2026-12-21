@@ -1,8 +1,12 @@
 # Symphony AI: research-informed development
 
-Library updated: **2026-12-21**. Individual source review dates are retained below.
+Library updated: **2026-12-22**. Individual source review dates are retained below.
 
 This pass reviews all 18 original sections. It adopts interface and data-quality patterns while keeping unimplemented integrations and clinical interpretation explicitly separate from imported observations. The catalog behind the app and this document is `src/data/research.ts`; regenerate this document with `npm run docs:research`.
+
+## Active Genome workflow — increment 1, 2026-12-22
+
+[ClinVar source workbench](methods/clinvar-annotation-v1.md) replaces transcription-only review with a working local query → exact allele/condition match → source classification/review → reproducible report path. A fixed official monthly-release prefix supplies 175 primary-chromosome SNVs and 193 RCVs; 380 independent raw-XML query contexts agree, including unresolved conditions. Source RCV classes are kept distinct from VCV overall classes. Official NCBI fields/terms, the versioned Illumina XML mapping and the deprecated MIT MacArthur converter informed the implementation. No source clinical/predictive result was reproduced. This is bounded source coverage, not full/latest ClinVar or personal risk analysis. Next: evaluated coverage expansion and authoritative accession reconciliation. Visual acceptance and original PR #12's separate native file gate remain pending.
 
 ## Completed workbench baseline — 2026-12-21
 

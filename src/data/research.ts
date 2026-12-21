@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-12-21";
+export const RESEARCH_DATE = "2026-12-22";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -10,6 +10,28 @@ export type ResearchSource = {
   reviewedAt?: string; // Original sources: 2026-11-16; newer reviews override this.
 };
 export const RESEARCH_SOURCES: ResearchSource[] = [
+  {
+    id: "clinvar-pinned-release",
+    title: "NCBI ClinVar — December 2026 VCV release / RCV contexts",
+    kind: "Documentation",
+    reviewedAt: "2026-12-22",
+    url: "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/ClinVarVCVRelease_2026-12.xml.gz",
+    learning:
+      "Match explicit primary-chromosome build/REF/ALT and RCV condition fields; retain review metadata, nonspecific contexts and unresolved matches.",
+    boundary:
+      "Pinned first 2 MiB of the official monthly gzip, not the full 6.09 GB archive: 1,040 complete records inspected; 175 SNVs / 193 RCVs retained. XML ReleaseDate is 2026-11-29. 380 raw-XML reference queries reproduced. ClinVar data-sharing terms permit reuse; attribution retained. No source clinical claim, patient genotype, risk estimate or full/latest ClinVar coverage is established.",
+  },
+  {
+    id: "clinvar-rcv-projection",
+    title: "Illumina Connected Annotations 3.25 — ClinVar XML mapping",
+    kind: "Documentation",
+    reviewedAt: "2026-12-22",
+    url: "https://illumina.github.io/IlluminaConnectedAnnotationsDocumentation/3.25/data-sources/clinvar-preview/",
+    learning:
+      "Keep RCVClassifications/GermlineClassification separate from the VCV overall classification; preserve SequenceLocation VCF alleles, dates and explicit condition identity.",
+    boundary:
+      "Versioned field mapping inspected against actual official XML. No application code, proprietary database, package or model is copied or run. The deprecated MIT macarthur-lab/clinvar parser at 2dd39f98022b45adebdf767631251110a00a2ebc was screened and not reused; old output is not substituted for the new source schema.",
+  },
   {
     id: "meal-public-big-ideas",
     title: "BIG IDEAs public CGM and food logs — v1.1.3",
@@ -710,18 +732,24 @@ export const SECTION_GUIDES: SectionGuide[] = [
     group: "Genetics",
     mode: "evidence",
     inputs:
-      "Manually reviewed germline SNV identity, one MedGen condition and versioned ClinVar RCV source fields",
+      "Local forward-genomic SNV query CSV or saved manual notebook queries, explicit build, MedGen condition and optional RCV version",
     pipeline: [
-      "Gate explicit assembly and forward SNV alleles",
-      "Save condition-specific source versions",
-      "Compare source fields without clinical inference",
+      "Match exact primary-chromosome build, coordinate and REF/ALT to the bounded pinned source",
+      "Select an explicit RCV condition and retain unresolved/version/conflict context",
+      "Export reproducible source analysis; preserve the separate manual notebook",
     ],
     output:
-      "Local evidence register, version transitions, source/conflict flags, CSV and reviewed JSON backups",
+      "Condition-specific source classification cards, review metadata, query outcomes, CSV and complete-source reproducible JSON; separate notebook histories/backups",
     current:
-      "Working personal evidence ledger with numeric version ordering, same-version discrepancy checks, exact-context comparisons and report provenance. Manual source transcriptions are not independently verified, matched to uploaded genotypes or refreshed online.",
-    next: "Validate a pinned ClinVar release adapter against independently checked reference records, including merged accessions, condition aliases and reference-allele checks. Medicine Checker now has a source plan register; external annotation remains unimplemented.",
-    sources: ["clinvar", "clinvar-prototypes", "dnabert2-screen"],
+      "Local source-matching workbench over a bounded official monthly subset (175 SNVs / 193 RCVs), with 380 independent raw-XML query cases. Sources are not refreshed online. Uncovered/nonspecific contexts, source REF differences and requested-version differences are explicit. Matching a source does not establish patient carriage, diagnosis or independent FASTA equality; the manual notebook is preserved.",
+    next: "Continue the source-annotation milestone: expand evaluated release coverage and add authoritative merged/deleted-accession reconciliation before resolving old identifiers; condition aliases, full-genome coverage and personal carriage/risk remain unimplemented.",
+    sources: [
+      "clinvar-pinned-release",
+      "clinvar-rcv-projection",
+      "clinvar",
+      "clinvar-prototypes",
+      "dnabert2-screen",
+    ],
   },
   {
     path: "/medicine",

@@ -8,6 +8,14 @@ Personal measurements and illustrative results have distinct labels. The daily-r
 
 ![Symphony AI meal response workbench — simulated paired example](docs/screenshots/symphony-meal-workbench-desktop-2026-12-17.jpg)
 
+## Match variants to condition-specific ClinVar evidence — 2026-12-22
+
+**Genome Tracker** now has a working source-analysis workflow: paste query CSV → match explicit build/REF/ALT → choose an exact condition → inspect source classification/review → export CSV or reproducible JSON. Public examples demonstrate a matched condition, a conflicting source and an intentionally wrong REF. The saved manual notebook remains separate.
+
+![ClinVar source workbench — public source queries, proposed UI](docs/screenshots/symphony-clinvar-desktop-2026-12-22.jpg)
+
+This first increment uses a pinned **bounded official release subset: 175 SNVs / 193 RCV condition records**. It is **not full/latest ClinVar or genome-wide coverage**; an uncovered query never means benign. All 380 independent raw-XML query cases agree, including 200 unresolved contexts. [Methods, primary sources and limits](docs/methods/clinvar-annotation-v1.md) · [phone view](docs/screenshots/symphony-clinvar-mobile-2026-12-22.jpg) · [public query CSV](docs/examples/clinvar-source-queries-public.csv). No patient carriage, clinical risk or diagnosis is inferred. UI acceptance remains yours; native file selection/save/open checks are not claimed.
+
 ## Browse the public CGM / food study — 2026-12-21
 
 **Glucose & Diet → Public study** now lets you switch between all 16 numbered BIG IDEAs records, inspect each participant's own meal curves, filter ready/held outcomes and export a selected-person report. The compact workspace keeps the same copper/ivory style and puts the participant, response and original food fields together.
