@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-22",
+  "timeZone": "UTC",
+  "baseCommit": "a9ec9e10047746b4466b793990ee8b58a8187bad",
+  "branch": "codex/clinvar-source-context",
+  "method": "symphony-clinvar-annotation-v2",
+  "capability": "Historical condition query -> explicit official replacement review -> exact allele/RCV source assertion -> readable native report / HTML / CSV / complete-source JSON",
+  "data": "Only official public ClinVar allele records, official phenotype-ID history and constructed public QA queries; no private genotype or health records committed or uploaded.",
+  "referenceValidation": {
+    "priorRawXmlCases": 380,
+    "allRecordedOldIds": 40229,
+    "outcomeCounts": {
+      "replaced": 35208,
+      "retired": 2368,
+      "after-release": 2233,
+      "ambiguous": 420
+    },
+    "historicalAlleleConditionCases": 132,
+    "scope": "Deterministic source parsing/matching. Not clinical accuracy, new allele coverage or RCV/VCV accession reconciliation."
+  },
+  "localChecks": {
+    "tests": 333,
+    "failed": 0,
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "next": "14.2.35",
+    "node": "v24.7.0",
+    "annotationRouteFirstLoadKb": 479
+  },
+  "browser": {
+    "browser": "Connected Chrome extension",
+    "app": "production Next.js at http://127.0.0.1:3147/annotations",
+    "passed": [
+      "Public historical-ID presets: three pending replacements and one deliberately retired query; no classes before review",
+      "Explicit RAB18 replacement gives RCV000023174.7 Pathogenic with one review star and unrecorded evaluation date; original ID retained",
+      "Restore returns to review; empty matched filter shows no result card; retired row remains unassigned",
+      "Editing input invalidates old results/report/exports; future-only history remains unassigned",
+      "Invalid reviewed target is labeled choice not applied and cannot assign a source class",
+      "Source classification appears before applied-history detail, with that path initially collapsed; matched result clears sticky header",
+      "Complete native report shows all four rows: one matched, two pending, one retired; original and effective IDs are visible",
+      "Changing analysis closes the full-report preview; no iframe remains",
+      "Actual desktop, 390px and 320px checks; no settled horizontal document overflow"
+    ],
+    "settledWidths": [
+      {
+        "requested": 1920,
+        "client": 1915,
+        "scroll": 1915
+      },
+      {
+        "requested": 390,
+        "client": 385,
+        "scroll": 385
+      },
+      {
+        "requested": 320,
+        "client": 315,
+        "scroll": 315
+      }
+    ],
+    "resolvedIssue": "The first iframe report clipped at 320px. Replaced it with a native React report, rebuilt and rechecked actual narrow rendering (315/315, zero iframes). Intermediate clipped report screenshots were replaced.",
+    "console": "Observed unrelated injected Liner delivery warning and translate-page menu error; these strings are absent from application/test source. No functional app failure was observed; console-clean status is not claimed.",
+    "nativeFileChooser": "Not retried; previous extension permission blocker remains. Paste and public preset routes verified.",
+    "nativeSaveOpen": "Not verified. HTML/CSV serialization and complete-source JSON replay are checked; they do not establish browser file save/open.",
+    "viewport": "Reset to default; reviewed public result tab marked deliverable."
+  },
+  "screenshots": [
+    "symphony-condition-matched-desktop-2026-12-22.jpg",
+    "symphony-condition-matched-mobile-2026-12-22.jpg",
+    "symphony-condition-320-2026-12-22.jpg",
+    "symphony-condition-report-desktop-2026-12-22.jpg",
+    "symphony-condition-report-mobile-2026-12-22.jpg"
+  ],
+  "uiAcceptance": "Proposed only; user acceptance not recorded.",
+  "preservation": "Original HealthPilot-Demo checkout remains clean at c032dcc075e6759c6174e283421bfa3f4963703e. PR #12 draft and its combined native file-save/open gate remain untouched.",
+  "limits": [
+    "175-SNV / 193-RCV bounded allele source is unchanged, not full/latest ClinVar",
+    "Later history snapshot filtered by recorded dates through 2026-11-29 is not an archived complete historical daily table",
+    "Phenotype-ID history is not old RCV/VCV accession resolution, personal carriage, disease risk or independent reclassification"
+  ],
+  "next": "Expand independently evaluated allele coverage and authoritative RCV/VCV accession replacement/deletion handling within the same Genome milestone."
+}

@@ -11,6 +11,17 @@ export type ResearchSource = {
 };
 export const RESEARCH_SOURCES: ResearchSource[] = [
   {
+    id: "clinvar-condition-history",
+    title: "NCBI ClinVar — official phenotype identifier history",
+    kind: "Documentation",
+    reviewedAt: "2026-12-22",
+    url: "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/ConceptID_history.txt",
+    learning:
+      "Offer explicit review of recorded MedGen replacements, retaining original IDs and dated paths. Hold discontinued, ambiguous or release-incompatible histories; do not infer equivalence from disease names.",
+    boundary:
+      "Full 1,538,910-byte official history snapshot pinned by SHA-256: 50,191 raw rows / 49,798 distinct actions. Resolution uses only actions through XML date 2026-11-29. Independent raw-TSV oracle agrees for 40,229 old IDs and 132 allele/condition query cases. This expands historical-condition input handling, not the 175-SNV source footprint, RCV/VCV accession reconciliation or clinical validity. NCBI reuse terms and attribution retained; no model or proprietary code integrated.",
+  },
+  {
     id: "clinvar-pinned-release",
     title: "NCBI ClinVar — December 2026 VCV release / RCV contexts",
     kind: "Documentation",
@@ -735,15 +746,16 @@ export const SECTION_GUIDES: SectionGuide[] = [
       "Local forward-genomic SNV query CSV or saved manual notebook queries, explicit build, MedGen condition and optional RCV version",
     pipeline: [
       "Match exact primary-chromosome build, coordinate and REF/ALT to the bounded pinned source",
-      "Select an explicit RCV condition and retain unresolved/version/conflict context",
-      "Export reproducible source analysis; preserve the separate manual notebook",
+      "Review recorded historical condition-ID replacements as of the pinned release, retaining original inputs and unresolved/version/conflict context",
+      "Inspect the readable report and export HTML/CSV/complete-source JSON; preserve the separate manual notebook",
     ],
     output:
-      "Condition-specific source classification cards, review metadata, query outcomes, CSV and complete-source reproducible JSON; separate notebook histories/backups",
+      "Condition-specific source cards, historical-ID review queue, original/reviewed conditions, readable report preview/HTML, CSV and complete-source reproducible JSON; separate notebook histories/backups",
     current:
-      "Local source-matching workbench over a bounded official monthly subset (175 SNVs / 193 RCVs), with 380 independent raw-XML query cases. Sources are not refreshed online. Uncovered/nonspecific contexts, source REF differences and requested-version differences are explicit. Matching a source does not establish patient carriage, diagnosis or independent FASTA equality; the manual notebook is preserved.",
-    next: "Continue the source-annotation milestone: expand evaluated release coverage and add authoritative merged/deleted-accession reconciliation before resolving old identifiers; condition aliases, full-genome coverage and personal carriage/risk remain unimplemented.",
+      "Local source-matching workbench over a bounded official monthly subset (175 SNVs / 193 RCVs), with 380 raw-XML cases. Official phenotype history adds explicitly reviewed replacements, validated against all 40,229 recorded old IDs and 132 source-context cases. Readable reports keep unresolved rows and original/reviewed IDs visible. This is source lookup, not personal carriage/risk or independent FASTA equality; the separate manual notebook is preserved.",
+    next: "Continue the source-annotation milestone: expand independently evaluated allele coverage and add authoritative merged/deleted RCV/VCV reconciliation. Phenotype-ID replacements do not clear that separate accession gate; arbitrary condition aliases and personal carriage/risk remain unimplemented.",
     sources: [
+      "clinvar-condition-history",
       "clinvar-pinned-release",
       "clinvar-rcv-projection",
       "clinvar",

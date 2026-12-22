@@ -1,5 +1,7 @@
 # ClinVar source annotation v1
 
+This records the first increment delivered 2026-12-22. The current v2 analysis also supports [reviewed official phenotype-ID replacements and readable reports](clinvar-condition-history-v1.md); its allele source and original reference validation remain unchanged.
+
 Implemented/researched **2026-12-22** from main `e632e9b21dba3c685b5032e245d477ef2f5eb976`, branch `codex/clinvar-source-workbench`. Milestone increment 1: a usable **query/import → exact source match → explicit condition → evidence result → reproducible export** workflow. The original manual source notebook and optional FASTA check remain separate. UI uses the same copper/ivory scheme and remains proposed for user acceptance.
 
 ## What the user can do

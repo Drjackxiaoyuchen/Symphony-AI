@@ -2,8 +2,13 @@ import rawSubset from "../data/clinvar-release-subset.json";
 import chromosomes from "../data/reference-chromosomes.json";
 import { parseTable } from "./tabular";
 import { projectionDigest } from "./record-ownership";
+import {
+  CONDITION_HISTORY,
+  resolveConditionHistory,
+  type ConditionHistory,
+} from "./condition-history";
 
-export const CLINVAR_METHOD = "symphony-clinvar-annotation-v1";
+export const CLINVAR_METHOD = "symphony-clinvar-annotation-v2";
 export type ClinvarConditionRecord = {
   accession: string;
   conditions: { db: string | null; id: string | null; name: string }[];
@@ -44,6 +49,7 @@ export type AnnotationInput = {
   alt: string;
   condition_id: string;
   accession: string;
+  reviewed_condition_id?: string;
 };
 export type AnnotationRow = {
   row: number;
@@ -63,12 +69,17 @@ export type AnnotationResult = AnnotationRow & {
     | "condition-required"
     | "condition-not-covered"
     | "condition-unresolved"
+    | "condition-replacement-review"
+    | "condition-retired"
+    | "condition-history-unresolved"
     | "accession-unresolved"
     | "version-mismatch"
     | "matched";
   reason: string;
   matches: SourceMatch[];
   candidates: SourceMatch[];
+  conditionHistory: ConditionHistory | null;
+  effectiveConditionId: string | null;
 };
 const required = [
   "assembly",
@@ -78,7 +89,7 @@ const required = [
   "alt",
   "condition_id",
 ];
-const columns = [...required, "accession"];
+const columns = [...required, "accession", "reviewed_condition_id"];
 function validate(input: AnnotationInput): string | null {
   if (input.assembly !== "GRCh37" && input.assembly !== "GRCh38")
     return "Choose GRCh37 or GRCh38; no build conversion is inferred.";
@@ -108,6 +119,11 @@ function validate(input: AnnotationInput): string | null {
     return "Use an exact MedGen:C… or MedGen:CN… identifier; names/aliases are not inferred.";
   if (input.accession && !/^RCV\d{9}(?:\.[1-9]\d{0,5})?$/.test(input.accession))
     return "Use an RCV accession with optional version. VCV overall classifications are not condition-specific.";
+  if (
+    input.reviewed_condition_id &&
+    !/^MedGen:C(?:N)?\d{4,10}$/.test(input.reviewed_condition_id)
+  )
+    return "The reviewed replacement must be an exact MedGen identifier from the pinned condition history.";
   return null;
 }
 export function parseAnnotationCsv(text: string): AnnotationRow[] {
@@ -121,7 +137,7 @@ export function parseAnnotationCsv(text: string): AnnotationRow[] {
     new Set(header).size !== header.length
   )
     throw Error(
-      `Use these CSV headers: ${columns.join(",")}. accession is optional; condition_id may be blank for source inspection.`,
+      `Use these CSV headers: ${columns.join(",")}. accession and reviewed_condition_id are optional; condition_id may be blank for source inspection.`,
     );
   if (!rows.length || rows.length > 1000)
     throw Error("Provide 1–1,000 query rows. No row is silently truncated.");
@@ -182,6 +198,7 @@ const locus = (
 ) => `${assembly}:${chromosome}:${position}`;
 export function createClinvarAnnotator(
   records: ClinvarRecord[] = subset.records,
+  resolveHistory = resolveConditionHistory,
 ) {
   const index = new Map<
     string,
@@ -200,6 +217,8 @@ export function createClinvarAnnotator(
   return (row: AnnotationRow): AnnotationResult => {
     const q = row.input,
       error = row.error || validate(q);
+    let conditionHistory: ConditionHistory | null = null;
+    let effectiveConditionId: string | null = null;
     const result = (
       status: AnnotationResult["status"],
       reason: string,
@@ -212,6 +231,8 @@ export function createClinvarAnnotator(
       reason,
       candidates,
       matches,
+      conditionHistory,
+      effectiveConditionId,
     });
     if (error) return result("invalid", error);
     const at = index.get(locus(q.assembly, q.chromosome, q.position)) || [];
@@ -256,19 +277,86 @@ export function createClinvarAnnotator(
           candidates,
         );
     }
+    if (!q.condition_id && q.reviewed_condition_id)
+      return result(
+        "invalid",
+        "Keep the submitted condition_id when reviewing a recorded replacement.",
+      );
     if (!q.condition_id)
       return result(
         "condition-required",
         "Choose an exact condition identifier from the source candidates before assigning a condition-specific classification.",
         candidates,
       );
-    const requested = candidates.filter((r) =>
+    const direct = candidates.filter((r) =>
       r.rcv.conditions.some((c) => `${c.db}:${c.id}` === q.condition_id),
     );
+    let requested = direct;
+    if (!direct.length || q.reviewed_condition_id) {
+      conditionHistory = resolveHistory(q.condition_id);
+      if (q.reviewed_condition_id) {
+        if (
+          direct.length ||
+          conditionHistory.status !== "replaced" ||
+          q.reviewed_condition_id !== conditionHistory.target
+        )
+          return result(
+            "invalid",
+            "The reviewed condition must equal the unambiguous recorded replacement as of this release, and cannot override an exact submitted-condition match.",
+            candidates,
+          );
+        requested = candidates.filter((r) =>
+          r.rcv.conditions.some(
+            (c) => `${c.db}:${c.id}` === q.reviewed_condition_id,
+          ),
+        );
+      } else if (conditionHistory.status === "replaced") {
+        const proposed = candidates.filter((r) =>
+          r.rcv.conditions.some(
+            (c) => `${c.db}:${c.id}` === conditionHistory!.target,
+          ),
+        );
+        if (proposed.length && proposed.every((r) => conditionSpecific(r.rcv)))
+          return result(
+            "condition-replacement-review",
+            "Official phenotype history records a replacement that is present in this exact allele/accession scope. Review it before using a condition-specific source classification. The submitted ID is retained.",
+            proposed,
+          );
+        return result(
+          "condition-not-covered",
+          proposed.length
+            ? "The recorded replacement has only nonspecific/multi-condition or unclassified source contexts. No disease-specific classification is assigned."
+            : "A recorded replacement exists, but its condition is not covered in this exact allele/accession scope. It does not authorize using a related condition or another allele.",
+          candidates,
+        );
+      } else if (conditionHistory.status === "retired")
+        return result(
+          "condition-retired",
+          "Official phenotype history discontinues this condition identifier without a usable replacement as of the release. No classification is assigned.",
+          candidates,
+        );
+      else if (conditionHistory.status !== "unrecorded")
+        return result(
+          "condition-history-unresolved",
+          ({
+            ambiguous:
+              "Official history records competing destinations for this condition ID; the newest row is not assumed correct.",
+            cycle:
+              "The recorded condition history contains a cycle, so it has no supported terminal replacement.",
+            "hop-limit":
+              "The recorded condition chain exceeds the supported 32-hop limit.",
+            "after-release":
+              "Official history only records actions after the pinned XML release date; those later actions cannot resolve this query.",
+          }[conditionHistory.status] ??
+            "The recorded condition history cannot resolve this query.") +
+            " No replacement is applied.",
+          candidates,
+        );
+    }
     if (!requested.length)
       return result(
         "condition-not-covered",
-        "No RCV in this allele/accession scope explicitly contains that condition identifier. Condition names, aliases and related diseases are not treated as equivalent.",
+        "No RCV in this allele/accession scope explicitly contains the submitted or reviewed condition identifier. Condition names, aliases and related diseases are not treated as equivalent.",
         candidates,
       );
     if (requested.some((r) => !conditionSpecific(r.rcv)))
@@ -277,9 +365,12 @@ export function createClinvarAnnotator(
         "The source has a nonspecific/multi-condition context or no usable germline classification. It is retained for inspection without assigning a disease-specific result.",
         requested,
       );
+    effectiveConditionId = q.reviewed_condition_id || q.condition_id;
     return result(
       "matched",
-      "Exact build, primary chromosome coordinate, forward REF/ALT and explicit condition ID match. Classifications below are ClinVar source assertions, not a personal diagnosis or independent reclassification.",
+      q.reviewed_condition_id
+        ? "Exact build, coordinate and forward REF/ALT match, with the explicitly reviewed official condition replacement. The original ID and recorded path remain in the report. Source classification is not a personal diagnosis or independent reclassification."
+        : "Exact build, primary chromosome coordinate, forward REF/ALT and explicit condition ID match. Classifications below are ClinVar source assertions, not a personal diagnosis or independent reclassification.",
       requested,
       requested,
     );
@@ -297,6 +388,11 @@ export function annotationCsv(results: AnnotationResult[]): unknown[][] {
       ...columns,
       "status",
       "reason",
+      "effective_condition_id",
+      "condition_history_status",
+      "condition_history_path",
+      "condition_history_as_of",
+      "condition_history_source_sha256",
       "source_vcv",
       "source_rcv",
       "source_condition",
@@ -314,6 +410,11 @@ export function annotationCsv(results: AnnotationResult[]): unknown[][] {
         ...columns.map((k) => r.input[k as keyof AnnotationInput]),
         r.status,
         r.reason,
+        r.effectiveConditionId,
+        r.conditionHistory?.status ?? null,
+        r.conditionHistory ? JSON.stringify(r.conditionHistory.steps) : null,
+        r.conditionHistory?.asOf ?? null,
+        r.conditionHistory ? CONDITION_HISTORY.source.rawSha256 : null,
         m?.record.vcv ?? null,
         m?.rcv.accession ?? null,
         m?.rcv.conditions.map((c) => c.name).join("; ") ?? null,
@@ -336,6 +437,9 @@ export async function annotationReport(rows: AnnotationRow[], origin: string) {
     JSON.stringify(annotateClinvarRows(input)),
   ) as AnnotationResult[];
   const source = JSON.parse(JSON.stringify(subset)) as typeof subset;
+  const conditionHistorySource = JSON.parse(
+    JSON.stringify(CONDITION_HISTORY),
+  ) as typeof CONDITION_HISTORY;
   return {
     format: CLINVAR_METHOD,
     generatedAt: new Date().toISOString(),
@@ -344,10 +448,16 @@ export async function annotationReport(rows: AnnotationRow[], origin: string) {
     inputSha256: await projectionDigest(input),
     source,
     sourceSha256: await projectionDigest(source),
+    conditionHistorySource,
+    conditionHistorySourceSha256: await projectionDigest(
+      conditionHistorySource,
+    ),
     results,
     limits: [
       "Bounded subset, not full/latest ClinVar or genome-wide coverage. Unmatched does not mean benign or absent from ClinVar.",
       "Only exact forward genomic SNVs and explicit single MedGen condition contexts are assigned. No liftover, alias inference or merged-accession substitution.",
+      "Condition replacements require explicit review and an unambiguous official phenotype-history path as of the XML release date. This is not RCV/VCV accession reconciliation, clinical equivalence or proof of current condition validity.",
+      "The history is a later daily snapshot filtered by recorded action dates, not an archived complete history table from the XML release day. Removed historical rows cannot be recovered.",
       "Source REF/ALT matching is not an independent FASTA verification. Review stars describe source review, not certainty or personal risk.",
       "Source assertions may be old, conflicting or unsupported. No patient carriage, zygosity, diagnosis, risk prediction or prescribing result is established.",
     ],
@@ -379,7 +489,7 @@ export function queriesToCsv(inputs: AnnotationInput[]) {
   return [
     columns.join(","),
     ...inputs.map((q) =>
-      columns.map((k) => quote(q[k as keyof AnnotationInput])).join(","),
+      columns.map((k) => quote(q[k as keyof AnnotationInput] ?? "")).join(","),
     ),
   ].join("\n");
 }
