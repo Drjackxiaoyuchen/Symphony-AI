@@ -6,7 +6,15 @@ Symphony AI is a local personal health workspace for glucose, laboratory results
 
 Personal measurements and illustrative results have distinct labels. The daily-record modules work with saved personal data. Remaining research sections are labeled demonstrations; their scores, risk estimates and recommendations are not validated personal results.
 
-![Symphony AI meal response workbench — simulated paired example](docs/screenshots/symphony-meal-workbench-desktop-2026-12-17.jpg)
+## Review historical conditions and read the evidence report — 2026-12-22
+
+**Genome Tracker → Try historical condition IDs** now takes an old MedGen query through official replacement review to a condition-specific source result, keeping the original ID intact. For the public RAB18 example, **CN078925 → C3280203** leads to the exact RCV source assertion only after review. Batch filters show remaining reviews and unresolved queries; the main classification appears first, with applied history expandable below it.
+
+![Reviewed historical-condition result — public QA query, proposed Symphony AI UI](docs/screenshots/symphony-condition-matched-desktop-2026-12-22.jpg)
+
+Open **Read the complete evidence report** to inspect every row, or export readable HTML, CSV and complete-source JSON. Discontinued, ambiguous and later-only identifiers stay unassigned. [Methods and official sources](docs/methods/clinvar-condition-history-v1.md) · [review screen](docs/screenshots/symphony-condition-review-desktop-2026-12-22.jpg) · [mobile preview](docs/screenshots/symphony-condition-matched-mobile-2026-12-22.jpg) · [public query CSV](docs/examples/clinvar-historical-conditions-public.csv) · [readable report example](docs/examples/clinvar-historical-evidence-public.html).
+
+Independent source checks agree for **40,229 recorded old identifiers** and **132 allele/condition queries**; **333 tests**, typecheck and production build pass. This expands historical-condition input handling, **not the 175-SNV allele footprint or RCV/VCV accession reconciliation**. Public QA queries are not patient findings; source classification is not clinical validation or personal risk. UI acceptance remains yours, and native file selection/save/open remains unverified.
 
 ## Match variants to condition-specific ClinVar evidence — 2026-12-22
 

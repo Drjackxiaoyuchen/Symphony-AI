@@ -1,0 +1,9 @@
+# NCBI ClinVar phenotype identifier history
+
+Contains information from NCBI ClinVar and its contributing submitters. The [ClinVar data-sharing terms](https://www.ncbi.nlm.nih.gov/clinvar/docs/submission_get_started/) permit released classification data to be used freely; [NCBI policies](https://www.ncbi.nlm.nih.gov/home/about/policies/) also apply. Attribution is retained; no endorsement, UMLS vocabulary redistribution, model weights or patient data is included.
+
+Official source: [ConceptID_history.txt](https://ftp.ncbi.nlm.nih.gov/pub/clinvar/ConceptID_history.txt), accessed **2026-12-22 UTC**, HTTP Last-Modified **2026-12-22 15:14:02 UTC**. Complete **1,538,910 bytes**, SHA-256 `609cbcc75ccbfa71c64614b541d68309f1191c78b4299e79e3da4a0479a5301a`. The live URL changes daily; a different download must be reviewed as a new snapshot.
+
+The [official README](https://ftp.ncbi.nlm.nih.gov/pub/clinvar/README.txt), section `ConceptID_history.txt`, describes previous/current phenotype concept identifiers, action dates, replacement/renumbering and discontinued records. This is **not RCV/VCV accession history**. The 50,191 raw rows yield 49,798 distinct dated actions after removing 393 exact duplicates. The JSON retains all distinct rows, including 2,272 actions dated after the pinned allele source's XML date **2026-11-29**; those later actions cannot affect resolution. A later daily snapshot filtered by recorded action date is not an independently archived copy of the table on that earlier day and cannot recover removed historical rows.
+
+Only identifier triples and source metadata are projected. Reproduce with `python3 scripts/benchmarks/clinvar-condition-history.py PATH`; byte count/hash and all fields are checked before projection. No text descriptions, patient observations, article content or genetic risk estimates are redistributed.

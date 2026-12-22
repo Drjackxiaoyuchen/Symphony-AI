@@ -163,7 +163,7 @@ test("mixed CSV retains all rows and checks chromosome lengths, SNVs, identifier
   );
   assert.equal(
     analyze({ condition_id: "MedGen:CN042980" }).status,
-    "condition-not-covered",
+    "condition-history-unresolved", // Official action 2026-12-15 is after the 2026-11-29 XML date.
   );
 });
 test("multi-condition or noncurrent sources cannot be flattened into a disease-specific result", () => {

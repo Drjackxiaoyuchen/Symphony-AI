@@ -1,6 +1,13 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, Dna, Play, Upload } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Dna,
+  History,
+  Play,
+  Upload,
+} from "lucide-react";
 import { Card } from "./ui/card";
 import styles from "./clinvar-workbench.module.css";
 import {
@@ -12,6 +19,8 @@ import {
 import { downloadFile } from "@/lib/download";
 import { toCsv } from "@/lib/tabular";
 import type { GenomeEvidence } from "@/lib/genome-evidence";
+import { CONDITION_HISTORY } from "@/lib/condition-history";
+import { annotationReadableReport } from "@/lib/clinvar-readable-report";
 import {
   CLINVAR_SUBSET,
   CLINVAR_METHOD,
@@ -38,6 +47,9 @@ const labels: Record<AnnotationResult["status"], string> = {
   "condition-required": "Choose a condition",
   "condition-not-covered": "Condition not represented",
   "condition-unresolved": "Condition unresolved",
+  "condition-replacement-review": "Review recorded replacement",
+  "condition-retired": "Condition ID discontinued",
+  "condition-history-unresolved": "Condition history unresolved",
   "accession-unresolved": "Accession unresolved",
   "version-mismatch": "Version differs",
 };
@@ -122,6 +134,153 @@ function SourceCard({ match }: { match: SourceMatch }) {
     </article>
   );
 }
+function EvidenceReportPreview({
+  results,
+  origin,
+}: {
+  results: AnnotationResult[];
+  origin: string;
+}) {
+  const matched = results.filter((r) => r.status === "matched").length;
+  return (
+    <section
+      aria-label="Complete variant evidence report"
+      className="space-y-4 mt-4"
+    >
+      <div className="rounded-xl border border-cream-300 bg-cream-50 p-4">
+        <p className="text-micro uppercase tracking-widest text-copper-700">
+          Symphony AI / Genome Tracker
+        </p>
+        <h3 className="font-serif text-[28px] mt-2">
+          Variant × condition evidence
+        </h3>
+        <p className="text-caption text-stone-500 mt-3 break-words">{origin}</p>
+        <div className={`${styles.counts} mt-4`}>
+          {[
+            [results.length, "query rows"],
+            [matched, "source matched"],
+            [results.length - matched, "unresolved / review"],
+            [
+              results.filter(
+                (r) => r.status === "matched" && r.input.reviewed_condition_id,
+              ).length,
+              "reviewed replacements used",
+            ],
+          ].map(([n, label]) => (
+            <div
+              className="rounded-xl border border-cream-300 bg-white p-3"
+              key={label}
+            >
+              <p className="font-serif text-[26px]">{n}</p>
+              <p className="text-micro text-stone-500 mt-1">{label}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-micro text-stone-500 mt-4">
+          These are source assertions, not a personal genotype, diagnosis, risk
+          prediction or independent reclassification. Uncovered does not mean
+          benign. Review stars describe source review, not probability of
+          disease.
+        </p>
+      </div>
+      {results.map((r) => (
+        <article
+          key={r.row}
+          className="rounded-xl border border-cream-300 p-3 sm:p-5 min-w-0"
+        >
+          <p className="text-micro uppercase tracking-widest text-copper-700">
+            Input row {r.row} · {labels[r.status]}
+          </p>
+          <h4 className="font-serif text-[24px] break-words mt-2">
+            {r.input.chromosome}:{r.input.position} {r.input.ref} →{" "}
+            {r.input.alt}
+          </h4>
+          <p className="text-micro text-stone-500 mt-2 break-all">
+            {r.input.assembly} · requested RCV:{" "}
+            {r.input.accession || "not specified"}
+          </p>
+          <dl className="grid sm:grid-cols-2 gap-3 mt-4 text-caption">
+            <div>
+              <dt className="text-micro text-stone-500">Submitted condition</dt>
+              <dd className="font-mono break-all mt-1">
+                {r.input.condition_id || "Not chosen"}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-micro text-stone-500">
+                Condition used for classification
+              </dt>
+              <dd className="font-mono break-all mt-1">
+                {r.effectiveConditionId || "None assigned"}
+              </dd>
+            </div>
+          </dl>
+          <p className="text-caption text-stone-600 mt-4">{r.reason}</p>
+          <div className="space-y-3 mt-4">
+            {r.matches.map((m) => (
+              <SourceCard
+                key={`${m.record.vcv}/${m.rcv.accession}`}
+                match={m}
+              />
+            ))}
+          </div>
+          {r.conditionHistory && (
+            <details className="text-micro text-stone-500 mt-4">
+              <summary className="text-copper-700 cursor-pointer">
+                Recorded condition history · {r.conditionHistory.status}
+              </summary>
+              <p className="mt-2">
+                Action cutoff {r.conditionHistory.asOf}.{" "}
+                {r.input.reviewed_condition_id
+                  ? `Choice provided: ${r.input.reviewed_condition_id}.`
+                  : "No replacement choice applied."}
+              </p>
+              <ul className="mt-2 space-y-2">
+                {r.conditionHistory.steps.map((s, i) => (
+                  <li key={i} className="break-words">
+                    {s.from} → {s.to || "No longer reported"} ·{" "}
+                    {s.dates.join(", ")}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2">
+                {r.conditionHistory.ignoredFutureActions} later action(s)
+                excluded.
+              </p>
+            </details>
+          )}
+        </article>
+      ))}
+      <details className="text-micro text-stone-500">
+        <summary className="text-copper-700 cursor-pointer">
+          Inspect report sources & coverage
+        </summary>
+        <p className="mt-3">
+          Contains information from NCBI ClinVar and contributing submitters.{" "}
+          {CLINVAR_SUBSET.source.releaseFile} · XML date{" "}
+          {CLINVAR_SUBSET.source.xmlReleaseDate}. Bounded{" "}
+          {CLINVAR_SUBSET.source.snvRecords} SNVs /{" "}
+          {CLINVAR_SUBSET.source.conditionRecords} RCVs, not full/latest
+          ClinVar. Phenotype-ID history is not RCV/VCV accession reconciliation
+          or clinical equivalence.
+        </p>
+        <p className="mt-2 break-all">
+          Source prefix SHA-256: {CLINVAR_SUBSET.source.prefixSha256}
+        </p>
+        <p className="mt-2 break-all">
+          History snapshot: {CONDITION_HISTORY.source.id} · SHA-256:{" "}
+          {CONDITION_HISTORY.source.rawSha256}
+        </p>
+        <p className="mt-2">
+          The later daily history snapshot is filtered by recorded action dates;
+          it is not an archived complete table from the XML release day. The
+          separate reproducible JSON contains complete bounded source/history
+          snapshots.
+        </p>
+      </details>
+    </section>
+  );
+}
 export default function ClinvarWorkbench({
   entries,
   notebookAvailable,
@@ -139,21 +298,34 @@ export default function ClinvarWorkbench({
     } | null>(null),
     [error, setError] = useState(""),
     [selected, setSelected] = useState(0),
+    [filter, setFilter] = useState("all"),
     [busy, setBusy] = useState(false),
+    [reportOpen, setReportOpen] = useState(false),
     [search, setSearch] = useState("");
   const readToken = useRef(0),
     file = useRef<HTMLInputElement>(null);
   const resultStart = useRef<HTMLDivElement>(null);
+  const activeStart = useRef<HTMLElement>(null);
+  const scrollToResults = useRef<"summary" | "active">("summary");
   useEffect(() => {
     if (analysis)
-      resultStart.current?.scrollIntoView({
+      (scrollToResults.current === "active"
+        ? activeStart.current
+        : resultStart.current
+      )?.scrollIntoView({
         behavior: "smooth",
         block: "start",
       });
+    scrollToResults.current = "summary";
   }, [analysis]);
   const current =
     analysis?.text === text && analysis?.origin === origin ? analysis : null;
   const active = current?.results[selected] ?? current?.results[0];
+  const readable = useMemo(
+    () =>
+      current ? annotationReadableReport(current.results, current.origin) : "",
+    [current],
+  );
   const counts = useMemo(
     () => ({
       matched:
@@ -164,9 +336,29 @@ export default function ClinvarWorkbench({
         current?.results.filter(
           (r) => r.status === "matched" && r.matches.some(sourceNeedsReview),
         ).length ?? 0,
+      review:
+        current?.results.filter(
+          (r) => r.status === "condition-replacement-review",
+        ).length ?? 0,
+      applied:
+        current?.results.filter(
+          (r) => r.status === "matched" && r.input.reviewed_condition_id,
+        ).length ?? 0,
     }),
     [current],
   );
+  const filtered = (current?.results ?? [])
+    .map((r, i) => ({ r, i }))
+    .filter(
+      ({ r }) =>
+        filter === "all" ||
+        (filter === "review"
+          ? r.status === "condition-replacement-review"
+          : filter === "matched"
+            ? r.status === "matched"
+            : r.status !== "matched" &&
+              r.status !== "condition-replacement-review"),
+    );
   const browse = CLINVAR_SUBSET.records.filter((r) =>
     `${r.name} ${r.genes.join(" ")} ${r.vcv}`
       .toLowerCase()
@@ -177,11 +369,14 @@ export default function ClinvarWorkbench({
     setText(value);
     setOrigin(basis);
     setError("");
+    setReportOpen(false);
   }
-  function run(value = text, basis = origin) {
+  function run(value = text, basis = origin, focusResult = false) {
     setError("");
+    setReportOpen(false);
     try {
       const rows = parseAnnotationCsv(value);
+      scrollToResults.current = focusResult ? "active" : "summary";
       setAnalysis({
         text: value,
         origin: basis,
@@ -189,10 +384,44 @@ export default function ClinvarWorkbench({
         results: annotateClinvarRows(rows),
       });
       setSelected(0);
+      setFilter("all");
     } catch (e) {
       setAnalysis(null);
       setError(messageOf(e));
     }
+  }
+  function historicalExamples() {
+    const pairs = [
+      ["30250", "CN078925"],
+      ["30110", "CN078919"],
+      ["31112", "CN078037"],
+    ];
+    const inputs = pairs.map(([id, old]) => ({
+      ...queryForSource(
+        CLINVAR_SUBSET.records.find((r) => r.variationId === id)!,
+      ),
+      condition_id: `MedGen:${old}`,
+    }));
+    // Public QA query, not evidence of a historical variant/condition assertion.
+    inputs.push({ ...inputs[0], condition_id: "MedGen:CN043601" });
+    const value = queriesToCsv(inputs),
+      basis =
+        "public QA queries · current alleles with historical condition IDs; last row deliberately discontinued";
+    edit(value, basis);
+    run(value, basis);
+  }
+  function reviewCondition(value: string) {
+    if (!current || !active) return;
+    const next = queriesToCsv(
+      current.rows.map((r) =>
+        r.row === active.row
+          ? { ...r.input, reviewed_condition_id: value }
+          : r.input,
+      ),
+    );
+    edit(next, current.origin);
+    run(next, current.origin, true);
+    setSelected(selected);
   }
   function useExamples() {
     const lpl = CLINVAR_SUBSET.records.find((r) => r.variationId === "1549")!;
@@ -223,7 +452,7 @@ export default function ClinvarWorkbench({
       "public source examples, including an intentionally altered REF",
     );
   }
-  async function exportResults(kind: "csv" | "json") {
+  async function exportResults(kind: "csv" | "json" | "html") {
     if (!current) return;
     setBusy(true);
     setError("");
@@ -231,10 +460,16 @@ export default function ClinvarWorkbench({
       const report = await annotationReport(current.rows, current.origin);
       downloadFile(
         `symphony-clinvar-source-analysis.${kind}`,
-        kind === "json"
-          ? JSON.stringify(report, null, 2)
-          : toCsv(annotationCsv(report.results)),
-        kind === "json" ? "application/json" : "text/csv",
+        kind === "html"
+          ? readable
+          : kind === "json"
+            ? JSON.stringify(report, null, 2)
+            : toCsv(annotationCsv(report.results)),
+        kind === "html"
+          ? "text/html"
+          : kind === "json"
+            ? "application/json"
+            : "text/csv",
       );
     } catch (e) {
       setError(messageOf(e));
@@ -256,7 +491,8 @@ export default function ClinvarWorkbench({
             <p className="text-caption text-stone-500 mt-3">
               Match an exact genomic allele and condition to a pinned ClinVar
               source. See the classification, review context and unresolved
-              differences together.
+              differences together. Bring old condition IDs through an explicit,
+              source-backed review into the same result and report.
             </p>
           </div>
           <Dna
@@ -302,10 +538,14 @@ export default function ClinvarWorkbench({
               condition IDs
             </p>
           </div>
-          <button className={actionClass} onClick={useExamples}>
-            <Play size={13} />
-            Try public source examples
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button className={actionClass} onClick={useExamples}>
+              <Play size={13} /> Try public source examples
+            </button>
+            <button className={actionClass} onClick={historicalExamples}>
+              <History size={13} /> Try historical condition IDs
+            </button>
+          </div>
         </div>
         <label className="block text-caption text-stone-600 mt-4">
           Variant query CSV
@@ -400,11 +640,16 @@ export default function ClinvarWorkbench({
           </summary>
           <p className="mt-3 break-words">
             Headers:
-            assembly,chromosome,position,ref,alt,condition_id,accession.
-            accession is optional; an empty condition_id shows source candidates
-            without assigning a condition-specific result. Up to 1,000 rows.
-            Indels, reverse-strand alleles, genotype inference, liftover, alias
-            expansion and merged/deleted RCV substitution are not performed.
+            assembly,chromosome,position,ref,alt,condition_id,accession,reviewed_condition_id.
+            accession and reviewed_condition_id are optional; an empty
+            condition_id shows source candidates without assigning a
+            condition-specific result. Up to 1,000 rows. Indels, reverse-strand
+            alleles, genotype inference, liftover, alias expansion and
+            merged/deleted RCV substitution are not performed. A
+            reviewed_condition_id explicitly selects a recorded, unambiguous
+            phenotype-ID replacement as of the source release; the original
+            condition_id remains unchanged. It cannot override an exact source
+            match.
           </p>
         </details>
       </Card>
@@ -430,6 +675,66 @@ export default function ClinvarWorkbench({
               </Card>
             ))}
           </div>
+          <Card>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="text-micro uppercase tracking-widest text-copper-700">
+                  Condition review queue
+                </p>
+                <h3 className="font-serif text-title mt-2">
+                  {counts.review
+                    ? `${counts.review} recorded replacement${counts.review === 1 ? "" : "s"} to review`
+                    : "Every submitted condition stays traceable"}
+                </h3>
+                <p className="text-caption text-stone-500 mt-2">
+                  {counts.applied} reviewed replacement
+                  {counts.applied === 1 ? "" : "s"} used · original IDs
+                  retained. Recorded actions through{" "}
+                  {CONDITION_HISTORY.source.asOf}; this is phenotype-ID history,
+                  not RCV accession merging.
+                </p>
+              </div>
+              <div
+                className="flex flex-wrap gap-2"
+                role="group"
+                aria-label="Filter source query results"
+              >
+                {[
+                  ["all", "All queries"],
+                  ["review", `Needs review (${counts.review})`],
+                  ["matched", `Matched (${counts.matched})`],
+                  ["unresolved", "Other unresolved"],
+                ].map(([value, label]) => (
+                  <button
+                    key={value}
+                    className={`${actionClass} ${filter === value ? "!border-copper !bg-cream-100" : ""}`}
+                    aria-pressed={filter === value}
+                    onClick={() => {
+                      setFilter(value);
+                      const next = current.results.findIndex(
+                        (r) =>
+                          value === "all" ||
+                          (value === "review"
+                            ? r.status === "condition-replacement-review"
+                            : value === "matched"
+                              ? r.status === "matched"
+                              : r.status !== "matched" &&
+                                r.status !== "condition-replacement-review"),
+                      );
+                      if (next >= 0) setSelected(next);
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {!filtered.length && (
+              <p role="status" className="mt-3 text-caption text-stone-500">
+                No query rows in this view. Choose another filter.
+              </p>
+            )}
+          </Card>
           <div className="grid lg:grid-cols-[minmax(230px,0.75fr)_minmax(0,1.7fr)] gap-5">
             <Card className="min-w-0">
               <h3 className="font-serif text-title">Your query results</h3>
@@ -444,9 +749,10 @@ export default function ClinvarWorkbench({
                   aria-label="Selected variant query"
                   className={fieldClass}
                   value={selected}
+                  disabled={!filtered.length}
                   onChange={(e) => setSelected(Number(e.target.value))}
                 >
-                  {current.results.map((r, i) => (
+                  {filtered.map(({ r, i }) => (
                     <option key={r.row} value={i}>
                       Row {r.row} · {r.input.chromosome}:{r.input.position}{" "}
                       {r.input.ref}→{r.input.alt} · {labels[r.status]}
@@ -458,7 +764,7 @@ export default function ClinvarWorkbench({
                 className="mt-4 max-h-[390px] overflow-y-auto space-y-2 hidden lg:block"
                 aria-label="Variant result list"
               >
-                {current.results.slice(0, 100).map((r, i) => (
+                {filtered.slice(0, 100).map(({ r, i }) => (
                   <button
                     key={r.row}
                     aria-pressed={selected === i}
@@ -488,6 +794,13 @@ export default function ClinvarWorkbench({
                 <button
                   className={actionClass}
                   disabled={busy}
+                  onClick={() => exportResults("html")}
+                >
+                  Readable HTML
+                </button>
+                <button
+                  className={actionClass}
+                  disabled={busy}
                   onClick={() => exportResults("csv")}
                 >
                   Analysis CSV
@@ -501,9 +814,13 @@ export default function ClinvarWorkbench({
                 </button>
               </div>
             </Card>
-            {active && (
+            {active && filtered.length > 0 && (
               <Card className="min-w-0">
-                <section aria-label="Selected source annotation">
+                <section
+                  aria-label="Selected source annotation"
+                  ref={activeStart}
+                  className="scroll-mt-52 sm:scroll-mt-24"
+                >
                   <p className="text-micro uppercase tracking-widest text-copper-700">
                     {labels[active.status]} · input row {active.row}
                   </p>
@@ -521,23 +838,147 @@ export default function ClinvarWorkbench({
                   <p className="text-caption text-stone-600 mt-4">
                     {active.reason}
                   </p>
-                  <div className="mt-5 space-y-4">
-                    {active.matches.map((m) => (
-                      <SourceCard
-                        key={`${m.record.vcv}/${m.rcv.accession}`}
-                        match={m}
-                      />
-                    ))}
-                  </div>
+                  {active.matches.length > 0 && (
+                    <div className="mt-5 space-y-4">
+                      {active.matches.map((m) => (
+                        <SourceCard
+                          key={`${m.record.vcv}/${m.rcv.accession}`}
+                          match={m}
+                        />
+                      ))}
+                    </div>
+                  )}
+                  {active.conditionHistory &&
+                    active.conditionHistory.status !== "unrecorded" && (
+                      <section
+                        aria-label="Recorded condition history"
+                        className="rounded-xl border border-copper/30 bg-cream-100 p-4 mt-5"
+                      >
+                        <p className="text-micro uppercase tracking-widest text-copper-700 flex gap-2 items-center">
+                          <History size={14} aria-hidden="true" /> Official
+                          phenotype-ID history
+                        </p>
+                        <h4 className="font-serif text-[23px] mt-2">
+                          {active.input.reviewed_condition_id &&
+                          active.status === "matched"
+                            ? "Reviewed replacement applied"
+                            : active.input.reviewed_condition_id
+                              ? "Replacement choice not applied"
+                              : active.status === "condition-replacement-review"
+                                ? "Review the recorded replacement"
+                                : "History retained · no replacement applied"}
+                        </h4>
+                        {active.effectiveConditionId && (
+                          <p className="text-caption text-copper-700 mt-2 break-all">
+                            Condition used: {active.effectiveConditionId}
+                          </p>
+                        )}
+                        <details
+                          className="mt-3"
+                          open={active.status !== "matched"}
+                        >
+                          <summary className="text-micro text-copper-700 cursor-pointer">
+                            Inspect submitted ID & recorded path
+                          </summary>
+                          <p className="text-micro text-stone-500 mt-2">
+                            Submitted condition
+                          </p>
+                          <p className="text-caption font-mono break-all mt-1">
+                            {active.input.condition_id}
+                          </p>
+                          <ol className="mt-3 space-y-3">
+                            {active.conditionHistory.steps.map((step, i) => (
+                              <li key={`${step.from}/${step.to}/${i}`}>
+                                <ArrowDown
+                                  size={15}
+                                  className="text-copper-700 mb-2"
+                                  aria-hidden="true"
+                                />
+                                <p className="font-mono text-caption break-all">
+                                  {step.from} →{" "}
+                                  {step.to || "No longer reported"}
+                                </p>
+                                <p className="text-micro text-stone-500 mt-1">
+                                  Recorded action: {step.dates.join(", ")}
+                                </p>
+                              </li>
+                            ))}
+                          </ol>
+                          {!active.conditionHistory.steps.length && (
+                            <p className="text-caption mt-3">
+                              No usable action on or before this release.
+                            </p>
+                          )}
+                          <p className="text-micro text-stone-500 mt-3">
+                            Action cutoff: {active.conditionHistory.asOf}.{" "}
+                            {active.conditionHistory.ignoredFutureActions > 0
+                              ? `${active.conditionHistory.ignoredFutureActions} later action(s) excluded. `
+                              : ""}
+                            A recorded ID change does not establish clinical
+                            equivalence, personal risk or an RCV replacement.
+                          </p>
+                        </details>
+                        {active.status === "condition-replacement-review" &&
+                          active.conditionHistory.target && (
+                            <button
+                              className={`${primaryClass} mt-4`}
+                              onClick={() =>
+                                reviewCondition(
+                                  active.conditionHistory!.target!,
+                                )
+                              }
+                            >
+                              Use recorded replacement
+                            </button>
+                          )}
+                        {active.input.reviewed_condition_id && (
+                          <button
+                            className={`${actionClass} mt-4`}
+                            onClick={() => reviewCondition("")}
+                          >
+                            Restore submitted condition
+                          </button>
+                        )}
+                        <details className="text-micro text-stone-500 mt-4">
+                          <summary className="cursor-pointer text-copper-700">
+                            Inspect the pinned history source
+                          </summary>
+                          <p className="mt-2">
+                            {CONDITION_HISTORY.source.id} · accessed{" "}
+                            {CONDITION_HISTORY.source.accessDate} ·{" "}
+                            {CONDITION_HISTORY.source.uniqueActions.toLocaleString()}{" "}
+                            recorded actions, including later actions excluded
+                            from resolution.
+                          </p>
+                          <p className="mt-2">
+                            A later daily snapshot filtered by action date is
+                            not an archived copy of the complete table on that
+                            earlier day.
+                          </p>
+                          <a
+                            href={CONDITION_HISTORY.source.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-block underline mt-2 text-copper-700"
+                          >
+                            Official ConceptID history (live file may change)
+                          </a>
+                          <p className="break-all mt-2">
+                            Raw SHA-256: {CONDITION_HISTORY.source.rawSha256}
+                          </p>
+                        </details>
+                      </section>
+                    )}
                   {!active.matches.length && active.candidates.length > 0 && (
                     <div className="mt-5 space-y-3">
                       <h4 className="font-serif text-title">
                         Source contexts to inspect
                       </h4>
                       <p className="text-micro text-stone-500">
-                        Candidates are not assigned results. Choose the exact
-                        supplied condition ID; nonspecific/multi-condition
-                        sources remain unresolved.
+                        {active.conditionHistory &&
+                        active.conditionHistory.status !== "unrecorded"
+                          ? "These contexts belong to the allele and are not assigned to the submitted condition. Only a supported, explicitly reviewed replacement can connect this query to a source classification."
+                          : "Candidates are not assigned results. Choose the exact supplied condition ID; nonspecific/multi-condition sources remain unresolved."}
                       </p>
                       {active.candidates.map((m) => (
                         <div
@@ -562,28 +1003,31 @@ export default function ClinvarWorkbench({
                           >
                             Inspect original source
                           </a>
-                          {conditionSpecific(m.rcv) && (
-                            <button
-                              className={`${actionClass} mt-3 block`}
-                              onClick={() => {
-                                const inputs = current.rows.map((r) =>
-                                  r.row === active.row
-                                    ? {
-                                        ...r.input,
-                                        condition_id: `${m.rcv.conditions[0].db}:${m.rcv.conditions[0].id}`,
-                                        accession: m.rcv.accession,
-                                      }
-                                    : r.input,
-                                );
-                                const value = queriesToCsv(inputs);
-                                edit(value, current.origin);
-                                run(value, current.origin);
-                                setSelected(selected);
-                              }}
-                            >
-                              Use this source condition
-                            </button>
-                          )}
+                          {conditionSpecific(m.rcv) &&
+                            (!active.conditionHistory ||
+                              active.conditionHistory.status ===
+                                "unrecorded") && (
+                              <button
+                                className={`${actionClass} mt-3 block`}
+                                onClick={() => {
+                                  const inputs = current.rows.map((r) =>
+                                    r.row === active.row
+                                      ? {
+                                          ...r.input,
+                                          condition_id: `${m.rcv.conditions[0].db}:${m.rcv.conditions[0].id}`,
+                                          accession: m.rcv.accession,
+                                        }
+                                      : r.input,
+                                  );
+                                  const value = queriesToCsv(inputs);
+                                  edit(value, current.origin);
+                                  run(value, current.origin);
+                                  setSelected(selected);
+                                }}
+                              >
+                                Use this source condition
+                              </button>
+                            )}
                         </div>
                       ))}
                     </div>
@@ -598,6 +1042,27 @@ export default function ClinvarWorkbench({
               </Card>
             )}
           </div>
+          <Card>
+            <details
+              open={reportOpen}
+              onToggle={(e) => setReportOpen(e.currentTarget.open)}
+            >
+              <summary className="font-serif text-title cursor-pointer">
+                Read the complete evidence report
+              </summary>
+              <p className="text-micro text-stone-500 mt-3">
+                All {current.results.length} submitted rows, source assertions,
+                original conditions and reviewed choices. Preview locally, or
+                save Readable HTML for an offline / printable copy.
+              </p>
+              {reportOpen && (
+                <EvidenceReportPreview
+                  results={current.results}
+                  origin={current.origin}
+                />
+              )}
+            </details>
+          </Card>
         </>
       ) : (
         <Card>
@@ -607,7 +1072,9 @@ export default function ClinvarWorkbench({
           <p className="text-caption text-stone-500 mt-2">
             Try public examples to see condition-specific classifications, a
             conflicting source and a deliberately mismatched REF. Or paste your
-            own query CSV and analyze it locally.
+            own query CSV and analyze it locally. Historical-ID examples show
+            recorded replacements and a deliberately discontinued condition,
+            with no automatic classification until review.
           </p>
         </Card>
       )}

@@ -4,6 +4,10 @@ Library updated: **2026-12-22**. Individual source review dates are retained bel
 
 This pass reviews all 18 original sections. It adopts interface and data-quality patterns while keeping unimplemented integrations and clinical interpretation explicitly separate from imported observations. The catalog behind the app and this document is `src/data/research.ts`; regenerate this document with `npm run docs:research`.
 
+## Active Genome workflow — increment 2, 2026-12-22
+
+[Historical-condition review and readable evidence reports](methods/clinvar-condition-history-v1.md) now complete an old-ID query → official replacement review → exact condition source assertion → readable/CSV/JSON report workflow. Original IDs and explicit choices remain visible; discontinued, ambiguous and later-only actions stay unassigned. Independent raw-source checks reproduce all 40,229 recorded old-ID outcomes and 132 exact allele/condition cases. This improves historical-condition input handling; the 175-SNV allele footprint is unchanged and RCV/VCV accession reconciliation remains a separate unfinished deliverable. Continue the same Genome milestone with independently evaluated allele expansion and authoritative accession histories. UI acceptance and original PR #12’s native save/open gate remain pending.
+
 ## Active Genome workflow — increment 1, 2026-12-22
 
 [ClinVar source workbench](methods/clinvar-annotation-v1.md) replaces transcription-only review with a working local query → exact allele/condition match → source classification/review → reproducible report path. A fixed official monthly-release prefix supplies 175 primary-chromosome SNVs and 193 RCVs; 380 independent raw-XML query contexts agree, including unresolved conditions. Source RCV classes are kept distinct from VCV overall classes. Official NCBI fields/terms, the versioned Illumina XML mapping and the deprecated MIT MacArthur converter informed the implementation. No source clinical/predictive result was reproduced. This is bounded source coverage, not full/latest ClinVar or personal risk analysis. Next: evaluated coverage expansion and authoritative accession reconciliation. Visual acceptance and original PR #12's separate native file gate remain pending.
@@ -56,7 +60,7 @@ This pass reviews all 18 original sections. It adopts interface and data-quality
 
 ## Evidence and implementation boundaries
 
-No third-party application source code, exercise media, model weights or genomic databases were copied. Public references inform our own implementation. Source/data licenses and model terms need separate review before a future integration. wger is AGPL-3.0-or-later; PhenoTips' open repository is unmaintained and is retained only as a historical interface/model reference.
+No third-party application source code, exercise media or model weights were copied. Attributed bounded public ClinVar records and official phenotype-ID history are bundled under the documented NCBI reuse terms. Public references inform our own implementation. Source/data licenses and model terms need separate review before a future integration. wger is AGPL-3.0-or-later; PhenoTips' open repository is unmaintained and is retained only as a historical interface/model reference.
 
 MedGemma 1.5 is a model-evaluation candidate, not an installed capability. Its model card calls for use-case validation, and extracted fields would still require review. No model inference or paid service was run.
 
@@ -188,17 +192,17 @@ Route: `/records`.
 
 Route: `/annotations`.
 
-**Inputs:** Manually reviewed germline SNV identity, one MedGen condition and versioned ClinVar RCV source fields
+**Inputs:** Local forward-genomic SNV query CSV or saved notebook queries, explicit GRCh37/38, submitted MedGen condition, optional RCV version and explicit reviewed replacement choice.
 
-**Method:** Gate explicit assembly and forward SNV alleles → Save condition-specific source versions → Compare source fields without clinical inference
+**Method:** Exact allele/RCV match → review an official dated phenotype-ID replacement when needed → preserve unresolved/classification/review context → inspect readable report and reproducible outputs.
 
-**Output:** Local evidence register, version transitions, source/conflict flags, CSV and reviewed JSON backups
+**Output:** Historical-ID review queue, original/choice/effective conditions, source classification cards, batch filters, readable report preview/HTML, CSV and complete-source JSON; separate manual notebook preserved.
 
-**Current:** Working personal evidence ledger with numeric version ordering, same-version discrepancy checks, exact-context comparisons and report provenance. Manual source transcriptions are not independently verified, matched to uploaded genotypes or refreshed online.
+**Current:** Bounded 175-SNV / 193-RCV source workbench plus pinned phenotype-ID history. All 380 raw-XML cases, 40,229 raw-TSV old-ID outcomes and 132 historical-condition source-context cases agree with independent expectations. Matching source assertions is not personal carriage, clinical risk or independent FASTA verification. See [bounded source method](methods/clinvar-annotation-v1.md) and [reviewed historical conditions](methods/clinvar-condition-history-v1.md).
 
-**Next:** Validate a pinned ClinVar release adapter against independently checked reference records, including merged accessions, condition aliases and reference-allele checks. Medicine Checker now has a source plan register; external annotation remains unimplemented.
+**Next:** Expand independently evaluated allele coverage and obtain authoritative RCV/VCV replacement/deletion evidence. Phenotype-ID history does not resolve old accessions. Arbitrary aliases and personal risk remain unimplemented.
 
-**References:** [NCBI ClinVar public prototypes](https://github.com/ncbi/clinvar), [DNABERT-2 model, implementation and ICLR 2024 paper](https://huggingface.co/zhihan1996/DNABERT-2-117M), [ClinVar documentation](https://www.ncbi.nlm.nih.gov/clinvar/docs/).
+**References:** [Official condition history](https://ftp.ncbi.nlm.nih.gov/pub/clinvar/ConceptID_history.txt), [official history README](https://ftp.ncbi.nlm.nih.gov/pub/clinvar/README.txt), [ClinVar identifiers](https://www.ncbi.nlm.nih.gov/clinvar/docs/identifiers/), [data-sharing terms](https://www.ncbi.nlm.nih.gov/clinvar/docs/submission_get_started/).
 
 ### Medicine Checker
 
@@ -361,6 +365,10 @@ Route: `/import`.
 **References:** [Open mHealth schemas](https://github.com/openmhealth/schemas), [apriha/snps](https://github.com/apriha/snps), [Medplum results and review](https://www.medplum.com/docs/labs-imaging/results-and-review), [MedGemma 1.5 4B model card](https://huggingface.co/google/medgemma-1.5-4b-it).
 
 ## Source register
+
+### NCBI ClinVar official phenotype identifier history
+
+[Primary TSV](https://ftp.ncbi.nlm.nih.gov/pub/clinvar/ConceptID_history.txt) · reviewed 2026-12-22. The full pinned snapshot and official README inform conservative, explicitly reviewed condition-ID replacement paths. [Method, licenses and independent validation](methods/clinvar-condition-history-v1.md) distinguish phenotype history from unfinished RCV/VCV reconciliation, and source parsing from clinical accuracy. No model integration or paper-derived clinical claim.
 
 ### FHIR R4 logical IDs, complete references and Patient links
 
