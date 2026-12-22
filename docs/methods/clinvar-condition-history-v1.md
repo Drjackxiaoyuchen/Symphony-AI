@@ -40,4 +40,4 @@ Browser/release outcomes and current limitations are recorded in [validation evi
 
 **Next:** expand independently evaluated allele source coverage and obtain authoritative RCV/VCV accession replacement/deletion evidence before resolving old accessions. This phenotype-history capability supports that workflow but does not clear the separate accession gate.
 
-The public report fixture uses a fixed preparation timestamp for reproduction; app preparation timestamps are live. Source access dates for this increment use UTC (2026-12-22).
+The public report fixture uses a fixed preparation timestamp and normalized repository line endings/HTML line-end whitespace for reproduction; app preparation timestamps are live. Source access dates for this increment use UTC (2026-12-22).

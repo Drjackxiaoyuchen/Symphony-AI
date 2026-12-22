@@ -30,7 +30,7 @@ writeFileSync(
 );
 writeFileSync(
   "docs/validation/clinvar-historical-results-2026-12-22.csv",
-  toCsv(annotationCsv(results)),
+  toCsv(annotationCsv(results)).replace(/\r\n/g, "\n") + "\n", // Repository fixture uses LF.
 );
 writeFileSync(
   "docs/examples/clinvar-historical-evidence-public.html",
@@ -38,7 +38,7 @@ writeFileSync(
     results,
     "Public QA queries combining current pinned alleles with historical condition IDs. First replacement explicitly selected; final row deliberately discontinued. Not patient findings.",
     "2026-12-22T17:20:00Z",
-  ),
+  ).replace(/[ \t]+$/gm, ""), // Normalize insignificant HTML line-end whitespace.
 );
 console.log(
   results.map((r) => ({
