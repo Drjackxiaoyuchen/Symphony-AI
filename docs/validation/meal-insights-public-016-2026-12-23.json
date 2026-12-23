@@ -1,0 +1,1551 @@
+{
+  "method": "independent-python-fractions-meal-insights-v1",
+  "origin": "Existing licensed BIG IDEAs 1.1.3 participant 016 projection, not a new raw-source extraction or clinical validation",
+  "source": {
+    "dataset": "BIG IDEAs Lab Glycemic Variability and Wearable Device Data",
+    "version": "1.1.3",
+    "participant": "016",
+    "url": "https://physionet.org/content/big-ideas-glycemic-wearable/1.1.3/",
+    "doi": "10.13026/aw6y-fc44",
+    "authors": "Cho, P., Kim, J., Bent, B., & Dunn, J. (2026)",
+    "license": "ODC-By 1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/by/1-0/",
+    "accessDate": "2026-12-21",
+    "files": [
+      {
+        "url": "https://physionet.org/files/big-ideas-glycemic-wearable/1.1.3/016/Dexcom_016.csv",
+        "bytes": 137315,
+        "sha256": "79e5861107b3fd010694268bcd564ea9af5f434d0eda3c890495ff2e504851dc"
+      },
+      {
+        "url": "https://physionet.org/files/big-ideas-glycemic-wearable/1.1.3/016/Food_Log_016.csv",
+        "bytes": 4230,
+        "sha256": "1f197b2ee4a18b280d6b25422595a71772ae30be6841f6d69eae7bdb0a0af7c0"
+      }
+    ],
+    "notice": "Contains information from BIG IDEAs Lab Glycemic Variability and Wearable Device Data, made available under the ODC Attribution License."
+  },
+  "expected": [
+    {
+      "id": "big-ideas-016-1",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "baseline",
+          "baseline": null,
+          "support": 0.0,
+          "overlapCount": 0,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "baseline",
+          "baseline": null,
+          "support": 0.0,
+          "overlapCount": 0,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "overlap",
+          "baseline": null,
+          "support": 0.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "overlap",
+          "baseline": null,
+          "support": 0.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "overlap",
+          "baseline": null,
+          "support": 0.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-2",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "overlap",
+          "baseline": null,
+          "support": 0.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "overlap",
+          "baseline": null,
+          "support": 0.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "overlap",
+          "baseline": null,
+          "support": 0.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "baseline",
+          "baseline": null,
+          "support": 0.0,
+          "overlapCount": 0,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "baseline",
+          "baseline": null,
+          "support": 1.5833333333333333,
+          "overlapCount": 0,
+          "area": null,
+          "early": null,
+          "late": null
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-3",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "ready",
+          "baseline": 5.472222222222222,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 6.905246913580243,
+          "early": 4.321759259259255,
+          "late": 2.583487654320987,
+          "lateShare": 37.41340008045413,
+          "at60": 4.764444444444445,
+          "net": -38.25124994873059
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "ready",
+          "baseline": 5.333333333333333,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 19.64838518381802,
+          "early": 6.628654655947943,
+          "late": 13.01973052787008,
+          "lateShare": 66.26361609906164,
+          "at60": 4.315555555555555,
+          "net": -12.837623046634626
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "ready",
+          "baseline": 5.333333333333333,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 22.777799897119365,
+          "early": 5.086557613168729,
+          "late": 17.691242283950636,
+          "lateShare": 77.66879314006086,
+          "at60": 4.384444444444444,
+          "net": -9.708208333333282
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "ready",
+          "baseline": 5.333333333333333,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 24.94611909382443,
+          "early": 2.347678303535793,
+          "late": 22.598440790288635,
+          "lateShare": 90.58900386586795,
+          "at60": 4.717423403469915,
+          "net": -7.539889136628219
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "ready",
+          "baseline": 5.527777777777778,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 21.808564814814826,
+          "early": 0.0,
+          "late": 21.808564814814826,
+          "lateShare": 100.0,
+          "at60": 5.312962962962963,
+          "net": -24.83682103926665
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-4",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "ready",
+          "baseline": 5.305555555555555,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 226.32619598765433,
+          "early": 176.1732638888889,
+          "late": 50.15293209876543,
+          "lateShare": 22.15957895634016,
+          "at60": 7.563888888888889,
+          "net": 226.32619598765433
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "ready",
+          "baseline": 5.944444444444445,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 150.21939902998236,
+          "early": 137.45127160493826,
+          "late": 12.768127425044087,
+          "lateShare": 8.499652846098586,
+          "at60": 6.818518518518519,
+          "net": 138.86418518518516
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "ready",
+          "baseline": 6.611111111111112,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 90.27171296296294,
+          "early": 90.26251486436266,
+          "late": 0.009198098600272132,
+          "lateShare": 0.01018934758006195,
+          "at60": 6.631363805276849,
+          "net": 49.043962962962915
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "ready",
+          "baseline": 7.305555555555556,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 47.615870370370345,
+          "early": 47.615870370370345,
+          "late": 0.0,
+          "lateShare": 0.0,
+          "at60": 6.502222222222222,
+          "net": -46.25414851975727
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "ready",
+          "baseline": 8.333333333333334,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 7.109863566385274,
+          "early": 7.109863566385274,
+          "late": 0.0,
+          "lateShare": 0.0,
+          "at60": 6.116313638052769,
+          "net": -187.5887739997524
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-5",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "ready",
+          "baseline": 8.416666666666668,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 0.0,
+          "early": 0.0,
+          "late": 0.0,
+          "lateShare": null,
+          "at60": 6.502222222222222,
+          "net": -201.85090740740753
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "ready",
+          "baseline": 8.38888888888889,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 0.0,
+          "early": 0.0,
+          "late": 0.0,
+          "lateShare": null,
+          "at60": 6.189814814814815,
+          "net": -211.75525279931102
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "ready",
+          "baseline": 8.194444444444445,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 0.0,
+          "early": 0.0,
+          "late": 0.0,
+          "lateShare": null,
+          "at60": 5.92962962962963,
+          "net": -192.8439814814815
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "ready",
+          "baseline": 7.861111111111111,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 1.445775462962959,
+          "early": 1.445775462962959,
+          "late": 0.0,
+          "lateShare": 0.0,
+          "at60": 5.724823485693051,
+          "net": -157.12442592592592
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "ready",
+          "baseline": 7.25,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 11.386101851851842,
+          "early": 11.386101851851842,
+          "late": 0.0,
+          "lateShare": 0.0,
+          "at60": 5.6287625418060205,
+          "net": -97.78160648148149
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-6",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "ready",
+          "baseline": 6.0,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 70.66294825343738,
+          "early": 58.68830555555556,
+          "late": 11.974642697881821,
+          "lateShare": 16.94614079069269,
+          "at60": 7.357777777777778,
+          "net": 51.55458714232627
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "ready",
+          "baseline": 5.722222222222222,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 98.70863216895823,
+          "early": 81.31304909560723,
+          "late": 17.395583073351006,
+          "lateShare": 17.62316293024426,
+          "at60": 6.48578811369509,
+          "net": 93.71537290969896
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "ready",
+          "baseline": 5.666666666666667,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 109.49364814814811,
+          "early": 87.48755555555553,
+          "late": 22.006092592592577,
+          "lateShare": 20.098054055900747,
+          "at60": 6.168888888888889,
+          "net": 105.92420370370367
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "ready",
+          "baseline": 5.666666666666667,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 114.64807870370367,
+          "early": 89.3542222222222,
+          "late": 25.29385648148147,
+          "lateShare": 22.062172142326848,
+          "at60": 6.055555555555555,
+          "net": 111.07863425925922
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "ready",
+          "baseline": 5.694444444444445,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 111.34336574074074,
+          "early": 86.03777777777776,
+          "late": 25.305587962962967,
+          "lateShare": 22.727522016790992,
+          "at60": 5.726666666666667,
+          "net": 106.98237191358024
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-7",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "ready",
+          "baseline": 5.944444444444444,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 11.509700617283965,
+          "early": 0.0,
+          "late": 11.509700617283965,
+          "lateShare": 100.0,
+          "at60": 5.368518518518519,
+          "net": -36.7562592592592
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "ready",
+          "baseline": 5.583333333333334,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 35.36458994708993,
+          "early": 1.5466763668430334,
+          "late": 33.8179135802469,
+          "lateShare": 95.62648296175054,
+          "at60": 6.08962962962963,
+          "net": 18.551388888888866
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "ready",
+          "baseline": 5.444444444444445,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 49.85896856158484,
+          "early": 6.8666975308642,
+          "late": 42.99227103072064,
+          "lateShare": 86.22775855785586,
+          "at60": 6.479629629629629,
+          "net": 41.79599325294286
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "ready",
+          "baseline": 5.388888888888889,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 59.67326851851851,
+          "early": 14.152753086419757,
+          "late": 45.520515432098755,
+          "lateShare": 76.28292627874454,
+          "at60": 6.612222222222223,
+          "net": 53.7982685185185
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "ready",
+          "baseline": 5.388888888888889,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 68.02673765432097,
+          "early": 23.26385185185185,
+          "late": 44.76288580246912,
+          "lateShare": 65.80189987932758,
+          "at60": 5.965925925925926,
+          "net": 62.15173765432097
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-8",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "ready",
+          "baseline": 4.888888888888888,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 95.22824074074077,
+          "early": 3.3586666666666676,
+          "late": 91.8695740740741,
+          "lateShare": 96.47303505709966,
+          "at60": 5.682222222222222,
+          "net": 80.45861728395067
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "ready",
+          "baseline": 4.416666666666667,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 137.9526369456831,
+          "early": 39.171762073951,
+          "late": 98.7808748717321,
+          "lateShare": 71.60491967299303,
+          "at60": 7.478774455518642,
+          "net": 137.85998648272013
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "overlap",
+          "baseline": 4.416666666666667,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "overlap",
+          "baseline": 4.416666666666667,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "overlap",
+          "baseline": 4.555555555555555,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-9",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "overlap",
+          "baseline": 5.611111111111111,
+          "support": 95.0,
+          "overlapCount": 2,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "overlap",
+          "baseline": 5.027777777777778,
+          "support": 95.0,
+          "overlapCount": 2,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "overlap",
+          "baseline": 4.694444444444445,
+          "support": 95.0,
+          "overlapCount": 2,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "overlap",
+          "baseline": 4.666666666666666,
+          "support": 95.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "overlap",
+          "baseline": 4.666666666666666,
+          "support": 95.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-10",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "overlap",
+          "baseline": 5.361111111111112,
+          "support": 116.66666666666667,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "overlap",
+          "baseline": 5.277777777777778,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "overlap",
+          "baseline": 5.166666666666667,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "overlap",
+          "baseline": 5.055555555555556,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "overlap",
+          "baseline": 5.0,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-11",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "ready",
+          "baseline": 6.694444444444444,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 0.0,
+          "early": 0.0,
+          "late": 0.0,
+          "lateShare": null,
+          "at60": 6.259197324414716,
+          "net": -73.33086624830806
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "ready",
+          "baseline": 6.5,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 0.20810185185184976,
+          "early": 0.20810185185184976,
+          "late": 0.0,
+          "lateShare": 0.0,
+          "at60": 6.185185185185185,
+          "net": -60.7553950617284
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "ready",
+          "baseline": 6.444444444444445,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 0.7631944444444424,
+          "early": 0.7631944444444424,
+          "late": 0.0,
+          "lateShare": 0.0,
+          "at60": 6.055555555555555,
+          "net": -56.93914062179567
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "ready",
+          "baseline": 6.361111111111111,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 2.0131365740740756,
+          "early": 2.0131365740740756,
+          "late": 0.0,
+          "lateShare": 0.0,
+          "at60": 5.944444444444445,
+          "net": -47.38492763945661
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "ready",
+          "baseline": 6.055555555555555,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 11.454803240740741,
+          "early": 11.454803240740741,
+          "late": 0.0,
+          "lateShare": 0.0,
+          "at60": 6.018518518518518,
+          "net": -7.600052644617855
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-12",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "ready",
+          "baseline": 5.305555555555555,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 120.7102700617284,
+          "early": 26.898611111111116,
+          "late": 93.81165895061729,
+          "lateShare": 77.71638560881705,
+          "at60": 5.666666666666667,
+          "net": 116.20732970498369
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "ready",
+          "baseline": 4.888888888888888,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 173.30293364197536,
+          "early": 57.03236728395064,
+          "late": 116.27056635802471,
+          "lateShare": 67.09093949801613,
+          "at60": 6.187037037037037,
+          "net": 173.30293364197536
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "ready",
+          "baseline": 4.888888888888888,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 171.2714907407408,
+          "early": 62.05831481481484,
+          "late": 109.21317592592595,
+          "lateShare": 63.76611510391153,
+          "at60": 6.779999999999999,
+          "net": 171.26201538082938
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "ready",
+          "baseline": 4.888888888888888,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 166.61843518518523,
+          "early": 68.46451234567904,
+          "late": 98.1539228395062,
+          "lateShare": 58.909401429928614,
+          "at60": 7.371851851851852,
+          "net": 165.34440740740746
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "ready",
+          "baseline": 5.722222222222222,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 74.23589197530866,
+          "early": 36.568299382716056,
+          "late": 37.6675925925926,
+          "lateShare": 50.740405470067074,
+          "at60": 7.833333333333333,
+          "net": 48.8719290123457
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-13",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "ready",
+          "baseline": 5.638888888888889,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 132.5649320987654,
+          "early": 121.48289278536565,
+          "late": 11.08203931339977,
+          "lateShare": 8.359706551309715,
+          "at60": 5.891842008121078,
+          "net": 129.1932885802469
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "ready",
+          "baseline": 7.138888888888889,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 45.68795449246216,
+          "early": 45.68795449246216,
+          "late": 0.0,
+          "lateShare": 0.0,
+          "at60": 6.165555555555555,
+          "net": -79.44183853586028
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "ready",
+          "baseline": 8.13888888888889,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 16.26565576165867,
+          "early": 16.26565576165867,
+          "late": 0.0,
+          "lateShare": 0.0,
+          "at60": 5.998888888888889,
+          "net": -217.7013766457487
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "ready",
+          "baseline": 8.944444444444445,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 2.1497885802469145,
+          "early": 2.1497885802469145,
+          "late": 0.0,
+          "lateShare": 0.0,
+          "at60": 5.8133333333333335,
+          "net": -333.7986929012346
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "ready",
+          "baseline": 9.305555555555557,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 0.0,
+          "early": 0.0,
+          "late": 0.0,
+          "lateShare": null,
+          "at60": 5.573333333333333,
+          "net": -412.4605432098766
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-14",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "overlap",
+          "baseline": 5.888888888888889,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "overlap",
+          "baseline": 5.75,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "overlap",
+          "baseline": 5.5,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "overlap",
+          "baseline": 5.333333333333333,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "overlap",
+          "baseline": 5.277777777777778,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-15",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "overlap",
+          "baseline": 5.5,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "overlap",
+          "baseline": 5.333333333333333,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "overlap",
+          "baseline": 5.25,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "overlap",
+          "baseline": 5.0,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "overlap",
+          "baseline": 4.611111111111111,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-16",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "ready",
+          "baseline": 4.222222222222222,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 62.22256944444447,
+          "early": 21.248842592592602,
+          "late": 40.973726851851865,
+          "lateShare": 65.85026497247969,
+          "at60": 5.333333333333333,
+          "net": 62.04895833333336
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "ready",
+          "baseline": 4.333333333333333,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 60.74357436430367,
+          "early": 25.63410946335619,
+          "late": 35.10946490094748,
+          "lateShare": 57.79947141467488,
+          "at60": 5.313953488372093,
+          "net": 59.17658362356294
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "ready",
+          "baseline": 4.333333333333333,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 63.951512243140186,
+          "early": 29.47335950080517,
+          "late": 34.47815274233502,
+          "lateShare": 53.9129592608396,
+          "at60": 5.161835748792271,
+          "net": 62.38452150239946
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "ready",
+          "baseline": 4.333333333333333,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 67.04827160493831,
+          "early": 32.107175925925944,
+          "late": 34.94109567901236,
+          "lateShare": 52.11334288360514,
+          "at60": 4.808333333333334,
+          "net": 65.48128086419757
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "ready",
+          "baseline": 4.361111111111111,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 74.84647762345679,
+          "early": 32.02,
+          "late": 42.826477623456796,
+          "lateShare": 57.21909565191753,
+          "at60": 4.277777777777778,
+          "net": 73.21276234567902
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-17",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "ready",
+          "baseline": 7.5,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 9.444444444444454,
+          "early": 0.6097222222222235,
+          "late": 8.83472222222223,
+          "lateShare": 93.54411764705881,
+          "at60": 7.7444444444444445,
+          "net": -52.08070167343422
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "ready",
+          "baseline": 6.722222222222222,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 52.73877314814818,
+          "early": 20.475000000000012,
+          "late": 32.26377314814817,
+          "lateShare": 61.176571281846456,
+          "at60": 7.944444444444445,
+          "net": 43.051618434906516
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "ready",
+          "baseline": 6.666666666666666,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 58.37401523597178,
+          "early": 28.339395061728407,
+          "late": 30.034620174243376,
+          "lateShare": 51.45203743965716,
+          "at60": 7.905185185185186,
+          "net": 50.70591647053969
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "ready",
+          "baseline": 6.611111111111111,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 64.87222222222225,
+          "early": 36.34890740740742,
+          "late": 28.523314814814828,
+          "lateShare": 43.96845650994833,
+          "at60": 7.774444444444445,
+          "net": 59.194611111111136
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "ready",
+          "baseline": 6.555555555555555,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 72.28055555555557,
+          "early": 48.80976543209878,
+          "late": 23.470790123456794,
+          "lateShare": 32.47178987911473,
+          "at60": 7.405185185185186,
+          "net": 69.97789351851854
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-18",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "ready",
+          "baseline": 5.694444444444444,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 57.44351851851856,
+          "early": 18.116085271317836,
+          "late": 39.32743324720072,
+          "lateShare": 68.46278616189292,
+          "at60": 6.57235142118863,
+          "net": 54.81048148148154
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "ready",
+          "baseline": 5.611111111111111,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 73.5442901234568,
+          "early": 29.62244158851422,
+          "late": 43.92184853494258,
+          "lateShare": 59.721629593830016,
+          "at60": 6.386473429951692,
+          "net": 72.52546296296298
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "ready",
+          "baseline": 5.611111111111111,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 77.17233989842687,
+          "early": 32.83026485788114,
+          "late": 44.34207504054574,
+          "lateShare": 57.45850793031303,
+          "at60": 6.258397932816537,
+          "net": 76.15364486560141
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "ready",
+          "baseline": 5.583333333333334,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 83.64011805555555,
+          "early": 37.383482253086406,
+          "late": 46.256635802469134,
+          "lateShare": 55.3043645535561,
+          "at60": 6.202962962962963,
+          "net": 83.21355555555554
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "ready",
+          "baseline": 5.638888888888889,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 79.19653703703703,
+          "early": 40.07559876543209,
+          "late": 39.12093827160495,
+          "lateShare": 49.39728394097542,
+          "at60": 6.26074074074074,
+          "net": 78.5430020097617
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-19",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "overlap",
+          "baseline": 8.5,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "overlap",
+          "baseline": 7.083333333333334,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "overlap",
+          "baseline": 6.527777777777778,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "overlap",
+          "baseline": 6.305555555555555,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "overlap",
+          "baseline": 6.305555555555555,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-20",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "overlap",
+          "baseline": 6.305555555555555,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "overlap",
+          "baseline": 6.055555555555555,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "overlap",
+          "baseline": 5.583333333333334,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "overlap",
+          "baseline": 5.083333333333334,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "overlap",
+          "baseline": 4.666666666666666,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-21",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "ready",
+          "baseline": 5.722222222222222,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 0.1457777777777788,
+          "early": 0.0,
+          "late": 0.1457777777777788,
+          "lateShare": 100.0,
+          "at60": 3.9644444444444447,
+          "net": -118.15841503629872
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "ready",
+          "baseline": 5.583333333333333,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 2.6016111111111146,
+          "early": 0.0,
+          "late": 2.6016111111111146,
+          "lateShare": 100.0,
+          "at60": 4.115555555555555,
+          "net": -97.79114814814811
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "ready",
+          "baseline": 5.5,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 4.166666666666665,
+          "early": 0.0,
+          "late": 4.166666666666665,
+          "lateShare": 100.0,
+          "at60": 4.302222222222222,
+          "net": -86.08559259259259
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "ready",
+          "baseline": 5.388888888888889,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 6.666666666666662,
+          "early": 0.0,
+          "late": 6.666666666666662,
+          "lateShare": 100.0,
+          "at60": 4.504444444444445,
+          "net": -71.3064212808126
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "ready",
+          "baseline": 5.111111111111111,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 16.712037037037042,
+          "early": 0.0,
+          "late": 16.712037037037042,
+          "lateShare": 100.0,
+          "at60": 4.591044221479004,
+          "net": -34.95509259259258
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-22",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "overlap",
+          "baseline": 5.527777777777778,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "overlap",
+          "baseline": 5.527777777777778,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "overlap",
+          "baseline": 5.444444444444445,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "overlap",
+          "baseline": 5.333333333333334,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "overlap",
+          "baseline": 4.944444444444444,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-23",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "overlap",
+          "baseline": 5.083333333333334,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "overlap",
+          "baseline": 5.416666666666666,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "overlap",
+          "baseline": 5.416666666666666,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "overlap",
+          "baseline": 5.416666666666666,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "overlap",
+          "baseline": 4.722222222222222,
+          "support": 120.0,
+          "overlapCount": 1,
+          "area": null,
+          "early": null,
+          "late": null
+        }
+      ]
+    },
+    {
+      "id": "big-ideas-016-24",
+      "scenarios": [
+        {
+          "offsetMinutes": -15,
+          "status": "ready",
+          "baseline": 6.222222222222222,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 102.23765432098762,
+          "early": 76.66732730500843,
+          "late": 25.570327015979178,
+          "lateShare": 25.010674575629455,
+          "at60": 7.458379784466741,
+          "net": 88.86578203063705
+        },
+        {
+          "offsetMinutes": -5,
+          "status": "ready",
+          "baseline": 7.333333333333334,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 14.634104938271586,
+          "early": 14.327796296296277,
+          "late": 0.30630864197530827,
+          "lateShare": 2.093114975376731,
+          "at60": 7.4585185185185185,
+          "net": -72.25428858024695
+        },
+        {
+          "offsetMinutes": 0,
+          "status": "ready",
+          "baseline": 7.361111111111111,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 13.472627314814808,
+          "early": 13.472627314814808,
+          "late": 0.0,
+          "lateShare": 0.0,
+          "at60": 7.264444444444444,
+          "net": -88.27029957884305
+        },
+        {
+          "offsetMinutes": 5,
+          "status": "ready",
+          "baseline": 7.361111111111111,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 13.472627314814808,
+          "early": 13.472627314814808,
+          "late": 0.0,
+          "lateShare": 0.0,
+          "at60": 6.8896296296296295,
+          "net": -98.91363207605599
+        },
+        {
+          "offsetMinutes": 15,
+          "status": "ready",
+          "baseline": 7.111111111111111,
+          "support": 120.0,
+          "overlapCount": 0,
+          "area": 24.40738587424633,
+          "early": 24.40738587424633,
+          "late": 0.0,
+          "lateShare": 0.0,
+          "at60": 6.291851851851852,
+          "net": -87.78676844674132
+        }
+      ]
+    }
+  ]
+}

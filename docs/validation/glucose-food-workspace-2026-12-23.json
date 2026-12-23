@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-23",
+  "baseCommit": "fbd17062bccba93e67c68d723d50ce3b18b7d256",
+  "method": "symphony-meal-insights-v1",
+  "userCapability": "Select recorded nutrition/response occasions, inspect linked curves and repeated recipes, partition positive area by hour, recompute selected meal-time scenarios and export reproducible results.",
+  "checks": {
+    "tests": {
+      "passed": 339,
+      "failed": 0,
+      "command": "npm test"
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed on final application code",
+    "node": "v24.7.0",
+    "next": "14.2.35",
+    "routeFirstLoadJS": "284 kB (Next build estimate, not a network benchmark)",
+    "independentReference": {
+      "syntheticDatasets": 21,
+      "syntheticTimingOutcomes": 105,
+      "publicParticipant": "016",
+      "publicTimingOutcomes": 120,
+      "sourceBoundary": "Existing licensed BIG IDEAs 1.1.3 normalized source projection; not a fresh raw-source extraction, clinical or population validation.",
+      "script": "scripts/benchmarks/meal-insights-reference.py"
+    }
+  },
+  "browser": {
+    "driver": "Playwright CLI / headed Chromium",
+    "origin": "http://127.0.0.1:3152",
+    "build": "production",
+    "desktop": [
+      1512,
+      1080
+    ],
+    "mobile": [
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        780
+      ]
+    ],
+    "noHorizontalOverflow": true,
+    "flows": [
+      "default overview -> select recipe -> linked curve",
+      "change atlas nutrient and response; point selection updates selected meal",
+      "held filter plots no zero-valued placeholders",
+      "report preview includes selected phases and timing",
+      "My records stays empty; example never populates personal stores",
+      "mobile recipe selection scrolls to response; return link works; full control labels",
+      "public participant 016 phase/timing and JSON download",
+      "saved standalone HTML opened and rendered in Chromium"
+    ],
+    "productionConsoleErrors": 0,
+    "productionConsoleWarnings": 0,
+    "downloadChecks": {
+      "actualControlledBrowserDownloads": [
+        "personal-format simulated analysis JSON",
+        "scoped meal CSV",
+        "five-case timing CSV",
+        "readable HTML",
+        "public participant-016 JSON"
+      ],
+      "replay": "All downloaded JSON phase/timing results reproduce. CSV/HTML serialize identically after retaining each separate click’s actual preparation timestamp.",
+      "ordinaryOSSaveOpen": "Not verified. This controlled browser inspection does not clear original PR #12."
+    }
+  },
+  "simulatedSelectedExample": {
+    "id": "example-3-0",
+    "origin": "demonstration",
+    "phases": {
+      "method": "symphony-meal-insights-v1",
+      "earlyIAuc": 67.505,
+      "lateIAuc": 40.515,
+      "earlyNet": 67.505,
+      "lateNet": 40.515,
+      "lateShare": 37.50694315867432,
+      "at60": 6.85,
+      "delta60": 1.3499999999999996
+    },
+    "timing": [
+      {
+        "offsetMinutes": -15,
+        "status": "ready",
+        "supportMinutes": 120
+      },
+      {
+        "offsetMinutes": -5,
+        "status": "ready",
+        "supportMinutes": 120
+      },
+      {
+        "offsetMinutes": 0,
+        "status": "ready",
+        "supportMinutes": 120
+      },
+      {
+        "offsetMinutes": 5,
+        "status": "incomplete",
+        "supportMinutes": 115
+      },
+      {
+        "offsetMinutes": 15,
+        "status": "incomplete",
+        "supportMinutes": 105
+      }
+    ]
+  },
+  "screenshots": [
+    "symphony-food-overview-2026-12-23.png",
+    "symphony-food-insights-2026-12-23.png",
+    "symphony-food-mobile-2026-12-23.png",
+    "symphony-food-curve-mobile-2026-12-23.png",
+    "symphony-food-insights-mobile-2026-12-23.png",
+    "symphony-food-320-2026-12-23.png",
+    "symphony-food-public-2026-12-23.png",
+    "symphony-food-report-2026-12-23.png"
+  ],
+  "uiAcceptance": "Proposed; explicit user acceptance pending",
+  "preserved": [
+    "Original HealthPilot-Demo checkout / codex/cgm-cadence-review / PR12 unchanged",
+    "ClinVar worktree / draft PR29 unchanged"
+  ],
+  "limitations": [
+    "No causal nutrient/food score or GI inference.",
+    "Offsets are discrete declared stress tests, not confidence bounds, inferred onset or sensor-lag correction.",
+    "Public clock offsets remain unverified; no nutrient imputation.",
+    "New shifted arithmetic independently checked for participant016 only; other public records run the same method without that independent shifted-case evaluation."
+  ],
+  "next": "Refine atlas/curve/mobile workflow from user feedback, add explicit meal/activity context and broaden cross-sensor/reference validation."
+}

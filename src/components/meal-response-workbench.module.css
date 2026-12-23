@@ -1,6 +1,41 @@
 .workspace {
   min-width: 0;
 }
+.overviewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.atlasChart {
+  height: 240px;
+  width: 100%;
+  min-width: 0;
+}
+.atlasControls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.overviewMetrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.phaseGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.timingGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
 .hero {
   background: linear-gradient(112deg, #fff 40%, #f9f5ee);
 }
@@ -57,6 +92,9 @@
   min-width: 740px;
 }
 @media (max-width: 1100px) {
+  .overviewGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .split {
     grid-template-columns: 240px minmax(0, 1fr);
   }
@@ -68,6 +106,15 @@
   }
 }
 @media (max-width: 767px) {
+  .atlasControls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .timingGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .phaseGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .split {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-12-22";
+export const RESEARCH_DATE = "2026-12-23";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -10,6 +10,18 @@ export type ResearchSource = {
   reviewedAt?: string; // Original sources: 2026-11-16; newer reviews override this.
 };
 export const RESEARCH_SOURCES: ResearchSource[] = [
+  {
+    id: "meal-cgm-bias",
+    title:
+      "Hutchins et al. — CGM / capillary meal-response disagreement (2025)",
+    kind: "Paper",
+    reviewedAt: "2026-12-23",
+    url: "https://doi.org/10.1016/j.ajcnut.2025.02.024",
+    learning:
+      "Keep observed sensor responses distinct from food health scores and capillary-derived glycaemic index. Show baseline and timing sensitivity explicitly.",
+    boundary:
+      "Published 15-person randomized crossover study; methods and limitations inspected, CC BY 4.0. No trial result or bias correction reproduced. Symphony's fixed five meal-time shifts are declared sensitivity assumptions, not an estimated error distribution or sensor-lag adjustment. Independently validated numerical scenarios do not establish clinical validity.",
+  },
   {
     id: "clinvar-condition-history",
     title: "NCBI ClinVar — official phenotype identifier history",
@@ -638,14 +650,15 @@ export const SECTION_GUIDES: SectionGuide[] = [
     pipeline: [
       "Align each meal to its UTC-relative CGM window",
       "Measure positive and signed 2h area, peak rise, peak time and baseline sensitivity",
-      "Compare repeated recipes, inspect daily support and export source-bound analysis reports",
+      "Explore food/response occasions, hourly partitions and five meal-time scenarios; export reproducible comparisons",
     ],
     output:
-      "Interactive meal-response workbench, repeated-recipe comparisons, daily explorer and scoped CSV / full-input JSON / readable HTML report",
+      "Selectable food/response atlas, linked curves, hourly area decomposition, meal-time sensitivity, repeated-recipe comparisons and reproducible CSV / JSON / HTML reports",
     current:
-      "Complete paired example and personal import workflow. Short-gap linear reconstruction, exact positive crossing areas, explicit incomplete/overlap states, strict declared-recipe grouping and descriptive repeat ranges. Personal records and simulation remain separate.",
-    next: "Collect user UI feedback; validate the meal estimands against an independently licensed public paired dataset before predictive or causal claims. Preserve the separate cadence draft and its manual file gate.",
+      "Unified food overview for personal/example records; five shifted-start scenarios recompute baseline, support and intake gates. Public study browser also exposes response anatomy/timing with source-clock limits. 105 synthetic and 120 public-projection scenarios match independent rational arithmetic. Personal, public and invented data remain separate.",
+    next: "Refine the visible workbench from user review; add explicitly recorded meal/activity context and broader cross-sensor validation before predictive or causal claims. Preserve the cadence draft and its manual file gate.",
     sources: [
+      "meal-cgm-bias",
       "meal-positive-area",
       "meal-iglu-profile",
       "meal-baseline-sensitivity",

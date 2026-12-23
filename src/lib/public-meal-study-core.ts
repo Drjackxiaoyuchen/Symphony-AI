@@ -3,6 +3,9 @@ import {
   curveValue,
   MEAL_RESPONSE_METHOD,
   type GlucoseWindow,
+  mealPhaseSummary,
+  mealTimingSensitivity,
+  MEAL_INSIGHTS_METHOD,
 } from "./meal-response";
 import { projectionDigest } from "./record-ownership";
 export type PublicStudyFood = {
@@ -138,6 +141,20 @@ export async function publicStudyReport(
     generatedAt: new Date().toISOString(),
     selectedId,
     input,
+    selectedInsights: {
+      method: MEAL_INSIGHTS_METHOD,
+      phases:
+        ids.includes(selectedId) &&
+        model.events.some((e) => e.meal.id === selectedId)
+          ? mealPhaseSummary(
+              model.events.find((e) => e.meal.id === selectedId)!,
+            )
+          : null,
+      timing: ids.includes(selectedId)
+        ? mealTimingSensitivity(model, selectedId)
+        : null,
+      clockConvention: study.clockConvention,
+    },
     events: model.events.filter((e) => ids.includes(e.meal.id)),
     inputSha256: await projectionDigest(input),
     verification: model.verification,

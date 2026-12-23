@@ -29,6 +29,7 @@ import {
 import { downloadFile } from "@/lib/download";
 import { toCsv } from "@/lib/tabular";
 import styles from "./meal-response-workbench.module.css";
+import MealResponseInsights from "./meal-response-insights";
 const fmt = (v: number | null | undefined, d = 1) =>
   v == null ? "—" : v.toFixed(d);
 function StudyRecord({
@@ -440,6 +441,14 @@ function StudyRecord({
           </section>
         )}
       </Card>
+      {active && record && (
+        <MealResponseInsights
+          analysis={model}
+          event={active}
+          mealName={record.name}
+          clockNote="Public source-clock axis only: the Z suffix below is an arithmetic anchor, not a verified UTC offset. No nutrition or true meal time is inferred."
+        />
+      )}
       <Card>
         <h3 className="font-serif text-title">What this record can tell you</h3>
         <p className="text-caption text-stone-500 mt-3">
