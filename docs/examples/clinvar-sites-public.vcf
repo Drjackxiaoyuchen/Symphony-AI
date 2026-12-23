@@ -1,0 +1,13 @@
+##fileformat=VCFv4.3
+##reference=GRCh38
+##FILTER=<ID=q10,Description="Quality below 10 (constructed QA example)">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chr2	47791125	public-01	t	a	60	PASS	.
+chr2	47803454	public-02	G	T	60	PASS	.
+chr7	6003794	public-03	T	C	60	PASS	.
+chr2	47791125	public-held	T	A	5	q10	.
+chr2	47791125	public-unassessed	T	A	.	.	.
+chr2	47791125	public-multiallelic	T	A,G	60	PASS	.
+chr2	47791125	public-wrong-ref	G	A	60	PASS	.
+chr2	1	public-uncovered	A	G	60	PASS	.
+chr2	0	public-invalid-position	T	A	60	PASS	.

@@ -6,6 +6,16 @@ Symphony AI is a local personal health workspace for glucose, laboratory results
 
 Personal measurements and illustrative results have distinct labels. The daily-record modules work with saved personal data. Remaining research sections are labeled demonstrations; their scores, risk estimates and recommendations are not validated personal results.
 
+## Analyze VCF sites through exact condition evidence — 2026-12-23
+
+**Genome Tracker → VCF sites** now accepts a bounded plain-text site list: declare its build → inspect every ready/held/invalid record → select an exact source condition → read/export the complete evidence report. The public example demonstrates different MSH6 source classifications under the same Lynch-syndrome condition, plus a PMS2 source, without treating listed ALT sites as patient genotypes.
+
+![VCF site-to-condition workbench — constructed public QA, proposed UI](docs/screenshots/symphony-vcf-desktop-2026-12-23.png)
+
+The pinned source footprint expands to **3,458 primary SNVs / 3,862 RCVs**, with all **7,727 independent raw-XML contexts** agreeing and the original 175 records intact. Non-PASS/unsupported forms remain withheld after condition selection; sample/FORMAT fields are excluded and INFO never supplies a classification. The source browser now paginates gene, condition and accession searches. **338 tests**, typecheck and production build pass. [Methods and references](docs/methods/clinvar-vcf-sites-v1.md) · [constructed VCF](docs/examples/clinvar-sites-public.vcf) · [readable report](docs/examples/clinvar-vcf-evidence-public.html) · [phone preview](docs/screenshots/symphony-vcf-mobile-2026-12-23.png).
+
+Coverage remains bounded, not full/latest ClinVar, clinical validation or personal risk assessment. Official old RCV/VCV reconciliation remains unfinished. UI acceptance and PR #12's native save/open gate remain separate.
+
 ## Review historical conditions and read the evidence report — 2026-12-22
 
 **Genome Tracker → Try historical condition IDs** now takes an old MedGen query through official replacement review to a condition-specific source result, keeping the original ID intact. For the public RAB18 example, **CN078925 → C3280203** leads to the exact RCV source assertion only after review. Batch filters show remaining reviews and unresolved queries; the main classification appears first, with applied history expandable below it.

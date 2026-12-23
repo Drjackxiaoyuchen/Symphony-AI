@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-23",
+  "timezone": "UTC",
+  "baseCommit": "fbd17062bccba93e67c68d723d50ce3b18b7d256",
+  "branch": "codex/clinvar-coverage-workflow",
+  "method": "symphony-clinvar-annotation-v3",
+  "newCapability": "Bounded VCF site file/paste -> retained row eligibility -> exact source condition selection -> native/HTML/CSV/complete-source JSON reports; paginated gene/condition/accession browser.",
+  "references": {
+    "expandedRawXmlCases": 7727,
+    "statuses": {
+      "matched": 1949,
+      "condition-unresolved": 5683,
+      "condition-required": 95
+    },
+    "retainedOriginalRecords": 175,
+    "sourceSnvs": 3458,
+    "sourceRcvs": 3862,
+    "scope": "Deterministic source reproduction, not clinical sensitivity/specificity, representative sampling, genotype carriage or genome-wide coverage."
+  },
+  "localChecks": {
+    "tests": 338,
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "node": "v24.7.0",
+    "next": "14.2.35",
+    "annotationFirstLoadKb": 823
+  },
+  "browser": {
+    "tool": "Headed isolated Chromium through Playwright CLI; previous Chrome extension interface unavailable after app update.",
+    "passed": [
+      "Public nine-record VCF: five supported PASS sites, three withheld and one invalid position, with correct wrong-REF/uncovered separation",
+      "Explicit source conditions yield Pathogenic, Likely benign and Likely pathogenic for the three distinct public MSH6/PMS2 sites; expert-review metadata/dates retained",
+      "Changing another site condition preserves all three withheld rows and all nine input records",
+      "Complete native report shows nine rows and exactly three assigned source cards",
+      "390px native report and selected evidence render without document overflow; 320px held record has no assigned source class",
+      "GRCh37 conflicts with recognized GRCh38 header and removes stale results",
+      "Documented CLI file chooser uploads the public VCF fixture; actual file input then yields nine rows, three withheld, and clears old condition choices",
+      "TTN source browser moves to page 2 of 9",
+      "Legacy CSV historical-condition replacement still yields Warburg micro syndrome 3"
+    ],
+    "settledWidths": [
+      {
+        "requested": 1440,
+        "client": 1435,
+        "scroll": 1435
+      },
+      {
+        "requested": 390,
+        "client": 385,
+        "scroll": 385
+      },
+      {
+        "requested": 320,
+        "client": 315,
+        "scroll": 315
+      }
+    ],
+    "console": "Observed pre-existing missing /favicon.ico 404; no functional app error observed. Console-clean status is not claimed.",
+    "fileScope": "Automated VCF chooser/file input is verified in this isolated browser. This is not a normal OS JSON save/open test and does not clear original PR #12.",
+    "nativeSaveOpen": "Not verified; HTML/CSV serialization and JSON snapshot replay are separate from native file save/open."
+  },
+  "privateData": "Official public ClinVar projection and constructed QA records only. Invented QUAL/FILTER values; no patient genotypes or private health records uploaded/committed.",
+  "uiAcceptance": "Proposed, not user accepted. Existing copper/ivory scheme retained.",
+  "limits": [
+    "First 16 MiB of fixed monthly archive; complete 6.09GB archive/footer unverified",
+    "VCF site projection only, not full format/genotype/INFO or germline-origin validation",
+    "No authoritative old RCV/VCV accession reconciliation; original unresolved behavior retained"
+  ],
+  "next": "Authoritative RCV/VCV replacement/deletion handling and justified source coverage within the same Genome milestone."
+}

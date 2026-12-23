@@ -201,7 +201,7 @@ test("direct source-ID matches win; report preserves original, reviewed choice, 
   );
   reviewed[0].input.condition_id = "MedGen:C0000001";
   const report = await pending;
-  assert.equal(report.format, "symphony-clinvar-annotation-v2");
+  assert.equal(report.format, "symphony-clinvar-annotation-v3");
   assert.equal(report.input[1].input.condition_id, "MedGen:CN078925");
   assert.deepEqual(annotateClinvarRows(report.input), report.results);
   const replay = createClinvarAnnotator(

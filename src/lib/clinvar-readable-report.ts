@@ -3,6 +3,7 @@ import {
   CLINVAR_SUBSET,
   sourceReviewStars,
   type AnnotationResult,
+  type AnnotationInputContext,
 } from "./clinvar-annotation";
 import { CONDITION_HISTORY } from "./condition-history";
 
@@ -20,6 +21,7 @@ export function annotationReadableReport(
   results: AnnotationResult[],
   origin: string,
   generatedAt = new Date().toISOString(),
+  context?: AnnotationInputContext,
 ) {
   const matched = results.filter((r) => r.status === "matched").length;
   const applied = results.filter(
@@ -31,7 +33,8 @@ export function annotationReadableReport(
     <p class="eyebrow">Input row ${r.row} · ${r.status === "matched" ? "Source matched" : r.status === "condition-replacement-review" ? "Review required · no classification assigned" : "Unresolved · no classification assigned"}</p>
     <h2>${escape(r.input.chromosome)}:${escape(r.input.position)} ${escape(r.input.ref)} → ${escape(r.input.alt)}</h2>
     <p>${escape(r.input.assembly)} · requested RCV: ${escape(r.input.accession || "not specified")}</p>
-    <dl><div><dt>Submitted condition</dt><dd>${escape(r.input.condition_id || "not chosen")}</dd></div>
+    ${r.vcf ? `<p class="limit">VCF line ${r.vcf.line} · ID ${escape(r.vcf.columns[2])} · FILTER ${escape(r.vcf.columns[6])} · QUAL ${escape(r.vcf.columns[5])}. Naming/case changes: ${escape(r.vcf.normalizations.join("; ") || "none")}.</p>` : ""}
+    <dl><div><dt>${r.vcf ? "Selected query condition" : "Submitted condition"}</dt><dd>${escape(r.input.condition_id || "not chosen")}</dd></div>
     <div><dt>Condition used for classification</dt><dd>${escape(r.effectiveConditionId || "None assigned")}</dd></div></dl>
     <p>${escape(r.reason)}</p>
     ${r.matches
@@ -62,6 +65,7 @@ export function annotationReadableReport(
     *{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#332f2c;font:15px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:1000px;margin:auto;padding:32px 24px}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.2}h1{font-size:38px;margin:12px 0}h2{font-size:27px;margin:12px 0}h3{font-size:25px;margin:12px 0}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#92552f}article{background:white;border:1px solid #e7dfd2;border-radius:16px;padding:24px;margin:20px 0;break-inside:avoid}.assertion{background:#faf7f0;border-left:3px solid #ad7950;padding:16px;margin-top:20px}a,summary{color:#92552f}dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}dt{font-size:12px;color:#6c625b}dd{margin:4px 0;font-family:monospace}details{font-size:13px;margin-top:16px}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0}.summary div{padding:14px;background:white;border:1px solid #e7dfd2;border-radius:12px}.summary b{display:block;font:28px Georgia,serif}.summary span{font-size:12px;color:#6c625b}.limit{font-size:13px;color:#6c625b}li{margin:6px 0}@media(max-width:600px){main{padding:22px 14px}h1{font-size:31px}article{padding:18px}.summary{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr}}@media print{body{background:white}main{padding:0}article{border-radius:0}a{color:inherit}.summary div{background:white}}
     </style></head><body><main><p class="eyebrow">Symphony AI / Genome Tracker</p><h1>Variant × condition evidence</h1>
     <p>${escape(origin)}</p><p class="limit">Prepared ${escape(generatedAt)} · ${CLINVAR_METHOD}</p>
+    ${context ? `<p class="limit">${escape(context.vcfVersion)} site projection · declared ${escape(context.declaredAssembly)} · ${context.ignoredSampleColumns} sample column(s) excluded. Genotype, carriage and germline origin are not assessed. INFO annotations do not supply source classifications. PASS is a supplied label, not verified quality.</p><details><summary>Inspect the eight-field VCF projection</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">${escape(context.siteProjection)}</pre></details>` : ""}
     <div class="summary">${[
       [results.length, "query rows"],
       [matched, "source matched"],

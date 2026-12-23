@@ -1,0 +1,223 @@
+{
+  "context": {
+    "format": "symphony-vcf-sites-v1",
+    "vcfVersion": "VCFv4.3",
+    "declaredAssembly": "GRCh38",
+    "referenceHints": [
+      "GRCh38"
+    ],
+    "ignoredSampleColumns": 0,
+    "ignoredBlankLines": 0,
+    "siteProjection": "##fileformat=VCFv4.3\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\nchr2\t47791125\tpublic-01\tt\ta\t60\tPASS\t.\nchr2\t47803454\tpublic-02\tG\tT\t60\tPASS\t.\nchr7\t6003794\tpublic-03\tT\tC\t60\tPASS\t.\nchr2\t47791125\tpublic-held\tT\tA\t5\tq10\t.\nchr2\t47791125\tpublic-unassessed\tT\tA\t.\t.\t.\nchr2\t47791125\tpublic-multiallelic\tT\tA,G\t60\tPASS\t.\nchr2\t47791125\tpublic-wrong-ref\tG\tA\t60\tPASS\t.\nchr2\t1\tpublic-uncovered\tA\tG\t60\tPASS\t.\nchr2\t0\tpublic-invalid-position\tT\tA\t60\tPASS\t."
+  },
+  "method": "symphony-clinvar-annotation-v3",
+  "source": {
+    "id": "clinvar-vcv-2026-12-prefix-16m",
+    "name": "NCBI ClinVar",
+    "releaseFile": "ClinVarVCVRelease_2026-12.xml.gz",
+    "xmlReleaseDate": "2026-11-29",
+    "accessDate": "2026-12-23",
+    "accessTimeZone": "UTC",
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/ClinVarVCVRelease_2026-12.xml.gz",
+    "compressedArchiveBytes": 6092987831,
+    "prefixBytes": 16777216,
+    "prefixSha256": "52df61615813b3e77b7d1a96dbda6e76f3f5eb60cffb4d2f284328e298f5f5c6",
+    "completeArchiveVerified": false,
+    "selection": "All complete VariationArchive elements in compressed bytes 0-16777215, retaining supported primary-chromosome SNVs. No outcome-based selection.",
+    "completeArchivesInPrefix": 17766,
+    "snvRecords": 3458,
+    "conditionRecords": 3862,
+    "excluded": {
+      "no supported primary-chromosome SNV location": 14308
+    },
+    "terms": "ClinVar submitted data are freely available for any use; attribution retained. Not intended for direct diagnostic use without genetics-professional review.",
+    "termsUrl": "https://www.ncbi.nlm.nih.gov/clinvar/docs/submission_get_started/",
+    "limits": "Bounded source subset, not genome-wide coverage or latest ClinVar. Source REF/ALT equality is not an independent FASTA check. No patient observations, individual genotypes, SCV narratives or source-paper figures are redistributed."
+  },
+  "rows": [
+    {
+      "line": 5,
+      "status": "matched",
+      "reason": "Exact build, primary chromosome coordinate, forward REF/ALT and explicit condition ID match. Classifications below are ClinVar source assertions, not a personal diagnosis or independent reclassification.",
+      "query": {
+        "assembly": "GRCh38",
+        "chromosome": "2",
+        "position": "47791125",
+        "ref": "T",
+        "alt": "A",
+        "condition_id": "MedGen:C4552100",
+        "accession": "RCV000074993.4",
+        "reviewed_condition_id": ""
+      },
+      "sourceClasses": [
+        {
+          "vcv": "VCV000089524.2",
+          "rcv": "RCV000074993.4",
+          "descriptions": [
+            {
+              "value": "Pathogenic",
+              "evaluatedOn": "2013-09-05",
+              "submissionCount": 1
+            }
+          ],
+          "review": "reviewed by expert panel"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "status": "matched",
+      "reason": "Exact build, primary chromosome coordinate, forward REF/ALT and explicit condition ID match. Classifications below are ClinVar source assertions, not a personal diagnosis or independent reclassification.",
+      "query": {
+        "assembly": "GRCh38",
+        "chromosome": "2",
+        "position": "47803454",
+        "ref": "G",
+        "alt": "T",
+        "condition_id": "MedGen:C4552100",
+        "accession": "RCV000074819.4",
+        "reviewed_condition_id": ""
+      },
+      "sourceClasses": [
+        {
+          "vcv": "VCV000089354.2",
+          "rcv": "RCV000074819.4",
+          "descriptions": [
+            {
+              "value": "Likely benign",
+              "evaluatedOn": "2013-09-05",
+              "submissionCount": 1
+            }
+          ],
+          "review": "reviewed by expert panel"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "status": "matched",
+      "reason": "Exact build, primary chromosome coordinate, forward REF/ALT and explicit condition ID match. Classifications below are ClinVar source assertions, not a personal diagnosis or independent reclassification.",
+      "query": {
+        "assembly": "GRCh38",
+        "chromosome": "7",
+        "position": "6003794",
+        "ref": "T",
+        "alt": "C",
+        "condition_id": "MedGen:C4552100",
+        "accession": "RCV000076861.3",
+        "reviewed_condition_id": ""
+      },
+      "sourceClasses": [
+        {
+          "vcv": "VCV000091345.2",
+          "rcv": "RCV000076861.3",
+          "descriptions": [
+            {
+              "value": "Likely pathogenic",
+              "evaluatedOn": "2019-06-21",
+              "submissionCount": 1
+            }
+          ],
+          "review": "reviewed by expert panel"
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "status": "input-held",
+      "reason": "VCF FILTER q10 did not pass. This record is withheld from source assignment.",
+      "query": {
+        "assembly": "GRCh38",
+        "chromosome": "2",
+        "position": "47791125",
+        "ref": "T",
+        "alt": "A",
+        "condition_id": "",
+        "accession": "",
+        "reviewed_condition_id": ""
+      },
+      "sourceClasses": []
+    },
+    {
+      "line": 9,
+      "status": "input-held",
+      "reason": "VCF filters were not assessed (FILTER '.'). This record is withheld; changing the label is not a quality assessment.",
+      "query": {
+        "assembly": "GRCh38",
+        "chromosome": "2",
+        "position": "47791125",
+        "ref": "T",
+        "alt": "A",
+        "condition_id": "",
+        "accession": "",
+        "reviewed_condition_id": ""
+      },
+      "sourceClasses": []
+    },
+    {
+      "line": 10,
+      "status": "input-held",
+      "reason": "This VCF record has an unsupported indel, ambiguous, multiallelic, symbolic or no-ALT form. No decomposition, strand correction or annotation was applied.",
+      "query": {
+        "assembly": "GRCh38",
+        "chromosome": "2",
+        "position": "47791125",
+        "ref": "T",
+        "alt": "A,G",
+        "condition_id": "",
+        "accession": "",
+        "reviewed_condition_id": ""
+      },
+      "sourceClasses": []
+    },
+    {
+      "line": 11,
+      "status": "reference-mismatch",
+      "reason": "Input REF differs from the source at this build/coordinate (source REF: T). Review the assembly and forward strand; no correction was applied.",
+      "query": {
+        "assembly": "GRCh38",
+        "chromosome": "2",
+        "position": "47791125",
+        "ref": "G",
+        "alt": "A",
+        "condition_id": "",
+        "accession": "",
+        "reviewed_condition_id": ""
+      },
+      "sourceClasses": []
+    },
+    {
+      "line": 12,
+      "status": "not-covered",
+      "reason": "This coordinate is not represented in the bounded source subset. No conclusion about ClinVar absence or benignity is possible.",
+      "query": {
+        "assembly": "GRCh38",
+        "chromosome": "2",
+        "position": "1",
+        "ref": "A",
+        "alt": "G",
+        "condition_id": "",
+        "accession": "",
+        "reviewed_condition_id": ""
+      },
+      "sourceClasses": []
+    },
+    {
+      "line": 13,
+      "status": "invalid",
+      "reason": "Position must be a 1-based integer within this assembly's chromosome length.",
+      "query": {
+        "assembly": "GRCh38",
+        "chromosome": "2",
+        "position": "0",
+        "ref": "T",
+        "alt": "A",
+        "condition_id": "",
+        "accession": "",
+        "reviewed_condition_id": ""
+      },
+      "sourceClasses": []
+    }
+  ],
+  "scope": "Compact public QA artifact, not the complete-source app JSON. Source/QUAL/filter examples do not establish patient carriage or clinical accuracy."
+}
