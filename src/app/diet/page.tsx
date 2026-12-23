@@ -122,14 +122,19 @@ export default function DietPage() {
               from recorded intake.
             </p>
           </div>
-          <button
-            className={primaryClass}
-            disabled={!ledger.ready || !!ledger.error}
-            onClick={() => edit()}
-          >
-            <Plus size={14} />
-            Log a meal
-          </button>
+          <div className="flex flex-wrap gap-2 items-start">
+            <Link href="/glucose" className={actionClass}>
+              Open food & glucose analysis
+            </Link>
+            <button
+              className={primaryClass}
+              disabled={!ledger.ready || !!ledger.error}
+              onClick={() => edit()}
+            >
+              <Plus size={14} />
+              Log a meal
+            </button>
+          </div>
         </div>
         <div className="flex flex-wrap justify-between items-center gap-3 mt-5">
           <label className="text-caption text-stone-500">

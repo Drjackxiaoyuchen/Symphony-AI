@@ -1,6 +1,10 @@
 # Symphony AI: research-informed development
 
-Library updated: **2026-12-22**. Individual source review dates are retained below.
+Library updated: **2026-12-23**. Individual source review dates are retained below.
+
+## User-directed glucose × food focus — 2026-12-23
+
+[Food overview and response anatomy](methods/meal-insights-v1.md) connect a selectable nutrient/response atlas to actual meal curves, strict recipe repeats, exact hourly area partitions and five meal-time sensitivity cases. The public study browser gains the same phase/timing analysis without nutrient imputation. Scoped CSV, selected timing CSV, complete-input JSON and readable HTML retain gates, units, source hashes and assumptions. Independent Python/Fractions reproduces 105 synthetic and 120 participant-016 projection scenarios. Brouns positive-area methodology, pinned iglu 4.5.5 denominators and Hutchins et al.'s published CGM/capillary disagreement informed the implementation; no clinical, causal, lag-correction or food-ranking claim is reproduced. These are working features within the existing copper/ivory scheme; user visual acceptance remains pending. The user's request prioritizes this workbench ahead of the earlier Genome queue recorded below.
 
 This pass reviews all 18 original sections. It adopts interface and data-quality patterns while keeping unimplemented integrations and clinical interpretation explicitly separate from imported observations. The catalog behind the app and this document is `src/data/research.ts`; regenerate this document with `npm run docs:research`.
 

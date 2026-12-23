@@ -318,6 +318,101 @@ export function analyzeMealResponses(input: CgmReading[], mealInput: Meal[]) {
   return { ...model, meals, events };
 }
 export type MealAnalysis = ReturnType<typeof analyzeMealResponses>;
+export const MEAL_INSIGHTS_METHOD = "symphony-meal-insights-v1";
+// Fixed descriptive partitions, sharing the original pre-meal baseline.
+export function mealPhaseSummary(event: GlucoseWindow) {
+  if (event.status !== "ready" || !event.metrics || event.baseline === null)
+    return null;
+  const areas = ([0, 60] as const).map((start) => {
+    const end = start + 60,
+      a = curveValue(event.curve, start),
+      b = curveValue(event.curve, end);
+    if (a === null || b === null) return null;
+    return positiveArea(
+      [
+        { minute: start, glucose: a },
+        ...event.curve.filter((p) => p.minute > start && p.minute < end),
+        { minute: end, glucose: b },
+      ],
+      event.baseline!,
+    );
+  });
+  if (!areas[0] || !areas[1]) return null;
+  const total = areas[0].positive + areas[1].positive;
+  return {
+    method: MEAL_INSIGHTS_METHOD,
+    earlyIAuc: areas[0].positive,
+    lateIAuc: areas[1].positive,
+    earlyNet: areas[0].net,
+    lateNet: areas[1].net,
+    lateShare: total > 0 ? (100 * areas[1].positive) / total : null,
+    at60: curveValue(event.curve, 60)!,
+    delta60: curveValue(event.curve, 60)! - event.baseline,
+  };
+}
+export const MEAL_TIME_OFFSETS = [-15, -5, 0, 5, 15] as const;
+export const MEAL_TIMING_INTERPRETATION =
+  "Five hypothetical meal-start shifts; negative means earlier. Only this meal moves; sensor readings and other intake times remain fixed. Baseline, support and intake gates are recomputed. These discrete cases are not confidence bounds, a sensor-lag correction or an inferred true meal time. Held cases have no area; valid cases never replace the recorded result.";
+export function mealTimingSensitivity(
+  analysis: ReturnType<typeof analyzeMealTimings>,
+  selectedId: string,
+) {
+  const event = analysis.events.find((e) => e.meal.id === selectedId);
+  if (!event) return null;
+  const at = Date.parse(event.meal.at);
+  // Every possible baseline/support sample is inside [-60,+150] min;
+  // a 15-min margin and the complete intake neighborhood preserve all gates.
+  const localReadings = analysis.readings.filter((r) => {
+    const minutes = (Date.parse(r.t) - at) / 60000;
+    return minutes >= -75 && minutes <= 165;
+  });
+  const neighbors = analysis.meals.filter(
+    (m) => Math.abs(Date.parse(m.at) - at) <= 300 * 60000,
+  );
+  const scenarios = MEAL_TIME_OFFSETS.map((offsetMinutes) => {
+    const shiftedAt = new Date(at + offsetMinutes * 60000).toISOString();
+    const shifted = neighbors.map((m) => ({
+      id: m.id,
+      status: m.status,
+      at: m.id === selectedId ? shiftedAt : m.at,
+    }));
+    const row =
+      offsetMinutes === 0
+        ? event
+        : analyzeMealTimings(localReadings, shifted).events.find(
+            (e) => e.meal.id === selectedId,
+          )!;
+    // Normalization must not erase a conflict detected anywhere in the source.
+    const conflict =
+      analysis.inputAudit.conflictingDuplicates > 0 &&
+      event.meal.status !== "planned";
+    const metrics = conflict ? null : row.metrics;
+    return {
+      offsetMinutes,
+      mealAt: shiftedAt,
+      status: conflict ? "source-conflict" : row.status,
+      reason: conflict
+        ? "Conflicting source values share a timestamp. All timing cases are withheld."
+        : row.reason,
+      baseline: row.baseline,
+      baselineCount: row.baselineCount,
+      supportMinutes: row.supportMinutes,
+      overlapCount: row.overlapCount,
+      metrics,
+      areaDifference:
+        metrics && event.metrics ? metrics.iAuc - event.metrics.iAuc : null,
+    };
+  });
+  return {
+    method: MEAL_INSIGHTS_METHOD,
+    selectedMealId: selectedId,
+    recordedAt: event.meal.at,
+    offsetsMinutes: [...MEAL_TIME_OFFSETS],
+    interpretation: MEAL_TIMING_INTERPRETATION,
+    eligibleScenarios: scenarios.filter((s) => s.metrics !== null).length,
+    scenarios,
+  };
+}
 export type ResponseGroup = ReturnType<typeof responseGroups>[number];
 export function responseGroups(events: MealResponse[], timeZone: string) {
   const clock = glucoseDisplay(timeZone),
@@ -610,6 +705,17 @@ export async function prepareMealResponseReport(
     }),
     inputAudit: frozen.analysis.inputAudit,
     events,
+    selectedInsights: {
+      method: MEAL_INSIGHTS_METHOD,
+      phases: events.find((e) => e.meal.id === frozen.context.selectedMealId)
+        ? mealPhaseSummary(
+            events.find((e) => e.meal.id === frozen.context.selectedMealId)!,
+          )
+        : null,
+      timing: events.some((e) => e.meal.id === frozen.context.selectedMealId)
+        ? mealTimingSensitivity(frozen.analysis, frozen.context.selectedMealId!)
+        : null,
+    },
     comparison: mealPairComparison(
       events,
       frozen.context.selectedMealId,

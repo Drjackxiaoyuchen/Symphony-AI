@@ -2,6 +2,7 @@ import {
   responseChartRows,
   mealPairChartRows,
   mealResponseCsvRows,
+  mealPhaseSummary,
   type prepareMealResponseReport,
 } from "./meal-response";
 type Report = Awaited<ReturnType<typeof prepareMealResponseReport>>;
@@ -22,10 +23,16 @@ export function mealResponseReportCsvRows(report: Report): unknown[][] {
       "comparison_direction",
       "difference_positive_iauc_mmol_min_l",
       "difference_peak_rise_mmol_l",
+      "first_hour_positive_iauc_mmol_min_l",
+      "second_hour_positive_iauc_mmol_min_l",
+      "second_hour_positive_area_percent",
+      "at_60_mmol_l",
     ],
-    ...base
-      .slice(1)
-      .map((row) => [
+    ...base.slice(1).map((row) => {
+      const phase = mealPhaseSummary(
+        report.events.find((e) => e.meal.id === row[0])!,
+      );
+      return [
         ...row,
         report.source.sourceFile ?? null,
         report.source.uploadedAt,
@@ -41,7 +48,52 @@ export function mealResponseReportCsvRows(report: Report): unknown[][] {
                 .difference,
             ]
           : [null, null, null, null]),
-      ]),
+        phase?.earlyIAuc ?? null,
+        phase?.lateIAuc ?? null,
+        phase?.lateShare ?? null,
+        phase?.at60 ?? null,
+      ];
+    }),
+  ];
+}
+export function mealTimingReportCsvRows(report: Report): unknown[][] {
+  return [
+    [
+      "meal_id",
+      "offset_minutes",
+      "hypothetical_meal_at_utc",
+      "status",
+      "reason",
+      "baseline_mmol_l",
+      "baseline_samples",
+      "support_minutes",
+      "other_intake_count",
+      "positive_iauc_mmol_min_l",
+      "difference_from_recorded_iauc_mmol_min_l",
+      "data_origin",
+      "display_time_zone",
+      "source_sha256",
+      "generated_at",
+      "method",
+    ],
+    ...(report.selectedInsights?.timing?.scenarios ?? []).map((s) => [
+      report.selectedInsights.timing!.selectedMealId,
+      s.offsetMinutes,
+      s.mealAt,
+      s.status,
+      s.reason,
+      s.baseline,
+      s.baselineCount,
+      s.supportMinutes,
+      s.overlapCount,
+      s.metrics?.iAuc ?? null,
+      s.areaDifference,
+      report.context.origin,
+      report.context.timeZone,
+      report.inputSha256,
+      report.generatedAt,
+      report.selectedInsights.method,
+    ]),
   ];
 }
 const escape = (v: unknown) =>
@@ -110,6 +162,12 @@ function pairHtml(report: Report) {
     reference = report.events.find((e) => e.meal.id === pair.referenceId)!;
   return `<h3>Same recipe · two occasions</h3><p>Solid / selected: ${escape(selected.meal.at)}. Dashed / reference: ${escape(reference.meal.at)}.</p><div class="table-wrap"><table><thead><tr><th>Quantity</th><th>Selected</th><th>Reference</th><th>Difference (selected − reference)</th></tr></thead><tbody>${pair.quantities.map((q) => `<tr><td>${escape(q.label)} (${escape(q.unit)})</td><td>${fmt(q.selected, 2)}</td><td>${fmt(q.reference, 2)}</td><td>${q.difference > 0 ? "+" : ""}${fmt(q.difference, 2)}</td></tr>`).join("")}</tbody></table></div><p class="muted">${escape(pair.interpretation)}</p>`;
 }
+function insightsHtml(report: Report) {
+  const insights = report.selectedInsights;
+  if (!insights?.timing) return "";
+  const phase = insights.phases;
+  return `<h2>Response anatomy & meal-time sensitivity</h2>${phase ? `<p>First hour positive area: <strong>${fmt(phase.earlyIAuc)} mmol·min/L</strong>. Second hour: <strong>${fmt(phase.lateIAuc)} mmol·min/L</strong>. Second-hour share: ${phase.lateShare === null ? "undefined (zero total positive area)" : `${fmt(phase.lateShare)}%`}. At 60 min: ${fmt(phase.at60, 2)} mmol/L. Both partitions use the original pre-meal baseline; they do not identify digestion speed or metabolic health.</p>` : "<p>Partitioned areas withheld because the recorded response is ineligible.</p>"}<p>${escape(insights.timing.interpretation)}</p><div class="table-wrap"><table><thead><tr><th>Shift (min)</th><th>Hypothetical UTC start</th><th>Status / reason</th><th>Baseline (mmol/L)</th><th>Support (min)</th><th>Positive iAUC (mmol·min/L)</th><th>Area difference from recorded</th></tr></thead><tbody>${insights.timing.scenarios.map((s) => `<tr><td>${s.offsetMinutes === 0 ? "0 (recorded)" : s.offsetMinutes}</td><td>${escape(s.mealAt)}</td><td>${escape(s.status)}<br>${escape(s.reason)}</td><td>${fmt(s.baseline, 2)}</td><td>${fmt(s.supportMinutes, 0)}</td><td>${fmt(s.metrics?.iAuc)}</td><td>${fmt(s.areaDifference)}</td></tr>`).join("")}</tbody></table></div><p class="muted">Method ${escape(insights.method)} · <a href="https://github.com/Drjackxiaoyuchen/Symphony-AI/blob/main/docs/methods/meal-insights-v1.md">Methods and numerical validation</a>.</p>`;
+}
 export function mealResponseHtml(report: Report) {
   const ready = report.events.filter((e) => e.status === "ready"),
     selected = report.events.find(
@@ -121,6 +179,7 @@ export function mealResponseHtml(report: Report) {
  <div class="stats"><div class="stat"><strong>${report.events.length}</strong>Meals in scope</div><div class="stat"><strong>${ready.length}</strong>Response-ready</div><div class="stat"><strong>${report.events.filter((e) => e.meal.status === "eaten" && e.status !== "ready").length}</strong>Need review</div><div class="stat"><strong>${report.groups.filter((g) => g.n >= 2).length}</strong>Repeated recipes</div></div>
  ${selected ? `<h2>Selected meal: ${escape(selected.meal.name)}</h2><p class="muted">${escape(selected.meal.at)} · ${escape(selected.status)} · baseline median ${fmt(selected.baseline, 2)} mmol/L</p>${reportSvg(report)}<p>Positive 2h iAUC: <strong>${fmt(selected.metrics?.iAuc)} mmol·min/L</strong> · peak rise: ${fmt(selected.metrics?.peakRise, 2)} mmol/L · earliest peak: ${fmt(selected.metrics?.timeToPeak, 0)} min · 2h change: ${fmt(selected.metrics?.delta120, 2)} mmol/L.</p><p class="muted">${escape(selected.reason)}</p>` : ""}
  ${pairHtml(report)}
+ ${insightsHtml(report)}
  <h2>Repeat comparisons</h2><p class="muted">Exact declared recipe/portion matches. Ranges and quartiles describe these occasions; they are not confidence intervals or food rankings.</p><div class="table-wrap"><table><thead><tr><th>Recipe</th><th>Eligible repeats / days</th><th>Recorded carbs</th><th>Median iAUC</th><th>Observed range</th><th>25–75%</th></tr></thead><tbody>${report.groups.map((g) => `<tr><td>${escape(g.name)}</td><td>${g.n} / ${g.days}</td><td>${fmt(g.carbs, 0)} g</td><td>${fmt(g.median)} mmol·min/L</td><td>${g.n >= 2 ? `${fmt(g.min)}–${fmt(g.max)}` : "Single record"}</td><td>${g.n >= 3 ? `${fmt(g.q1)}–${fmt(g.q3)}` : "Insufficient repeats"}</td></tr>`).join("")}</tbody></table></div>
  <h2>All meals in scope</h2><div class="table-wrap"><table><thead><tr><th>Meal / UTC instant</th><th>Status / reason</th><th>iAUC (mmol·min/L)</th><th>Peak rise (mmol/L)</th><th>Peak time (min)</th><th>Support</th></tr></thead><tbody>${report.events.map((e) => `<tr><td>${escape(e.meal.name)}<br><span class="muted">${escape(e.meal.at)}</span></td><td>${escape(e.status)}<br><span class="muted">${escape(e.reason)}</span></td><td>${fmt(e.metrics?.iAuc)}</td><td>${fmt(e.metrics?.peakRise, 2)}</td><td>${fmt(e.metrics?.timeToPeak, 0)}</td><td>${fmt(e.coverage, 0)}%</td></tr>`).join("")}</tbody></table></div>
  <h2>Method & limitations</h2><p>Positive area of the piecewise-linear 0–120 min curve above the observed pre-meal median (−30 to &lt;0 min), split exactly at baseline crossings. Full window support with adjacent sample gaps ≤15 min is required. Baseline samples and intake-separation gates are described in the analysis JSON. No long-gap repair, forecasting or glycaemic-index calculation.</p><ul>${report.limitations.map((l) => `<li>${escape(l)}</li>`).join("")}</ul><p class="muted">Source: ${escape(report.source.sourceFile || "Saved CGM")} · normalized values in mmol/L. Source projection hash: <span class="break">${escape(report.inputSha256)}</span>. The JSON export includes full inputs for reproduction; this readable report follows the recorded filters.</p><footer>Method ${escape(report.method)} · ${escape(report.format)}<br>References: <a href="https://doi.org/10.1079/NRR2005100">Brouns et al., positive-area methodology</a>; <a href="https://github.com/irinagain/iglu/tree/f4151a786cbd2ad67e06bee21e7177301a87dc11">iglu source</a>; <a href="https://arxiv.org/abs/2604.13141v1">Tozzi preprint (baseline sensitivity; findings not reproduced)</a>.</footer>

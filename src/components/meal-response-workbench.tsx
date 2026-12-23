@@ -56,9 +56,12 @@ import { mealResponseExample } from "@/data/meal-response-example";
 import { downloadFile } from "@/lib/download";
 import { toCsv } from "@/lib/tabular";
 import GlucoseDetails from "./glucose-details";
+import FoodResponseAtlas from "./food-response-atlas";
+import MealResponseInsights from "./meal-response-insights";
 import {
   mealResponseHtml,
   mealResponseReportCsvRows,
+  mealTimingReportCsvRows,
 } from "@/lib/meal-response-report";
 import styles from "./meal-response-workbench.module.css";
 const PublicMealStudy = dynamic(() => import("./public-meal-study"), {
@@ -579,7 +582,9 @@ export default function MealResponseWorkbench() {
   const [modeChoice, setModeChoice] = useState<
       "personal" | "example" | "study" | null
     >(null),
-    [view, setView] = useState<"responses" | "daily" | "report">("responses"),
+    [view, setView] = useState<"atlas" | "responses" | "daily" | "report">(
+      "atlas",
+    ),
     [selectedId, setSelectedId] = useState(""),
     [referenceId, setReferenceId] = useState(""),
     [search, setSearch] = useState(""),
@@ -678,8 +683,17 @@ export default function MealResponseWorkbench() {
     setDate("all");
     setSearch("");
     setStatus("eaten");
-    setView("responses");
+    setView("atlas");
     setExportError("");
+  }
+  function selectAtlasMeal(id: string) {
+    setSelectedId(id);
+    if (window.matchMedia("(max-width: 1100px)").matches)
+      requestAnimationFrame(() =>
+        document
+          .getElementById("food-selected-response")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      );
   }
   function applyZone() {
     try {
@@ -692,7 +706,7 @@ export default function MealResponseWorkbench() {
       setZoneError(messageOf(e));
     }
   }
-  async function exportReport(kind: "json" | "html" | "csv") {
+  async function exportReport(kind: "json" | "html" | "csv" | "timing") {
     if (!analyzed.model) return;
     setBusy(true);
     setExportError("");
@@ -710,15 +724,19 @@ export default function MealResponseWorkbench() {
         source,
       );
       downloadFile(
-        `symphony-meal-response.${kind}`,
+        kind === "timing"
+          ? "symphony-meal-time-sensitivity.csv"
+          : `symphony-meal-response.${kind}`,
         kind === "json"
           ? JSON.stringify(report, null, 2)
-          : kind === "csv"
-            ? toCsv(mealResponseReportCsvRows(report))
-            : mealResponseHtml(report),
+          : kind === "timing"
+            ? toCsv(mealTimingReportCsvRows(report))
+            : kind === "csv"
+              ? toCsv(mealResponseReportCsvRows(report))
+              : mealResponseHtml(report),
         kind === "json"
           ? "application/json"
-          : kind === "csv"
+          : kind === "csv" || kind === "timing"
             ? "text/csv"
             : "text/html",
       );
@@ -766,6 +784,13 @@ export default function MealResponseWorkbench() {
     <div className="flex flex-wrap gap-2 no-print">
       <button
         className={actionClass}
+        disabled={!active || pending || busy}
+        onClick={() => exportReport("timing")}
+      >
+        Timing cases CSV
+      </button>
+      <button
+        className={actionClass}
         disabled={!visible.length || pending || busy}
         onClick={() => exportReport("csv")}
       >
@@ -798,10 +823,11 @@ export default function MealResponseWorkbench() {
                 <Utensils size={14} /> Glucose × food
               </p>
               <h2 className="font-serif text-[27px] sm:text-[34px] leading-[1.16] tracking-tight text-stone-800 mt-3">
-                Your meals, in glucose.
+                A clearer picture of every meal.
               </h2>
               <p className="text-caption text-stone-500 mt-3 max-w-xl">
-                Two-hour curves, repeat comparisons and a report you can use.
+                Explore your food and glucose together. Inspect each response,
+                compare repeated meals, and see how timing changes the analysis.
               </p>
             </div>
             <div className="flex flex-wrap gap-2 no-print">
@@ -881,10 +907,11 @@ export default function MealResponseWorkbench() {
         <div
           role="group"
           aria-label="Workbench view"
-          className="inline-flex gap-1 p-1 border border-cream-300 bg-cream-100 rounded-xl"
+          className="inline-flex flex-wrap gap-1 p-1 border border-cream-300 bg-cream-100 rounded-xl"
         >
           {(
             [
+              ["atlas", "Food overview"],
               ["responses", "Meal responses"],
               ["daily", "Daily glucose"],
               ["report", "Report preview"],
@@ -1004,7 +1031,127 @@ export default function MealResponseWorkbench() {
         </Card>
       ) : (
         <>
-          {view === "report" ? (
+          {view === "atlas" ? (
+            <>
+              <div className={styles.overviewGrid}>
+                <FoodResponseAtlas
+                  events={visible}
+                  selectedId={active?.meal.id ?? ""}
+                  timeZone={zone}
+                  onSelect={selectAtlasMeal}
+                />
+                {active && (
+                  <Card className={`!p-4 sm:!p-5 ${styles.anchor}`}>
+                    <span
+                      id="food-selected-response"
+                      className={`${styles.anchor} block`}
+                    />
+                    <p className="text-micro uppercase tracking-widest text-copper-700">
+                      {example ? "Simulated occasion" : "Selected occasion"}
+                    </p>
+                    <div className="flex flex-wrap justify-between gap-2 mt-1">
+                      <h3 className="font-serif text-[25px]">
+                        {active.meal.name}
+                      </h3>
+                      <span
+                        className={`self-start rounded-full px-2 py-1 text-micro ${active.status === "ready" ? "text-sage-dark bg-sage-light" : "text-amber-dark bg-amber-light"}`}
+                      >
+                        {statusLabel(active)}
+                      </span>
+                    </div>
+                    <p className="text-micro text-stone-500 mt-1">
+                      {clock.day(active.meal.at)} · {clock.time(active.meal.at)}{" "}
+                      · {zone}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mt-4">
+                      {[
+                        ["Carbs", active.nutrients.carbs],
+                        ["Protein", active.nutrients.protein],
+                        ["Fat", active.nutrients.fat],
+                      ].map(([label, value]) => (
+                        <span
+                          key={label}
+                          className="text-micro bg-cream-100 rounded-lg px-3 py-2 text-stone-600"
+                        >
+                          {label}{" "}
+                          <strong className="font-medium">
+                            {Number(value).toFixed(0)} g
+                          </strong>
+                        </span>
+                      ))}
+                    </div>
+                    <div className={styles.overviewMetrics}>
+                      <Metric
+                        label="Positive iAUC · 2h"
+                        value={number(active.metrics?.iAuc, 0)}
+                        unit="mmol·min/L"
+                      />
+                      <Metric
+                        label="Peak rise"
+                        value={signed(active.metrics?.peakRise)}
+                        unit="mmol/L above baseline"
+                      />
+                    </div>
+                    <p className="text-micro text-stone-500 mt-4">
+                      Change from own pre-meal baseline · mmol/L
+                    </p>
+                    <ResponseCurve
+                      event={active}
+                      peers={peers}
+                      incremental={active.baseline !== null}
+                      overlay={true}
+                    />
+                    <p className="text-micro text-stone-500">
+                      Solid: selected occasion · dashed: repeat median when
+                      available. Dots mark sensor samples; the band is the
+                      observed 25–75% range with ≥3 repeats.
+                    </p>
+                    {active.status !== "ready" && (
+                      <p className="text-caption text-stone-600 bg-amber-light rounded-xl p-3 mt-3">
+                        {active.reason}
+                      </p>
+                    )}
+                    <div className="flex flex-wrap gap-2 mt-4">
+                      <button
+                        className={primaryClass}
+                        onClick={() => setView("responses")}
+                      >
+                        Inspect full response <ArrowUpRight size={13} />
+                      </button>
+                      <button
+                        className={actionClass}
+                        onClick={() => setView("report")}
+                      >
+                        Report preview
+                      </button>
+                      <a
+                        href="#food-response-atlas"
+                        className={`${actionClass} xl:hidden`}
+                      >
+                        Back to food atlas ↑
+                      </a>
+                    </div>
+                  </Card>
+                )}
+              </div>
+              {active && analyzed.model && (
+                <MealResponseInsights
+                  analysis={analyzed.model}
+                  event={active}
+                  mealName={active.meal.name}
+                />
+              )}
+              <Card>
+                <div className="flex flex-wrap justify-between gap-3 items-center">
+                  <p className="text-caption text-stone-500">
+                    Export every meal in this view, including held outcomes,
+                    with full method and source context.
+                  </p>
+                  {exportBar}
+                </div>
+              </Card>
+            </>
+          ) : view === "report" ? (
             <Card className={styles.reportDocument}>
               <div className="flex flex-wrap gap-3 justify-between items-start">
                 <div>
@@ -1059,6 +1206,15 @@ export default function MealResponseWorkbench() {
               <div className="mt-5">
                 <RepeatCards groups={groups} />
               </div>
+              {active && analyzed.model && (
+                <div className="mt-5">
+                  <MealResponseInsights
+                    analysis={analyzed.model}
+                    event={active}
+                    mealName={active.meal.name}
+                  />
+                </div>
+              )}
               <div
                 className="overflow-x-auto mt-6 border border-cream-300 rounded-xl"
                 tabIndex={0}
@@ -1428,6 +1584,13 @@ export default function MealResponseWorkbench() {
                     activity and sensor error. These comparisons describe your
                     records and do not isolate the effect of a food.
                   </p>
+                  {active && analyzed.model && (
+                    <MealResponseInsights
+                      analysis={analyzed.model}
+                      event={active}
+                      mealName={active.meal.name}
+                    />
+                  )}
                 </div>
               </div>
               <Card>

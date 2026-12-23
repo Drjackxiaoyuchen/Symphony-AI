@@ -6,6 +6,18 @@ Symphony AI is a local personal health workspace for glucose, laboratory results
 
 Personal measurements and illustrative results have distinct labels. The daily-record modules work with saved personal data. Remaining research sections are labeled demonstrations; their scores, risk estimates and recommendations are not validated personal results.
 
+## Glucose × food: a connected analysis workspace — 2026-12-23
+
+Open **Glucose & Diet → Food overview**. Select a recipe or a point on the nutrient/response atlas to inspect its own curve, recorded nutrients and repeated-meal context. Switch carbohydrate/protein/fat and positive area/peak rise. My records, simulated examples and public research records stay separate.
+
+![Symphony AI glucose and food workspace — proposed UI, simulated example](docs/screenshots/symphony-food-overview-2026-12-23.png)
+
+**Response anatomy** splits positive area into the first and second hour and recomputes the selected meal at **−15, −5, 0, +5 and +15 minutes**, exposing held/missing/overlap outcomes. This works on personal/example inputs and the public study browser. Export a readable HTML report, scoped meal CSV, timing-case CSV or full-input JSON. These are descriptive sensitivity cases, not confidence bounds, food health scores, true meal-time estimates or sensor-lag corrections.
+
+[Methods, sources and validation](docs/methods/meal-insights-v1.md) · [mobile preview](docs/screenshots/symphony-food-mobile-2026-12-23.png) · [analysis detail](docs/screenshots/symphony-food-insights-2026-12-23.png) · [readable simulated report](docs/examples/meal-insights-synthetic.html).
+
+Independent rational arithmetic checks **105 synthetic + 120 public-projection timing outcomes**, including eligible phase areas. Clinical efficacy and causal nutrition effects are not established. Existing public data attribution/clock limits remain intact. This incremental UI is published for your review; visual acceptance is not presumed.
+
 ## Review historical conditions and read the evidence report — 2026-12-22
 
 **Genome Tracker → Try historical condition IDs** now takes an old MedGen query through official replacement review to a condition-specific source result, keeping the original ID intact. For the public RAB18 example, **CN078925 → C3280203** leads to the exact RCV source assertion only after review. Batch filters show remaining reviews and unresolved queries; the main classification appears first, with applied history expandable below it.
