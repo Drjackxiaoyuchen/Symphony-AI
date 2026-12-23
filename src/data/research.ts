@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-12-22";
+export const RESEARCH_DATE = "2026-12-23";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -10,6 +10,29 @@ export type ResearchSource = {
   reviewedAt?: string; // Original sources: 2026-11-16; newer reviews override this.
 };
 export const RESEARCH_SOURCES: ResearchSource[] = [
+  {
+    id: "vcf-site-spec",
+    title: "GA4GH / samtools hts-specs — VCF site fields",
+    kind: "Repository",
+    reviewedAt: "2026-12-23",
+    url: "https://github.com/samtools/hts-specs/blob/510c107ba89aa13113818c9e4fa3071283cb7f7b/VCFv4.3.tex",
+    learning:
+      "Keep site fields distinct from sample genotypes; retain 1-based coordinates, explicit assembly, PASS versus unassessed filters, and unsupported variant forms without decomposing them.",
+    boundary:
+      "Specification shared-site-field subset independently implemented; no repository code/test files, model weights or paper figures copied. A blanket root license was not found; no source package or licensed code is incorporated. Not a complete VCF/genotype validator or clinical-quality model.",
+  },
+  {
+    id: "clinvar-coverage-release",
+    title: "NCBI ClinVar — expanded December 2026 source footprint",
+    kind: "Documentation",
+    reviewedAt: "2026-12-23",
+    url: "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/ClinVarVCVRelease_2026-12.xml.gz",
+    learning:
+      "Use exact allele/RCV source contexts and independent raw-XML expectations to make additional VCF sites inspectable, including different classes for different MSH6 alleles under the same condition.",
+    boundary:
+      "Pinned first 16 MiB, not full/latest ClinVar: 17,766 complete archives, 3,458 primary SNVs / 3,862 RCVs; 7,727 raw-XML contexts agree. Original 175 records retained unchanged. NCBI reuse terms/attribution preserved. Numerical source reproduction is not clinical accuracy; no authoritative old RCV/VCV reconciliation is introduced.",
+  },
+
   {
     id: "clinvar-condition-history",
     title: "NCBI ClinVar — official phenotype identifier history",
@@ -743,7 +766,7 @@ export const SECTION_GUIDES: SectionGuide[] = [
     group: "Genetics",
     mode: "evidence",
     inputs:
-      "Local forward-genomic SNV query CSV or saved manual notebook queries, explicit build, MedGen condition and optional RCV version",
+      "Bounded plain-text VCF site projection, local query CSV or saved notebook queries, declared build, exact MedGen condition and optional RCV version",
     pipeline: [
       "Match exact primary-chromosome build, coordinate and REF/ALT to the bounded pinned source",
       "Review recorded historical condition-ID replacements as of the pinned release, retaining original inputs and unresolved/version/conflict context",
@@ -752,9 +775,11 @@ export const SECTION_GUIDES: SectionGuide[] = [
     output:
       "Condition-specific source cards, historical-ID review queue, original/reviewed conditions, readable report preview/HTML, CSV and complete-source reproducible JSON; separate notebook histories/backups",
     current:
-      "Local source-matching workbench over a bounded official monthly subset (175 SNVs / 193 RCVs), with 380 raw-XML cases. Official phenotype history adds explicitly reviewed replacements, validated against all 40,229 recorded old IDs and 132 source-context cases. Readable reports keep unresolved rows and original/reviewed IDs visible. This is source lookup, not personal carriage/risk or independent FASTA equality; the separate manual notebook is preserved.",
+      "VCF site-to-condition workbench over an expanded bounded official monthly prefix (3,458 SNVs / 3,862 RCVs), with 7,727 raw-XML cases and the original 380 contexts retained. All VCF rows remain visible; non-PASS/unsupported forms are withheld and sample columns are excluded. Gene/condition/accession browsing is paginated. Official phenotype history adds explicitly reviewed replacements, validated against all 40,229 recorded old IDs and 132 source-context cases. Readable reports keep unresolved rows and original/reviewed IDs visible. This is source lookup, not personal carriage/risk or independent FASTA equality; the separate manual notebook is preserved.",
     next: "Continue the source-annotation milestone: expand independently evaluated allele coverage and add authoritative merged/deleted RCV/VCV reconciliation. Phenotype-ID replacements do not clear that separate accession gate; arbitrary condition aliases and personal carriage/risk remain unimplemented.",
     sources: [
+      "vcf-site-spec",
+      "clinvar-coverage-release",
       "clinvar-condition-history",
       "clinvar-pinned-release",
       "clinvar-rcv-projection",

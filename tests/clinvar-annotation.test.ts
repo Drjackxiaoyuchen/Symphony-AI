@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import reference from "../docs/validation/clinvar-annotation-reference-2026-12-22.json";
+import baseline from "../src/data/clinvar-release-subset.json";
 import {
   CLINVAR_SUBSET as source,
   parseAnnotationCsv,
@@ -21,11 +22,12 @@ const analyze = (overrides: Partial<AnnotationInput> = {}) =>
     parseAnnotationCsv(queriesToCsv([{ ...q, ...overrides }])),
   )[0];
 test("380 build/RCV contexts reproduce the independent original-XML oracle, including unresolved conditions", () => {
-  assert.equal(source.source.completeArchivesInPrefix, 1040);
-  assert.equal(source.records.length, 175);
+  assert.equal(source.source.completeArchivesInPrefix, 17766);
+  assert.equal(source.records.length, 3458);
+  assert.deepEqual(source.records.slice(0, baseline.records.length), baseline.records);
   assert.equal(
     source.records.reduce((n, r) => n + r.rcvs.length, 0),
-    193,
+    3862,
   );
   assert.equal(reference.cases.length, 380);
   let matched = 0;

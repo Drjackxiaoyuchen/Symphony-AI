@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Symphony AI · Variant evidence report</title>
+    <meta name="generator" content="symphony-clinvar-annotation-v3"><style>
+    *{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#332f2c;font:15px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:1000px;margin:auto;padding:32px 24px}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.2}h1{font-size:38px;margin:12px 0}h2{font-size:27px;margin:12px 0}h3{font-size:25px;margin:12px 0}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#92552f}article{background:white;border:1px solid #e7dfd2;border-radius:16px;padding:24px;margin:20px 0;break-inside:avoid}.assertion{background:#faf7f0;border-left:3px solid #ad7950;padding:16px;margin-top:20px}a,summary{color:#92552f}dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}dt{font-size:12px;color:#6c625b}dd{margin:4px 0;font-family:monospace}details{font-size:13px;margin-top:16px}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0}.summary div{padding:14px;background:white;border:1px solid #e7dfd2;border-radius:12px}.summary b{display:block;font:28px Georgia,serif}.summary span{font-size:12px;color:#6c625b}.limit{font-size:13px;color:#6c625b}li{margin:6px 0}@media(max-width:600px){main{padding:22px 14px}h1{font-size:31px}article{padding:18px}.summary{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr}}@media print{body{background:white}main{padding:0}article{border-radius:0}a{color:inherit}.summary div{background:white}}
+    </style></head><body><main><p class="eyebrow">Symphony AI / Genome Tracker</p><h1>Variant × condition evidence</h1>
+    <p>Public constructed VCF sites: invented QUAL/FILTER values and deliberate held/invalid records. Three explicit source-condition selections; not patient findings.</p><p class="limit">Prepared 2026-12-23T17:00:00Z · symphony-clinvar-annotation-v3</p>
+    <p class="limit">VCFv4.3 site projection · declared GRCh38 · 0 sample column(s) excluded. Genotype, carriage and germline origin are not assessed. INFO annotations do not supply source classifications. PASS is a supplied label, not verified quality.</p><details><summary>Inspect the eight-field VCF projection</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">##fileformat=VCFv4.3
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chr2	47791125	public-01	t	a	60	PASS	.
+chr2	47803454	public-02	G	T	60	PASS	.
+chr7	6003794	public-03	T	C	60	PASS	.
+chr2	47791125	public-held	T	A	5	q10	.
+chr2	47791125	public-unassessed	T	A	.	.	.
+chr2	47791125	public-multiallelic	T	A,G	60	PASS	.
+chr2	47791125	public-wrong-ref	G	A	60	PASS	.
+chr2	1	public-uncovered	A	G	60	PASS	.
+chr2	0	public-invalid-position	T	A	60	PASS	.</pre></details>
+    <div class="summary"><div><b>9</b><span>query rows</span></div><div><b>3</b><span>source matched</span></div><div><b>6</b><span>unresolved / review</span></div><div><b>0</b><span>reviewed replacements used</span></div></div>
+    <p class="limit">These are source assertions, not a personal genotype, diagnosis, risk prediction, independent reclassification or prescribing result. Uncovered does not mean benign. Review stars describe source review, not probability of disease.</p>
+    <article>
+    <p class="eyebrow">Input row 5 · Source matched</p>
+    <h2>2:47791125 T → A</h2>
+    <p>GRCh38 · requested RCV: RCV000074993.4</p>
+    <p class="limit">VCF line 5 · ID public-01 · FILTER PASS · QUAL 60. Naming/case changes: chr2 → 2; t → T; a → A.</p>
+    <dl><div><dt>Selected query condition</dt><dd>MedGen:C4552100</dd></div>
+    <div><dt>Condition used for classification</dt><dd>MedGen:C4552100</dd></div></dl>
+    <p>Exact build, primary chromosome coordinate, forward REF/ALT and explicit condition ID match. Classifications below are ClinVar source assertions, not a personal diagnosis or independent reclassification.</p>
+    <section class="assertion"><p class="eyebrow">ClinVar source assertion · MSH6</p>
+      <h3>Pathogenic</h3>
+      <p>Lynch syndrome</p>
+      <p>RCV000074993.4 · VCV000089524.2</p>
+      <p>Review: reviewed by expert panel (3 / 4 stars). Evaluated: 2013-09-05.</p>
+      <a href="https://www.ncbi.nlm.nih.gov/clinvar/RCV000074993.4/" target="_blank" rel="noreferrer">Inspect source record</a></section>
+
+    </article><article>
+    <p class="eyebrow">Input row 6 · Source matched</p>
+    <h2>2:47803454 G → T</h2>
+    <p>GRCh38 · requested RCV: RCV000074819.4</p>
+    <p class="limit">VCF line 6 · ID public-02 · FILTER PASS · QUAL 60. Naming/case changes: chr2 → 2.</p>
+    <dl><div><dt>Selected query condition</dt><dd>MedGen:C4552100</dd></div>
+    <div><dt>Condition used for classification</dt><dd>MedGen:C4552100</dd></div></dl>
+    <p>Exact build, primary chromosome coordinate, forward REF/ALT and explicit condition ID match. Classifications below are ClinVar source assertions, not a personal diagnosis or independent reclassification.</p>
+    <section class="assertion"><p class="eyebrow">ClinVar source assertion · MSH6</p>
+      <h3>Likely benign</h3>
+      <p>Lynch syndrome</p>
+      <p>RCV000074819.4 · VCV000089354.2</p>
+      <p>Review: reviewed by expert panel (3 / 4 stars). Evaluated: 2013-09-05.</p>
+      <a href="https://www.ncbi.nlm.nih.gov/clinvar/RCV000074819.4/" target="_blank" rel="noreferrer">Inspect source record</a></section>
+
+    </article><article>
+    <p class="eyebrow">Input row 7 · Source matched</p>
+    <h2>7:6003794 T → C</h2>
+    <p>GRCh38 · requested RCV: RCV000076861.3</p>
+    <p class="limit">VCF line 7 · ID public-03 · FILTER PASS · QUAL 60. Naming/case changes: chr7 → 7.</p>
+    <dl><div><dt>Selected query condition</dt><dd>MedGen:C4552100</dd></div>
+    <div><dt>Condition used for classification</dt><dd>MedGen:C4552100</dd></div></dl>
+    <p>Exact build, primary chromosome coordinate, forward REF/ALT and explicit condition ID match. Classifications below are ClinVar source assertions, not a personal diagnosis or independent reclassification.</p>
+    <section class="assertion"><p class="eyebrow">ClinVar source assertion · PMS2</p>
+      <h3>Likely pathogenic</h3>
+      <p>Lynch syndrome</p>
+      <p>RCV000076861.3 · VCV000091345.2</p>
+      <p>Review: reviewed by expert panel (3 / 4 stars). Evaluated: 2019-06-21.</p>
+      <a href="https://www.ncbi.nlm.nih.gov/clinvar/RCV000076861.3/" target="_blank" rel="noreferrer">Inspect source record</a></section>
+
+    </article><article>
+    <p class="eyebrow">Input row 8 · Unresolved · no classification assigned</p>
+    <h2>2:47791125 T → A</h2>
+    <p>GRCh38 · requested RCV: not specified</p>
+    <p class="limit">VCF line 8 · ID public-held · FILTER q10 · QUAL 5. Naming/case changes: chr2 → 2.</p>
+    <dl><div><dt>Selected query condition</dt><dd>not chosen</dd></div>
+    <div><dt>Condition used for classification</dt><dd>None assigned</dd></div></dl>
+    <p>VCF FILTER q10 did not pass. This record is withheld from source assignment.</p>
+
+
+    </article><article>
+    <p class="eyebrow">Input row 9 · Unresolved · no classification assigned</p>
+    <h2>2:47791125 T → A</h2>
+    <p>GRCh38 · requested RCV: not specified</p>
+    <p class="limit">VCF line 9 · ID public-unassessed · FILTER . · QUAL .. Naming/case changes: chr2 → 2.</p>
+    <dl><div><dt>Selected query condition</dt><dd>not chosen</dd></div>
+    <div><dt>Condition used for classification</dt><dd>None assigned</dd></div></dl>
+    <p>VCF filters were not assessed (FILTER &#39;.&#39;). This record is withheld; changing the label is not a quality assessment.</p>
+
+
+    </article><article>
+    <p class="eyebrow">Input row 10 · Unresolved · no classification assigned</p>
+    <h2>2:47791125 T → A,G</h2>
+    <p>GRCh38 · requested RCV: not specified</p>
+    <p class="limit">VCF line 10 · ID public-multiallelic · FILTER PASS · QUAL 60. Naming/case changes: chr2 → 2.</p>
+    <dl><div><dt>Selected query condition</dt><dd>not chosen</dd></div>
+    <div><dt>Condition used for classification</dt><dd>None assigned</dd></div></dl>
+    <p>This VCF record has an unsupported indel, ambiguous, multiallelic, symbolic or no-ALT form. No decomposition, strand correction or annotation was applied.</p>
+
+
+    </article><article>
+    <p class="eyebrow">Input row 11 · Unresolved · no classification assigned</p>
+    <h2>2:47791125 G → A</h2>
+    <p>GRCh38 · requested RCV: not specified</p>
+    <p class="limit">VCF line 11 · ID public-wrong-ref · FILTER PASS · QUAL 60. Naming/case changes: chr2 → 2.</p>
+    <dl><div><dt>Selected query condition</dt><dd>not chosen</dd></div>
+    <div><dt>Condition used for classification</dt><dd>None assigned</dd></div></dl>
+    <p>Input REF differs from the source at this build/coordinate (source REF: T). Review the assembly and forward strand; no correction was applied.</p>
+
+
+    </article><article>
+    <p class="eyebrow">Input row 12 · Unresolved · no classification assigned</p>
+    <h2>2:1 A → G</h2>
+    <p>GRCh38 · requested RCV: not specified</p>
+    <p class="limit">VCF line 12 · ID public-uncovered · FILTER PASS · QUAL 60. Naming/case changes: chr2 → 2.</p>
+    <dl><div><dt>Selected query condition</dt><dd>not chosen</dd></div>
+    <div><dt>Condition used for classification</dt><dd>None assigned</dd></div></dl>
+    <p>This coordinate is not represented in the bounded source subset. No conclusion about ClinVar absence or benignity is possible.</p>
+
+
+    </article><article>
+    <p class="eyebrow">Input row 13 · Unresolved · no classification assigned</p>
+    <h2>2:0 T → A</h2>
+    <p>GRCh38 · requested RCV: not specified</p>
+    <p class="limit">VCF line 13 · ID public-invalid-position · FILTER PASS · QUAL 60. Naming/case changes: chr2 → 2.</p>
+    <dl><div><dt>Selected query condition</dt><dd>not chosen</dd></div>
+    <div><dt>Condition used for classification</dt><dd>None assigned</dd></div></dl>
+    <p>Position must be a 1-based integer within this assembly&#39;s chromosome length.</p>
+
+
+    </article>
+    <details><summary>Sources, coverage and reproducibility</summary><p>Contains information from NCBI ClinVar and contributing submitters. Bounded 3458-SNV / 3862-RCV subset, not full/latest ClinVar. ClinVarVCVRelease_2026-12.xml.gz; XML date 2026-11-29.</p>
+    <p>Source prefix SHA-256: 52df61615813b3e77b7d1a96dbda6e76f3f5eb60cffb4d2f284328e298f5f5c6</p><p>Official phenotype history: clinvar-concept-history-2026-12-22; raw SHA-256 609cbcc75ccbfa71c64614b541d68309f1191c78b4299e79e3da4a0479a5301a; actions after 2026-11-29 excluded. No RCV/VCV accession replacement or clinical equivalence is inferred.</p>
+    <p>The separate reproducible JSON contains input rows, explicit choices, complete bounded source snapshots and results. This readable report is an inspection view, not a substitute for those source snapshots.</p>
+    <a href="https://ftp.ncbi.nlm.nih.gov/pub/clinvar/ConceptID_history.txt">Official condition history (live file)</a> · <a href="https://www.ncbi.nlm.nih.gov/clinvar/docs/submission_get_started/">Data sharing terms</a></details>
+    </main></body></html>

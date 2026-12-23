@@ -1,0 +1,9 @@
+# Expanded NCBI ClinVar source footprint
+
+Contains information from NCBI ClinVar and contributing submitters. [ClinVar data-sharing terms](https://www.ncbi.nlm.nih.gov/clinvar/docs/submission_get_started/) permit released classification data to be used freely; [NCBI policies](https://www.ncbi.nlm.nih.gov/home/about/policies/) apply. Attribution and accession links remain present; no endorsement is implied.
+
+Source: [ClinVarVCVRelease_2026-12.xml.gz](https://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/ClinVarVCVRelease_2026-12.xml.gz), accessed **2026-12-23 UTC**. Internal XML date **2026-11-29**. HTTP 206 bytes **0–16777215** of **6,092,987,831**. Complete prefix SHA-256: `52df61615813b3e77b7d1a96dbda6e76f3f5eb60cffb4d2f284328e298f5f5c6`. The entire archive and gzip footer were not downloaded/verified.
+
+All 17,766 complete VariationArchive elements in this fixed byte prefix were considered. The projection retains **3,458** supported primary-chromosome SNVs and their **3,862** RCV contexts; **14,308** lack a supported primary SNV mapping. The partial trailing record is excluded. No outcome-based selection occurred. The original 175-record source pack is retained unchanged and remains a prefix of the expanded record list. Fixed-prefix selection is not representative clinical sampling, full/latest ClinVar or whole-genome coverage.
+
+Only source allele mappings, genes/titles, condition/classification/review/evaluation fields and complete-record hashes are projected. Patient observations, SCV narratives, individual genotypes and paper figures/text are not redistributed. Reproduce with `scripts/benchmarks/clinvar-release-coverage.py`; independent expectations come from original bytes via `scripts/benchmarks/clinvar-coverage-reference.py`. All inspected archives have current status; this does not supply authoritative old RCV/VCV replacement/deletion evidence. The existing unresolved-accession behavior is preserved.

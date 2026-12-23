@@ -1,8 +1,12 @@
 # Symphony AI: research-informed development
 
-Library updated: **2026-12-22**. Individual source review dates are retained below.
+Library updated: **2026-12-23**. Individual source review dates are retained below.
 
 This pass reviews all 18 original sections. It adopts interface and data-quality patterns while keeping unimplemented integrations and clinical interpretation explicitly separate from imported observations. The catalog behind the app and this document is `src/data/research.ts`; regenerate this document with `npm run docs:research`.
+
+## Active Genome workflow — increment 3, 2026-12-23
+
+[VCF site analysis](methods/clinvar-vcf-sites-v1.md) now turns a bounded pasted/opened site list into row eligibility, exact source-condition choices and complete native/HTML/CSV/JSON reports. The expanded pinned monthly prefix adds useful MSH6/PMS2 source cases (3,458 primary SNVs / 3,862 RCVs). All 7,727 independent raw-XML contexts agree; the original 175 records and old reference cases remain intact. Sample columns are excluded, INFO is not a source classification, and held rows stay held after other condition choices. No genotype/carriage or clinical accuracy is established. The same visual scheme gains VCF input, source-condition filters and paginated gene/condition/accession browsing. Authoritative old RCV/VCV reconciliation remains the next unfinished Genome capability; visual acceptance and PR #12's separate file gate remain pending.
 
 ## Active Genome workflow — increment 2, 2026-12-22
 
@@ -192,17 +196,17 @@ Route: `/records`.
 
 Route: `/annotations`.
 
-**Inputs:** Local forward-genomic SNV query CSV or saved notebook queries, explicit GRCh37/38, submitted MedGen condition, optional RCV version and explicit reviewed replacement choice.
+**Inputs:** Bounded plain-text VCF site projection, local query CSV or saved notebook queries; declared GRCh37/38, exact condition and optional RCV version.
 
-**Method:** Exact allele/RCV match → review an official dated phenotype-ID replacement when needed → preserve unresolved/classification/review context → inspect readable report and reproducible outputs.
+**Method:** Preserve row eligibility → exact allele/source context → explicit condition/replacement review → readable report and reproducible source outputs.
 
-**Output:** Historical-ID review queue, original/choice/effective conditions, source classification cards, batch filters, readable report preview/HTML, CSV and complete-source JSON; separate manual notebook preserved.
+**Output:** VCF site/gate inspection, complete outcomes, exact source cards, native/HTML report, CSV and complete-source JSON; paginated gene/condition/accession browser and separate notebook.
 
-**Current:** Bounded 175-SNV / 193-RCV source workbench plus pinned phenotype-ID history. All 380 raw-XML cases, 40,229 raw-TSV old-ID outcomes and 132 historical-condition source-context cases agree with independent expectations. Matching source assertions is not personal carriage, clinical risk or independent FASTA verification. See [bounded source method](methods/clinvar-annotation-v1.md) and [reviewed historical conditions](methods/clinvar-condition-history-v1.md).
+**Current:** 3,458 primary SNVs / 3,862 RCVs in a bounded official monthly prefix; all 7,727 independent raw-XML contexts agree, preserving the original reference cases. VCF source normalization, retained held/invalid rows, build conflicts, ignored sample fields and INFO noninterpretation are tested. This is source lookup for listed ALT sites, not sample genotype/carriage or clinical risk. See [method and sources](methods/clinvar-vcf-sites-v1.md).
 
-**Next:** Expand independently evaluated allele coverage and obtain authoritative RCV/VCV replacement/deletion evidence. Phenotype-ID history does not resolve old accessions. Arbitrary aliases and personal risk remain unimplemented.
+**Next:** Authoritative RCV/VCV replacement/deletion handling and justified source coverage. Phenotype history is not accession reconciliation.
 
-**References:** [Official condition history](https://ftp.ncbi.nlm.nih.gov/pub/clinvar/ConceptID_history.txt), [official history README](https://ftp.ncbi.nlm.nih.gov/pub/clinvar/README.txt), [ClinVar identifiers](https://www.ncbi.nlm.nih.gov/clinvar/docs/identifiers/), [data-sharing terms](https://www.ncbi.nlm.nih.gov/clinvar/docs/submission_get_started/).
+**References:** [Pinned official release](https://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/ClinVarVCVRelease_2026-12.xml.gz), [pinned VCF specification](https://github.com/samtools/hts-specs/blob/510c107ba89aa13113818c9e4fa3071283cb7f7b/VCFv4.3.tex), [ClinVar sharing terms](https://www.ncbi.nlm.nih.gov/clinvar/docs/submission_get_started/).
 
 ### Medicine Checker
 

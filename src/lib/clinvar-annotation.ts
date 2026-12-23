@@ -1,4 +1,4 @@
-import rawSubset from "../data/clinvar-release-subset.json";
+import rawSubset from "../data/clinvar-release-coverage.json";
 import chromosomes from "../data/reference-chromosomes.json";
 import { parseTable } from "./tabular";
 import { projectionDigest } from "./record-ownership";
@@ -8,7 +8,7 @@ import {
   type ConditionHistory,
 } from "./condition-history";
 
-export const CLINVAR_METHOD = "symphony-clinvar-annotation-v2";
+export const CLINVAR_METHOD = "symphony-clinvar-annotation-v3";
 export type ClinvarConditionRecord = {
   accession: string;
   conditions: { db: string | null; id: string | null; name: string }[];
@@ -55,6 +55,17 @@ export type AnnotationRow = {
   row: number;
   input: AnnotationInput;
   error: string | null;
+  inputGate?: "held";
+  vcf?: { line: number; columns: string[]; normalizations: string[] };
+};
+export type AnnotationInputContext = {
+  format: "symphony-vcf-sites-v1";
+  vcfVersion: string;
+  declaredAssembly: string;
+  referenceHints: string[];
+  ignoredSampleColumns: number;
+  ignoredBlankLines: number;
+  siteProjection: string;
 };
 export type SourceMatch = {
   record: ClinvarRecord;
@@ -63,6 +74,7 @@ export type SourceMatch = {
 export type AnnotationResult = AnnotationRow & {
   status:
     | "invalid"
+    | "input-held"
     | "not-covered"
     | "reference-mismatch"
     | "alternate-not-covered"
@@ -234,6 +246,11 @@ export function createClinvarAnnotator(
       conditionHistory,
       effectiveConditionId,
     });
+    if (row.inputGate === "held")
+      return result(
+        "input-held",
+        error || "This source row is withheld from annotation.",
+      );
     if (error) return result("invalid", error);
     const at = index.get(locus(q.assembly, q.chromosome, q.position)) || [];
     if (!at.length)
@@ -381,6 +398,20 @@ export function annotateClinvarRows(rows: AnnotationRow[]) {
   if (!rows.length || rows.length > 1000) throw Error("Analyze 1–1,000 rows.");
   return rows.map(annotate);
 }
+export function updateAnnotationQuery(
+  rows: AnnotationRow[],
+  rowNumber: number,
+  patch: Partial<
+    Pick<
+      AnnotationInput,
+      "condition_id" | "accession" | "reviewed_condition_id"
+    >
+  >,
+) {
+  return rows.map((row) =>
+    row.row === rowNumber ? { ...row, input: { ...row.input, ...patch } } : row,
+  );
+}
 export function annotationCsv(results: AnnotationResult[]): unknown[][] {
   return [
     [
@@ -388,6 +419,12 @@ export function annotationCsv(results: AnnotationResult[]): unknown[][] {
       ...columns,
       "status",
       "reason",
+      "vcf_line",
+      "vcf_id",
+      "vcf_original_chromosome",
+      "vcf_qual",
+      "vcf_filter",
+      "vcf_normalizations",
       "effective_condition_id",
       "condition_history_status",
       "condition_history_path",
@@ -410,6 +447,12 @@ export function annotationCsv(results: AnnotationResult[]): unknown[][] {
         ...columns.map((k) => r.input[k as keyof AnnotationInput]),
         r.status,
         r.reason,
+        r.vcf?.line ?? null,
+        r.vcf?.columns[2] ?? null,
+        r.vcf?.columns[0] ?? null,
+        r.vcf?.columns[5] ?? null,
+        r.vcf?.columns[6] ?? null,
+        r.vcf?.normalizations.join("; ") ?? null,
         r.effectiveConditionId,
         r.conditionHistory?.status ?? null,
         r.conditionHistory ? JSON.stringify(r.conditionHistory.steps) : null,
@@ -431,7 +474,11 @@ export function annotationCsv(results: AnnotationResult[]): unknown[][] {
     ),
   ];
 }
-export async function annotationReport(rows: AnnotationRow[], origin: string) {
+export async function annotationReport(
+  rows: AnnotationRow[],
+  origin: string,
+  context?: AnnotationInputContext,
+) {
   const input = JSON.parse(JSON.stringify(rows)) as AnnotationRow[];
   const results = JSON.parse(
     JSON.stringify(annotateClinvarRows(input)),
@@ -440,11 +487,18 @@ export async function annotationReport(rows: AnnotationRow[], origin: string) {
   const conditionHistorySource = JSON.parse(
     JSON.stringify(CONDITION_HISTORY),
   ) as typeof CONDITION_HISTORY;
+  const inputContext = context
+    ? (JSON.parse(JSON.stringify(context)) as AnnotationInputContext)
+    : null;
   return {
     format: CLINVAR_METHOD,
     generatedAt: new Date().toISOString(),
     origin,
     input,
+    inputContext,
+    inputContextSha256: inputContext
+      ? await projectionDigest(inputContext)
+      : null,
     inputSha256: await projectionDigest(input),
     source,
     sourceSha256: await projectionDigest(source),
@@ -460,6 +514,7 @@ export async function annotationReport(rows: AnnotationRow[], origin: string) {
       "The history is a later daily snapshot filtered by recorded action dates, not an archived complete history table from the XML release day. Removed historical rows cannot be recovered.",
       "Source REF/ALT matching is not an independent FASTA verification. Review stars describe source review, not certainty or personal risk.",
       "Source assertions may be old, conflicting or unsupported. No patient carriage, zygosity, diagnosis, risk prediction or prescribing result is established.",
+      "VCF input uses a bounded eight-site-field projection only: genotype/FORMAT columns and INFO interpretations are not analyzed. PASS is a supplied filter label, not independently verified call quality or germline origin. Non-PASS and unsupported variant forms are withheld, without editing their source fields.",
     ],
   };
 }
