@@ -1,5 +1,5 @@
 // Reviewed public references. These are design/method references, not live integrations.
-export const RESEARCH_DATE = "2026-12-23";
+export const RESEARCH_DATE = "2026-12-24";
 export type ResearchSource = {
   id: string;
   title: string;
@@ -10,6 +10,28 @@ export type ResearchSource = {
   reviewedAt?: string; // Original sources: 2026-11-16; newer reviews override this.
 };
 export const RESEARCH_SOURCES: ResearchSource[] = [
+  {
+    id: "meal-activity-study",
+    title: "Reynolds et al. — meal-timed walking crossover trial (2016)",
+    kind: "Paper",
+    reviewedAt: "2026-12-24",
+    url: "https://doi.org/10.1007/s00125-016-4085-2",
+    learning:
+      "Keep recorded activity timing visible beside meal-relative glucose rather than treating meal records as isolated exposures.",
+    boundary:
+      "Primary PubMed methods summary inspected: 41 adults with type 2 diabetes, randomized crossover advice, accelerometry and 3-hour post-meal CGM iAUC. Publisher full text unavailable during this run. No trial effects, efficacy, activity intensity or prescribed exercise reproduced. Symphony only joins recorded session intervals to its existing two-hour response; missing logging does not establish inactivity. No paper text, figures or data redistributed.",
+  },
+  {
+    id: "meal-activity-intervals",
+    title: "Open mHealth — activity episode and effective-time design",
+    kind: "Repository",
+    reviewedAt: "2026-12-24",
+    url: "https://github.com/openmhealth/schemas/tree/df386000a93a35c1d7f33a023f759e41202a7d3d",
+    learning:
+      "Preserve effective start/duration separately from ledger update time; keep recorded labels distinct from absent intensity or sensor observations.",
+    boundary:
+      "Pinned physical-activity-1.2.json, README, design principles and Apache-2.0 license inspected. The schema is deprecated in favor of IEEE 1752.1; it is a historical design reference only. No schema/code/dependency copied, OMH/IEEE conformance or wearable activity detector claimed. Our interval unions are independently implemented and numerically checked.",
+  },
   {
     id: "meal-cgm-bias",
     title:
@@ -650,14 +672,16 @@ export const SECTION_GUIDES: SectionGuide[] = [
     pipeline: [
       "Align each meal to its UTC-relative CGM window",
       "Measure positive and signed 2h area, peak rise, peak time and baseline sensitivity",
-      "Explore food/response occasions, hourly partitions and five meal-time scenarios; export reproducible comparisons",
+      "Explore food/response occasions, hourly partitions, meal-time scenarios and recorded activity intervals; export reproducible comparisons",
     ],
     output:
       "Selectable food/response atlas, linked curves, hourly area decomposition, meal-time sensitivity, repeated-recipe comparisons and reproducible CSV / JSON / HTML reports",
     current:
-      "Unified food overview for personal/example records; five shifted-start scenarios recompute baseline, support and intake gates. Public study browser also exposes response anatomy/timing with source-clock limits. 105 synthetic and 120 public-projection scenarios match independent rational arithmetic. Personal, public and invented data remain separate.",
-    next: "Refine the visible workbench from user review; add explicitly recorded meal/activity context and broader cross-sensor validation before predictive or causal claims. Preserve the cadence draft and its manual file gate.",
+      "Connected food overview now shades completed recorded activity on the selected curve, shows union minutes by meal phase, filters recorded context and compares two occasions' activity. Inline logging saves to the training ledger; planned sessions stay separate. Activity CSV, HTML and full-input JSON preserve source state and context. 85 independent interval cases agree; existing glucose estimands remain unchanged.",
+    next: "Refine the workbench from user review; evaluate synchronized public CGM/wrist-acceleration features before treating them as activity intensity or dietary effects. Preserve the cadence draft and its manual file gate.",
     sources: [
+      "meal-activity-study",
+      "meal-activity-intervals",
       "meal-cgm-bias",
       "meal-positive-area",
       "meal-iglu-profile",

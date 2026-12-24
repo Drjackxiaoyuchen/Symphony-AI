@@ -5,6 +5,7 @@ import {
   mealPhaseSummary,
   type prepareMealResponseReport,
 } from "./meal-response";
+import { activityRows, activityShadingRanges } from "./meal-activity";
 type Report = Awaited<ReturnType<typeof prepareMealResponseReport>>;
 export function mealResponseReportCsvRows(report: Report): unknown[][] {
   const base = mealResponseCsvRows(
@@ -27,10 +28,18 @@ export function mealResponseReportCsvRows(report: Report): unknown[][] {
       "second_hour_positive_iauc_mmol_min_l",
       "second_hour_positive_area_percent",
       "at_60_mmol_l",
+      "activity_source_state",
+      "completed_post_meal_union_minutes",
+      "activity_source_sha256",
+      "combined_input_sha256",
+      "activity_filter",
     ],
     ...base.slice(1).map((row) => {
       const phase = mealPhaseSummary(
         report.events.find((e) => e.meal.id === row[0])!,
+      );
+      const activity = report.activityContext?.contexts.find(
+        (c) => c.mealId === row[0],
       );
       return [
         ...row,
@@ -52,6 +61,11 @@ export function mealResponseReportCsvRows(report: Report): unknown[][] {
         phase?.lateIAuc ?? null,
         phase?.lateShare ?? null,
         phase?.at60 ?? null,
+        activity?.sourceState ?? "not-captured",
+        activity?.postMealMinutes ?? null,
+        report.activityContext?.sourceSha256 ?? null,
+        report.activityContext?.combinedInputSha256 ?? null,
+        report.context.filters.activity ?? "all",
       ];
     }),
   ];
@@ -74,6 +88,7 @@ export function mealTimingReportCsvRows(report: Report): unknown[][] {
       "display_time_zone",
       "source_sha256",
       "generated_at",
+      "activity_filter",
       "method",
     ],
     ...(report.selectedInsights?.timing?.scenarios ?? []).map((s) => [
@@ -92,8 +107,44 @@ export function mealTimingReportCsvRows(report: Report): unknown[][] {
       report.context.timeZone,
       report.inputSha256,
       report.generatedAt,
+      report.context.filters.activity ?? "all",
       report.selectedInsights.method,
     ]),
+  ];
+}
+export function mealActivityReportCsvRows(report: Report): unknown[][] {
+  const activity = report.activityContext;
+  if (!activity)
+    return [
+      ["activity_context", "reason"],
+      ["not-captured", "This report did not capture an activity source."],
+    ];
+  const rows = activityRows(activity.contexts, activity.input);
+  return [
+    [
+      ...rows[0],
+      "data_origin",
+      "display_time_zone",
+      "activity_source_updated_at",
+      "activity_source_sha256",
+      "combined_input_sha256",
+      "generated_at",
+      "activity_filter",
+      "activity_source_reason",
+    ],
+    ...rows
+      .slice(1)
+      .map((row) => [
+        ...row,
+        report.context.origin,
+        report.context.timeZone,
+        activity.input.updatedAt,
+        activity.sourceSha256,
+        activity.combinedInputSha256,
+        report.generatedAt,
+        report.context.filters.activity ?? "all",
+        activity.input.reason ?? null,
+      ]),
   ];
 }
 const escape = (v: unknown) =>
@@ -133,6 +184,14 @@ function reportSvg(report: Report) {
     max = Math.max(...values) + 0.4,
     x = (t: number) => 45 + ((t + 30) / 150) * 650,
     y = (v: number) => 230 - ((v - min) / (max - min)) * 200;
+  const shading = activityShadingRanges(
+    report.activityContext?.contexts.find((c) => c.mealId === selected.meal.id),
+  )
+    .map(
+      ([a, b]) =>
+        `<rect x="${x(a)}" y="20" width="${x(b) - x(a)}" height="210" fill="#6A8061" fill-opacity="0.12"/>`,
+    )
+    .join("");
   const lines = keys
     .map((key, i) => {
       const segments: string[] = [];
@@ -153,7 +212,7 @@ function reportSvg(report: Report) {
         .join("");
     })
     .join("");
-  return `<svg viewBox="0 0 720 275" role="img" aria-label="${reference ? "Two occasion comparison" : "Selected glucose response"}; minutes relative to meal"><rect x="45" y="20" width="130" height="210" fill="#F3F1ED"/>${[-30, 0, 30, 60, 90, 120].map((t) => `<line x1="${x(t)}" x2="${x(t)}" y1="20" y2="230" stroke="#E8E0D4"/><text x="${x(t)}" y="253" text-anchor="middle" font-size="12" fill="#716C66">${t === 0 ? "Meal" : t}</text>`).join("")}<line x1="45" x2="695" y1="230" y2="230" stroke="#B8ADA0"/>${incremental ? `<line x1="45" x2="695" y1="${y(0)}" y2="${y(0)}" stroke="#A59A8D" stroke-dasharray="4 4"/>` : ""}<text x="4" y="25" font-size="11" fill="#716C66">${fmt(max)}</text><text x="4" y="230" font-size="11" fill="#716C66">${fmt(min)}</text>${lines}<text x="370" y="273" text-anchor="middle" font-size="12" fill="#716C66">Minutes relative to meal · ${incremental ? "change from own baseline" : "glucose"} (mmol/L)</text></svg>`;
+  return `<svg viewBox="0 0 720 275" role="img" aria-label="${reference ? "Two occasion comparison" : "Selected glucose response"}; minutes relative to meal"><rect x="45" y="20" width="130" height="210" fill="#F3F1ED"/>${shading}${[-30, 0, 30, 60, 90, 120].map((t) => `<line x1="${x(t)}" x2="${x(t)}" y1="20" y2="230" stroke="#E8E0D4"/><text x="${x(t)}" y="253" text-anchor="middle" font-size="12" fill="#716C66">${t === 0 ? "Meal" : t}</text>`).join("")}<line x1="45" x2="695" y1="230" y2="230" stroke="#B8ADA0"/>${incremental ? `<line x1="45" x2="695" y1="${y(0)}" y2="${y(0)}" stroke="#A59A8D" stroke-dasharray="4 4"/>` : ""}<text x="4" y="25" font-size="11" fill="#716C66">${fmt(max)}</text><text x="4" y="230" font-size="11" fill="#716C66">${fmt(min)}</text>${lines}<text x="370" y="273" text-anchor="middle" font-size="12" fill="#716C66">Minutes relative to meal · ${incremental ? "change from own baseline" : "glucose"} (mmol/L)</text></svg>`;
 }
 function pairHtml(report: Report) {
   const pair = report.comparison;
@@ -168,6 +227,18 @@ function insightsHtml(report: Report) {
   const phase = insights.phases;
   return `<h2>Response anatomy & meal-time sensitivity</h2>${phase ? `<p>First hour positive area: <strong>${fmt(phase.earlyIAuc)} mmol·min/L</strong>. Second hour: <strong>${fmt(phase.lateIAuc)} mmol·min/L</strong>. Second-hour share: ${phase.lateShare === null ? "undefined (zero total positive area)" : `${fmt(phase.lateShare)}%`}. At 60 min: ${fmt(phase.at60, 2)} mmol/L. Both partitions use the original pre-meal baseline; they do not identify digestion speed or metabolic health.</p>` : "<p>Partitioned areas withheld because the recorded response is ineligible.</p>"}<p>${escape(insights.timing.interpretation)}</p><div class="table-wrap"><table><thead><tr><th>Shift (min)</th><th>Hypothetical UTC start</th><th>Status / reason</th><th>Baseline (mmol/L)</th><th>Support (min)</th><th>Positive iAUC (mmol·min/L)</th><th>Area difference from recorded</th></tr></thead><tbody>${insights.timing.scenarios.map((s) => `<tr><td>${s.offsetMinutes === 0 ? "0 (recorded)" : s.offsetMinutes}</td><td>${escape(s.mealAt)}</td><td>${escape(s.status)}<br>${escape(s.reason)}</td><td>${fmt(s.baseline, 2)}</td><td>${fmt(s.supportMinutes, 0)}</td><td>${fmt(s.metrics?.iAuc)}</td><td>${fmt(s.areaDifference)}</td></tr>`).join("")}</tbody></table></div><p class="muted">Method ${escape(insights.method)} · <a href="https://github.com/Drjackxiaoyuchen/Symphony-AI/blob/main/docs/methods/meal-insights-v1.md">Methods and numerical validation</a>.</p>`;
 }
+function activityHtml(report: Report) {
+  const activity = report.activityContext;
+  if (!activity) return "";
+  const selected = activity.contexts.find(
+      (c) => c.mealId === report.context.selectedMealId,
+    ),
+    reference = activity.contexts.find(
+      (c) => c.mealId === report.comparison?.referenceId,
+    );
+  if (!selected) return "";
+  return `<h2>Activity alongside this meal</h2><p>Source state: ${escape(activity.input.state)}. Completed unique logged minutes: before meal ${fmt(selected.baselineMinutes)}, first hour ${fmt(selected.firstHourMinutes)}, second hour ${fmt(selected.secondHourMinutes)}; total post-meal ${fmt(selected.postMealMinutes)} min. Overlapping intervals count once; planned sessions are excluded. Green curve shading shows selected completed intervals.</p>${reference ? `<p>Reference occasion: ${fmt(reference.postMealMinutes)} logged post-meal min. These are recorded contexts, not an exercise-effect estimate.</p>` : ""}<div class="table-wrap"><table><thead><tr><th>Session</th><th>Status / type</th><th>Start / end UTC</th><th>Minutes relative to meal</th></tr></thead><tbody>${selected.sessions.map((s) => `<tr><td>${escape(s.name)}</td><td>${escape(s.status)} / ${escape(s.type)}</td><td>${escape(s.start)} / ${escape(s.end)}</td><td>${fmt(s.startMinute)} / ${fmt(s.endMinute)}</td></tr>`).join("")}</tbody></table></div><p>${escape(activity.limitation)}</p><p class="muted">${escape(activity.input.reason || "")} Full-input JSON includes all captured activity records, including outside these filters. Activity source SHA-256: <span class="break">${escape(activity.sourceSha256)}</span>. Combined CGM/meal/activity input SHA-256: <span class="break">${escape(activity.combinedInputSha256)}</span>. <a href="https://github.com/Drjackxiaoyuchen/Symphony-AI/blob/main/docs/methods/meal-activity-v1.md">Method, source references and validation</a>.</p>`;
+}
 export function mealResponseHtml(report: Report) {
   const ready = report.events.filter((e) => e.status === "ready"),
     selected = report.events.find(
@@ -179,6 +250,7 @@ export function mealResponseHtml(report: Report) {
  <div class="stats"><div class="stat"><strong>${report.events.length}</strong>Meals in scope</div><div class="stat"><strong>${ready.length}</strong>Response-ready</div><div class="stat"><strong>${report.events.filter((e) => e.meal.status === "eaten" && e.status !== "ready").length}</strong>Need review</div><div class="stat"><strong>${report.groups.filter((g) => g.n >= 2).length}</strong>Repeated recipes</div></div>
  ${selected ? `<h2>Selected meal: ${escape(selected.meal.name)}</h2><p class="muted">${escape(selected.meal.at)} · ${escape(selected.status)} · baseline median ${fmt(selected.baseline, 2)} mmol/L</p>${reportSvg(report)}<p>Positive 2h iAUC: <strong>${fmt(selected.metrics?.iAuc)} mmol·min/L</strong> · peak rise: ${fmt(selected.metrics?.peakRise, 2)} mmol/L · earliest peak: ${fmt(selected.metrics?.timeToPeak, 0)} min · 2h change: ${fmt(selected.metrics?.delta120, 2)} mmol/L.</p><p class="muted">${escape(selected.reason)}</p>` : ""}
  ${pairHtml(report)}
+ ${activityHtml(report)}
  ${insightsHtml(report)}
  <h2>Repeat comparisons</h2><p class="muted">Exact declared recipe/portion matches. Ranges and quartiles describe these occasions; they are not confidence intervals or food rankings.</p><div class="table-wrap"><table><thead><tr><th>Recipe</th><th>Eligible repeats / days</th><th>Recorded carbs</th><th>Median iAUC</th><th>Observed range</th><th>25–75%</th></tr></thead><tbody>${report.groups.map((g) => `<tr><td>${escape(g.name)}</td><td>${g.n} / ${g.days}</td><td>${fmt(g.carbs, 0)} g</td><td>${fmt(g.median)} mmol·min/L</td><td>${g.n >= 2 ? `${fmt(g.min)}–${fmt(g.max)}` : "Single record"}</td><td>${g.n >= 3 ? `${fmt(g.q1)}–${fmt(g.q3)}` : "Insufficient repeats"}</td></tr>`).join("")}</tbody></table></div>
  <h2>All meals in scope</h2><div class="table-wrap"><table><thead><tr><th>Meal / UTC instant</th><th>Status / reason</th><th>iAUC (mmol·min/L)</th><th>Peak rise (mmol/L)</th><th>Peak time (min)</th><th>Support</th></tr></thead><tbody>${report.events.map((e) => `<tr><td>${escape(e.meal.name)}<br><span class="muted">${escape(e.meal.at)}</span></td><td>${escape(e.status)}<br><span class="muted">${escape(e.reason)}</span></td><td>${fmt(e.metrics?.iAuc)}</td><td>${fmt(e.metrics?.peakRise, 2)}</td><td>${fmt(e.metrics?.timeToPeak, 0)}</td><td>${fmt(e.coverage, 0)}%</td></tr>`).join("")}</tbody></table></div>

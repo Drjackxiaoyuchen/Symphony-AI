@@ -6,6 +6,16 @@ Symphony AI is a local personal health workspace for glucose, laboratory results
 
 Personal measurements and illustrative results have distinct labels. The daily-record modules work with saved personal data. Remaining research sections are labeled demonstrations; their scores, risk estimates and recommendations are not validated personal results.
 
+## Glucose, food and recorded activity — 2026-12-24
+
+**Glucose & Diet** now places completed activity intervals on the selected glucose curve. Inspect the activity timeline, unique logged minutes by meal phase and each occasion's activity alongside a same-recipe comparison. Filter meal records by logged post-meal activity or unknown activity context.
+
+![Recorded activity alongside the selected meal — proposed UI, invented example](docs/screenshots/symphony-meal-activity-desktop-2026-12-24.png)
+
+In **My records → Log activity here**, enter an activity start relative to the selected meal, duration and completed/planned status. The session saves to the existing **Fitness** log and survives reload; planned sessions remain separate. Activity CSV, meal CSV, readable HTML and full-input JSON preserve the inputs and context. Overlapping sessions count once. Missing logs remain unknown; zero logged overlap does not establish inactivity, and this contextual view estimates no exercise effect.
+
+[Methods, primary sources and validation](docs/methods/meal-activity-v1.md) · [linked curve](docs/screenshots/symphony-meal-activity-curve-2026-12-24.png) · [phone preview](docs/screenshots/symphony-meal-activity-mobile-2026-12-24.png) · [invented readable report](docs/examples/meal-activity-synthetic.html). Independent rational arithmetic reproduces 85 interval cases; original glucose estimands remain unchanged. UI remains a proposal for your review.
+
 ## Glucose × food: a connected analysis workspace — 2026-12-23
 
 Open **Glucose & Diet → Food overview**. Select a recipe or a point on the nutrient/response atlas to inspect its own curve, recorded nutrients and repeated-meal context. Switch carbohydrate/protein/fat and positive area/peak rise. My records, simulated examples and public research records stay separate.

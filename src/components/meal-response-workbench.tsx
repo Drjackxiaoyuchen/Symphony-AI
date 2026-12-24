@@ -36,7 +36,7 @@ import {
 import { KEYS } from "@/lib/user-data";
 import { useLocalData } from "@/lib/use-local-data";
 import { useLedger } from "@/lib/use-ledger";
-import { mealSchema, type Meal } from "@/lib/personal-ledgers";
+import { mealSchema, workoutSchema, type Meal } from "@/lib/personal-ledgers";
 import type { CgmStored } from "@/lib/cgm";
 import { glucoseDisplay } from "@/lib/glucose-view";
 import { createZonedClock } from "@/lib/zoned-calendar";
@@ -58,10 +58,19 @@ import { toCsv } from "@/lib/tabular";
 import GlucoseDetails from "./glucose-details";
 import FoodResponseAtlas from "./food-response-atlas";
 import MealResponseInsights from "./meal-response-insights";
+import MealActivityPanel from "./meal-activity-panel";
+import {
+  mealActivityContexts,
+  activityShadingRanges,
+  type MealActivityInput,
+  type MealActivityContext,
+} from "@/lib/meal-activity";
+import { mealActivityExample } from "@/data/meal-activity-example";
 import {
   mealResponseHtml,
   mealResponseReportCsvRows,
   mealTimingReportCsvRows,
+  mealActivityReportCsvRows,
 } from "@/lib/meal-response-report";
 import styles from "./meal-response-workbench.module.css";
 const PublicMealStudy = dynamic(() => import("./public-meal-study"), {
@@ -72,6 +81,7 @@ const PublicMealStudy = dynamic(() => import("./public-meal-study"), {
   ),
 });
 const EXAMPLE = mealResponseExample(),
+  ACTIVITY_EXAMPLE = mealActivityExample(EXAMPLE.meals),
   EMPTY_MEALS: Meal[] = [],
   EMPTY_CGM: CgmStored = {
     uploadedAt: "",
@@ -120,12 +130,14 @@ function ResponseCurve({
   incremental,
   overlay,
   reference,
+  activity,
 }: {
   event: MealResponse;
   peers: MealResponse[];
   incremental: boolean;
   overlay: boolean;
   reference?: MealResponse;
+  activity?: MealActivityContext;
 }) {
   const rows = useMemo(
     () =>
@@ -162,6 +174,15 @@ function ResponseCurve({
             strokeDasharray="3 4"
           />
           <ReferenceArea x1={-30} x2={0} fill="#D4CFC7" fillOpacity={0.15} />
+          {activityShadingRanges(activity).map(([a, b], i) => (
+            <ReferenceArea
+              key={i}
+              x1={a}
+              x2={b}
+              fill="#6A8061"
+              fillOpacity={0.12}
+            />
+          ))}
           <XAxis
             dataKey="minute"
             type="number"
@@ -576,7 +597,8 @@ function SourceMethod({
 }
 export default function MealResponseWorkbench() {
   const uploaded = useLocalData<CgmStored>(KEYS.cgm),
-    ledger = useLedger(KEYS.meals, "meals", mealSchema);
+    ledger = useLedger(KEYS.meals, "meals", mealSchema),
+    activityLedger = useLedger(KEYS.workouts, "workouts", workoutSchema);
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   const [modeChoice, setModeChoice] = useState<
@@ -590,6 +612,7 @@ export default function MealResponseWorkbench() {
     [search, setSearch] = useState(""),
     [date, setDate] = useState("all"),
     [status, setStatus] = useState("eaten"),
+    [activityFilter, setActivityFilter] = useState("all"),
     [incremental, setIncremental] = useState(true),
     [overlay, setOverlay] = useState(true),
     [zoneText, setZoneText] = useState(""),
@@ -622,12 +645,67 @@ export default function MealResponseWorkbench() {
     dates = [...new Set(events.map((e) => clock.day(e.meal.at)))]
       .sort()
       .reverse();
+  const activityInput = useMemo<MealActivityInput>(
+    () =>
+      example
+        ? ACTIVITY_EXAMPLE
+        : {
+            state: activityLedger.error
+              ? "unavailable"
+              : activityLedger.stored
+                ? "recorded"
+                : "not-recorded",
+            updatedAt: activityLedger.error
+              ? null
+              : (activityLedger.stored?.updatedAt ?? null),
+            workouts: activityLedger.error
+              ? []
+              : (activityLedger.stored?.entries ?? []),
+            ...(activityLedger.error ? { reason: activityLedger.error } : {}),
+          },
+    [example, activityLedger.error, activityLedger.stored],
+  );
+  const activityModel = useMemo(() => {
+    try {
+      return {
+        input: activityInput,
+        contexts: mealActivityContexts(
+          events.map((e) => e.meal),
+          activityInput,
+        ),
+      };
+    } catch (e) {
+      const input: MealActivityInput = {
+        state: "unavailable",
+        updatedAt: null,
+        workouts: [],
+        reason: messageOf(e),
+      };
+      return {
+        input,
+        contexts: mealActivityContexts(
+          events.map((e) => e.meal),
+          input,
+        ),
+      };
+    }
+  }, [analyzed.model, activityInput]);
+  const activityById = useMemo(
+    () => new Map(activityModel.contexts.map((c) => [c.mealId, c])),
+    [activityModel],
+  );
   const visible = useMemo(
     () =>
       events
         .filter(
           (e) =>
             (date === "all" || clock.day(e.meal.at) === date) &&
+            (activityFilter === "all" ||
+              (activityFilter === "post"
+                ? (activityById.get(e.meal.id)?.postMealMinutes ?? 0) > 0
+                : activityFilter === "no-post"
+                  ? activityById.get(e.meal.id)?.postMealMinutes === 0
+                  : activityById.get(e.meal.id)?.postMealMinutes === null)) &&
             `${e.meal.name} ${e.meal.foods.map((f) => f.name).join(" ")}`
               .toLowerCase()
               .includes(search.toLowerCase()) &&
@@ -644,7 +722,7 @@ export default function MealResponseWorkbench() {
             Date.parse(b.meal.at) - Date.parse(a.meal.at) ||
             a.meal.id.localeCompare(b.meal.id),
         ),
-    [events, date, search, status, clock],
+    [events, date, search, status, clock, activityFilter, activityById],
   );
   const groups = useMemo(() => responseGroups(visible, zone), [visible, zone]);
   const active =
@@ -683,6 +761,7 @@ export default function MealResponseWorkbench() {
     setDate("all");
     setSearch("");
     setStatus("eaten");
+    setActivityFilter("all");
     setView("atlas");
     setExportError("");
   }
@@ -706,7 +785,9 @@ export default function MealResponseWorkbench() {
       setZoneError(messageOf(e));
     }
   }
-  async function exportReport(kind: "json" | "html" | "csv" | "timing") {
+  async function exportReport(
+    kind: "json" | "html" | "csv" | "timing" | "activity",
+  ) {
     if (!analyzed.model) return;
     setBusy(true);
     setExportError("");
@@ -718,25 +799,31 @@ export default function MealResponseWorkbench() {
           timeZone: zone,
           selectedMealId: active?.meal.id ?? null,
           comparisonMealId: reference?.meal.id ?? null,
-          filters: { date, search, status },
+          filters: { date, search, status, activity: activityFilter },
           eventIds: visible.map((e) => e.meal.id),
         },
         source,
+        undefined,
+        activityModel.input,
       );
       downloadFile(
-        kind === "timing"
-          ? "symphony-meal-time-sensitivity.csv"
-          : `symphony-meal-response.${kind}`,
+        kind === "activity"
+          ? "symphony-meal-activity-context.csv"
+          : kind === "timing"
+            ? "symphony-meal-time-sensitivity.csv"
+            : `symphony-meal-response.${kind}`,
         kind === "json"
           ? JSON.stringify(report, null, 2)
-          : kind === "timing"
-            ? toCsv(mealTimingReportCsvRows(report))
-            : kind === "csv"
-              ? toCsv(mealResponseReportCsvRows(report))
-              : mealResponseHtml(report),
+          : kind === "activity"
+            ? toCsv(mealActivityReportCsvRows(report))
+            : kind === "timing"
+              ? toCsv(mealTimingReportCsvRows(report))
+              : kind === "csv"
+                ? toCsv(mealResponseReportCsvRows(report))
+                : mealResponseHtml(report),
         kind === "json"
           ? "application/json"
-          : kind === "csv" || kind === "timing"
+          : kind === "csv" || kind === "timing" || kind === "activity"
             ? "text/csv"
             : "text/html",
       );
@@ -746,7 +833,7 @@ export default function MealResponseWorkbench() {
       setBusy(false);
     }
   }
-  if (!ready || !ledger.ready)
+  if (!ready || !ledger.ready || !activityLedger.ready)
     return (
       <Card>
         <p role="status" className="text-caption text-stone-500">
@@ -782,6 +869,13 @@ export default function MealResponseWorkbench() {
   );
   const exportBar = (
     <div className="flex flex-wrap gap-2 no-print">
+      <button
+        className={actionClass}
+        disabled={!visible.length || pending || busy}
+        onClick={() => exportReport("activity")}
+      >
+        Activity CSV
+      </button>
       <button
         className={actionClass}
         disabled={!active || pending || busy}
@@ -982,6 +1076,17 @@ export default function MealResponseWorkbench() {
               <option value="held">Needs review</option>
               <option value="planned">Planned only</option>
             </select>
+            <select
+              aria-label="Meal activity filter"
+              className={`rounded-xl border-cream-300 text-caption ${styles.activityFilter}`}
+              value={activityFilter}
+              onChange={(e) => setActivityFilter(e.target.value)}
+            >
+              <option value="all">All activity context</option>
+              <option value="post">Logged after meal</option>
+              <option value="no-post">No post-meal overlap recorded</option>
+              <option value="unknown">Activity source unknown</option>
+            </select>
           </div>
           {summary}
         </>
@@ -1100,7 +1205,16 @@ export default function MealResponseWorkbench() {
                       peers={peers}
                       incremental={active.baseline !== null}
                       overlay={true}
+                      activity={activityById.get(active.meal.id)}
                     />
+                    <p className="text-micro text-sage-dark mt-2">
+                      Green shading: completed activity recorded for this
+                      occasion ·{" "}
+                      {activityById.get(active.meal.id)?.postMealMinutes == null
+                        ? "source unrecorded"
+                        : `${number(activityById.get(active.meal.id)!.postMealMinutes, 1)} unique logged min after meal`}
+                      .
+                    </p>
                     <p className="text-micro text-stone-500">
                       Solid: selected occasion · dashed: repeat median when
                       available. Dots mark sensor samples; the band is the
@@ -1134,6 +1248,17 @@ export default function MealResponseWorkbench() {
                   </Card>
                 )}
               </div>
+              {active && (
+                <MealActivityPanel
+                  key={`${mode}-${active.meal.id}`}
+                  context={activityById.get(active.meal.id)!}
+                  demonstration={example}
+                  timeZone={zone}
+                  reason={activityModel.input.reason}
+                  onSave={example ? undefined : activityLedger.save}
+                  disabled={pending || !!activityLedger.error}
+                />
+              )}
               {active && analyzed.model && (
                 <MealResponseInsights
                   analysis={analyzed.model}
@@ -1144,8 +1269,9 @@ export default function MealResponseWorkbench() {
               <Card>
                 <div className="flex flex-wrap justify-between gap-3 items-center">
                   <p className="text-caption text-stone-500">
-                    Export every meal in this view, including held outcomes,
-                    with full method and source context.
+                    CSVs follow this view, including held outcomes. Full-input
+                    JSON includes all saved glucose, meal and activity records,
+                    including outside these filters.
                   </p>
                   {exportBar}
                 </div>
@@ -1192,6 +1318,7 @@ export default function MealResponseWorkbench() {
                     incremental={active.baseline !== null}
                     overlay={true}
                     reference={reference}
+                    activity={activityById.get(active.meal.id)}
                   />
                   {pair && reference && (
                     <PairSummary
@@ -1204,6 +1331,20 @@ export default function MealResponseWorkbench() {
                 </div>
               )}
               <div className="mt-5">
+                {active && (
+                  <MealActivityPanel
+                    key={`${mode}-${active.meal.id}`}
+                    context={activityById.get(active.meal.id)!}
+                    demonstration={example}
+                    reference={
+                      reference
+                        ? activityById.get(reference.meal.id)
+                        : undefined
+                    }
+                    timeZone={zone}
+                    reason={activityModel.input.reason}
+                  />
+                )}
                 <RepeatCards groups={groups} />
               </div>
               {active && analyzed.model && (
@@ -1274,8 +1415,8 @@ export default function MealResponseWorkbench() {
               </p>
               <p className="mt-2 text-micro text-stone-500">
                 CSV follows these filters. Analysis JSON includes the complete
-                saved CGM source and meal inputs for reproduction, including
-                records outside this filtered view.
+                saved CGM source, meal inputs and full activity log for
+                reproduction, including records outside this filtered view.
               </p>
               <div className="mt-4 no-print">
                 <button className={actionClass} onClick={() => window.print()}>
@@ -1489,6 +1630,7 @@ export default function MealResponseWorkbench() {
                           incremental={incremental && active.baseline !== null}
                           overlay={overlay}
                           reference={reference}
+                          activity={activityById.get(active.meal.id)}
                         />
                         <div className="flex flex-wrap gap-x-5 gap-y-2 text-micro text-stone-500 mb-5">
                           <span className="inline-flex items-center gap-2">
@@ -1585,6 +1727,22 @@ export default function MealResponseWorkbench() {
                     records and do not isolate the effect of a food.
                   </p>
                   {active && analyzed.model && (
+                    <MealActivityPanel
+                      key={`${mode}-${active.meal.id}`}
+                      context={activityById.get(active.meal.id)!}
+                      demonstration={example}
+                      reference={
+                        reference
+                          ? activityById.get(reference.meal.id)
+                          : undefined
+                      }
+                      timeZone={zone}
+                      reason={activityModel.input.reason}
+                      onSave={example ? undefined : activityLedger.save}
+                      disabled={pending || !!activityLedger.error}
+                    />
+                  )}
+                  {active && analyzed.model && (
                     <MealResponseInsights
                       analysis={analyzed.model}
                       event={active}
@@ -1647,8 +1805,8 @@ export default function MealResponseWorkbench() {
                       Take the analysis with you
                     </h3>
                     <p className="text-micro text-stone-500 mt-1">
-                      Filtered meal summaries, a readable report, and full-input
-                      JSON for reproduction.
+                      Filtered meal/activity CSVs, a readable report, and JSON
+                      with complete glucose, meal and activity inputs.
                     </p>
                   </div>
                   {exportBar}

@@ -1,0 +1,11 @@
+{
+  "runtime": "v24.7.0",
+  "origin": "invented workload",
+  "workouts": 10000,
+  "meals": 1000,
+  "returnedContexts": 1000,
+  "returnedSessionRows": 11332,
+  "elapsedMs": 374.367875,
+  "sourceUnchanged": true,
+  "note": "One local Node observation, not browser/clinical performance or a cross-machine latency guarantee."
+}
