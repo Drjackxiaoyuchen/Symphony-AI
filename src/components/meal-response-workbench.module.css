@@ -1,6 +1,19 @@
 .workspace {
   min-width: 0;
 }
+.activityStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.activityFormFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.activityFilter {
+  min-width: 200px;
+}
 .overviewGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -106,6 +119,16 @@
   }
 }
 @media (max-width: 767px) {
+  .activityStats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .activityFormFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filters select.activityFilter {
+    flex-basis: 100%;
+    max-width: none;
+  }
   .atlasControls {
     grid-template-columns: minmax(0, 1fr);
   }

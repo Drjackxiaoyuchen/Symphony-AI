@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import {
   Plus,
   Dumbbell,
@@ -108,14 +109,19 @@ export default function FitnessPage() {
               visible without counting them as completed activity.
             </p>
           </div>
-          <button
-            className={primaryClass}
-            disabled={!ledger.ready || !!ledger.error}
-            onClick={() => edit()}
-          >
-            <Plus size={14} />
-            Log a session
-          </button>
+          <div className="flex flex-wrap gap-2 items-start">
+            <Link href="/glucose" className={actionClass}>
+              View with meal responses ↗
+            </Link>
+            <button
+              className={primaryClass}
+              disabled={!ledger.ready || !!ledger.error}
+              onClick={() => edit()}
+            >
+              <Plus size={14} />
+              Log a session
+            </button>
+          </div>
         </div>
         <div className="grid sm:grid-cols-3 gap-3 mt-6">
           {[

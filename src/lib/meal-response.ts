@@ -2,6 +2,13 @@ import { validReadings, type CgmReading, type CgmStored } from "./cgm";
 import { mealSchema, mealNutrients, type Meal } from "./personal-ledgers";
 import { glucoseDisplay } from "./glucose-view";
 import { projectionDigest } from "./record-ownership";
+import {
+  mealActivityContexts,
+  validateActivityInput,
+  MEAL_ACTIVITY_METHOD,
+  MEAL_ACTIVITY_LIMIT,
+  type MealActivityInput,
+} from "./meal-activity";
 export const MEAL_RESPONSE_METHOD = "symphony-meal-response-v1";
 export const MEAL_RESPONSE_RECIPE = {
   baselineStart: -30,
@@ -676,20 +683,50 @@ export async function prepareMealResponseReport(
     timeZone: string;
     selectedMealId: string | null;
     comparisonMealId?: string | null;
-    filters: { date: string; search: string; status: string };
+    filters: {
+      date: string;
+      search: string;
+      status: string;
+      activity?: string;
+    };
     eventIds: string[];
   },
   source: CgmStored,
   generatedAt = new Date().toISOString(),
+  activityInput?: MealActivityInput,
 ) {
-  const frozen = JSON.parse(JSON.stringify({ analysis, context, source })) as {
+  const frozen = JSON.parse(
+    JSON.stringify({ analysis, context, source, activityInput }),
+  ) as {
     analysis: MealAnalysis;
     context: typeof context;
     source: CgmStored;
+    activityInput?: MealActivityInput;
   };
   const events = frozen.analysis.events.filter((e) =>
     frozen.context.eventIds.includes(e.meal.id),
   );
+  const activitySource = frozen.activityInput
+    ? validateActivityInput(frozen.activityInput)
+    : null;
+  const activityContext = activitySource
+    ? {
+        format: "symphony-meal-activity-report-v1",
+        method: MEAL_ACTIVITY_METHOD,
+        input: activitySource,
+        contexts: mealActivityContexts(
+          events.map((e) => e.meal),
+          activitySource,
+        ),
+        sourceSha256: await projectionDigest(activitySource),
+        combinedInputSha256: await projectionDigest({
+          source: frozen.source,
+          meals: frozen.analysis.meals,
+          activityInput: activitySource,
+        }),
+        limitation: MEAL_ACTIVITY_LIMIT,
+      }
+    : null;
   return {
     format: "symphony-meal-response-report-v1",
     generatedAt,
@@ -705,6 +742,7 @@ export async function prepareMealResponseReport(
     }),
     inputAudit: frozen.analysis.inputAudit,
     events,
+    activityContext,
     selectedInsights: {
       method: MEAL_INSIGHTS_METHOD,
       phases: events.find((e) => e.meal.id === frozen.context.selectedMealId)

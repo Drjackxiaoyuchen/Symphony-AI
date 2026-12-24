@@ -1,6 +1,10 @@
 # Symphony AI: research-informed development
 
-Library updated: **2026-12-23**. Individual source review dates are retained below.
+Library updated: **2026-12-24**. Individual source review dates are retained below.
+
+## Glucose × food × recorded activity — 2026-12-24
+
+[Meal activity context](methods/meal-activity-v1.md) adds completed-session curve shading, interval lanes, union minutes by meal phase, activity filters, two-occasion context and personal inline logging into Fitness. Activity CSV, scoped meal CSV, native/HTML reports and full-input JSON preserve source state, planned sessions and captured records. 85 independent rational occupancy cases agree; midnight/DST, frozen replay and unchanged CGM estimands are covered. Reynolds et al.'s published primary methods summary and pinned historical Open mHealth effective-time/episode design informed scope. No clinical effect, accelerometer pipeline or OMH/IEEE adapter was reproduced; the referenced OMH schema is deprecated. Continue this workbench with synchronized public sensor evaluation and user visual review, keeping the original cadence/Genome drafts intact.
 
 ## User-directed glucose × food focus — 2026-12-23
 

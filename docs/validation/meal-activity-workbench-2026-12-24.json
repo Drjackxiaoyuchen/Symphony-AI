@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-24",
+  "baseCommit": "308a8edc4eddcb31bc20f0d89d6551eaf3429ddd",
+  "method": "symphony-meal-activity-v1",
+  "capability": "Existing workout ledger and inline logging -> recorded activity beside meal-relative glucose -> contextual filtering/comparison -> reproducible exports.",
+  "validation": {
+    "testsPassed": 346,
+    "testsFailed": 0,
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "runtime": "Node v24.7.0; Next14.2.35",
+    "independentCases": 85,
+    "oracle": "Python/Fractions atomic-cell occupancy; not TypeScript-generated expected values.",
+    "scope": "Invented interval arithmetic, not clinical exercise effects or sensor intensity validation.",
+    "performance": "See meal-activity-performance-2026-12-24.json: one local invented workload observation, not a latency guarantee.",
+    "glucoseEstimands": "unchanged; equality, replay and original hashes verified"
+  },
+  "browser": {
+    "driver": "Playwright CLI / headed Chromium",
+    "origin": "http://127.0.0.1:3154",
+    "build": "production",
+    "desktop": [
+      1512,
+      1080
+    ],
+    "mobile": [
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        780
+      ]
+    ],
+    "noHorizontalOverflow": true,
+    "flows": [
+      "example interval shading and timeline; labels positioned at 0/20/60/100 percent for -30/0/60/120 minutes",
+      "logged-post-meal filter: 3 eligible example points; no-post-overlap: 6 eligible points; unknown example scope empty",
+      "same-recipe pair: selected25/reference20 logged post-meal minutes",
+      "isolated named QA browser: ordinary file CGM preview/save + meal backup review/restore with invented fixtures",
+      "personal unknown context -> inline activity save -> Fitness log visibility -> reload persistence",
+      "empty required duration blocks save; completed20min + planned30min retains20 completed logged minutes",
+      "mobile inline form and cancellation",
+      "actual browser JSON/activity CSV/meal CSV/HTML downloads; replay/serialization verified with each click timestamp retained",
+      "standalone saved HTML opened and inspected",
+      "public study export contains no QA personal activity records"
+    ],
+    "isolation": "Separate named example/QA browser profiles; example remains in memory and never fills personal stores. No actual private inputs used.",
+    "console": "No errors or warnings observed after final production navigation. Earlier development favicon404 is not an application result.",
+    "nativeOSGate": "Controlled browser checks do not clear original PR12 ordinary OS file-save/open gate."
+  },
+  "screenshots": [
+    "symphony-meal-activity-desktop-2026-12-24.png",
+    "symphony-meal-activity-curve-2026-12-24.png",
+    "symphony-meal-activity-mobile-2026-12-24.png",
+    "symphony-meal-activity-pair-2026-12-24.png",
+    "symphony-meal-activity-320-2026-12-24.png",
+    "symphony-meal-activity-form-2026-12-24.png",
+    "symphony-meal-activity-report-2026-12-24.png"
+  ],
+  "sourceRefs": {
+    "Reynolds2016": "https://pubmed.ncbi.nlm.nih.gov/27747394/",
+    "OpenMhealthPin": "df386000a93a35c1d7f33a023f759e41202a7d3d",
+    "boundary": "Primary trial abstract/methods summary only; publisher full text unavailable. Historical OMH1.2 activity schema deprecated; no copied code, model, schema adapter or conformance claim."
+  },
+  "uiAcceptance": "proposed; pending explicit user feedback",
+  "preserved": [
+    "original cadence checkout and draftPR12",
+    "separate VCF worktree and draftPR29"
+  ],
+  "limitations": [
+    "Recorded start+duration is not continuous activity measurement, intensity or logging completeness.",
+    "Null unknown source and zero logged overlap stay distinct; no inactivity or causal exercise-effect inference.",
+    "Public wearable data not joined in this increment."
+  ],
+  "next": "Refine from UI review and independently evaluate synchronized public CGM/wrist-acceleration features before stronger interpretation."
+}
